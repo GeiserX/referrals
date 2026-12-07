@@ -38,6 +38,7 @@ nav = [
   { "Cloud, VPS, PaaS and GPU hosting" = "hosting.md" },
   { "Smart home and homelab hardware" = "hardware.md" },
   { "Finance, crypto tax and hardware wallets" = "finance.md" },
+  { "DNA tests and genome sequencing" = "genomics.md" },
   { "Earn with CashPilot" = "cashpilot.md" },
   { "Support this project" = "support.md" },
   { "Disclosure" = "disclosure.md" },

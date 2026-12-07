@@ -50,6 +50,15 @@ categories:
       Tools for the money side: tax reports for crypto income, portfolio tracking across exchanges
       and wallets, and hardware wallets that keep the keys off an online computer.
 
+  - id: genomics
+    title: DNA tests and genome sequencing
+    kind: affiliate
+    icon: lucide-dna
+    summary: Whole-genome sequencing kits whose raw data OwnGenome can analyse.
+    intro: >-
+      Places to get your own DNA sequenced. The raw files they deliver (FASTQ, BAM or VCF) are
+      what OwnGenome reads to build a private report on your own machine.
+
   - id: cashpilot
     title: Earn with CashPilot
     kind: project
@@ -162,6 +171,16 @@ entries:
     user_benefit: Nothing extra
     best_for: an open-source hardware wallet made in Switzerland
     repos: [CashPilot]
+
+  # DNA tests and genome sequencing
+  - id: dante-labs
+    name: Dante Labs
+    category: genomics
+    url: https://dantelabs.com?via=owngenome
+    plain_url: https://dantelabs.com
+    user_benefit: 10% off your first order with the code OWNGENOME
+    best_for: a whole-genome sequencing kit with downloadable raw data
+    repos: [OwnGenome]
 
   # Earn with CashPilot
   - id: cashpilot

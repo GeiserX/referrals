@@ -1,6 +1,6 @@
 # Disclosure
 
-**Disclosure.** The hosting, hardware and finance links on this site are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.
+**Disclosure.** The hosting, hardware, finance and genomics links on this site are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.
 
 ## What an affiliate link is here
 
@@ -30,6 +30,7 @@ The maintainer of the GeiserX projects receives the commission or the credit. It
 | CoinTracking | [cointracking.info](https://cointracking.info?ref=G962413) | [cointracking.info](https://cointracking.info) |
 | Ledger | [shop.ledger.com](https://shop.ledger.com/?r=338845272f7e) | [shop.ledger.com](https://shop.ledger.com) |
 | BitBox | [bitbox.swiss](https://bitbox.swiss/?ref=zqjjajhn) | [bitbox.swiss](https://bitbox.swiss) |
+| Dante Labs | [dantelabs.com](https://dantelabs.com?via=owngenome) | [dantelabs.com](https://dantelabs.com) |
 
 ## The rules this follows
 

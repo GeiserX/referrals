@@ -45,6 +45,7 @@ The site is at https://geiserx.github.io/referrals/.
 - [Cloud, VPS, PaaS and GPU hosting](https://geiserx.github.io/referrals/hosting/)
 - [Smart home and homelab hardware](https://geiserx.github.io/referrals/hardware/)
 - [Finance, crypto tax and hardware wallets](https://geiserx.github.io/referrals/finance/)
+- [DNA tests and genome sequencing](https://geiserx.github.io/referrals/genomics/)
 - [Earn with CashPilot](https://geiserx.github.io/referrals/cashpilot/)
 - [Support this project](https://geiserx.github.io/referrals/support/)
 - [Disclosure](https://geiserx.github.io/referrals/disclosure/): what an affiliate link is here and the rules it follows
@@ -56,7 +57,7 @@ The site is at https://geiserx.github.io/referrals/.
 <!-- BEGIN GENERATED: links -->
 Every link below funds the GeiserX projects. The [site](https://geiserx.github.io/referrals/) adds what each one is good for, the caveats, and a [JSON feed](https://geiserx.github.io/referrals/referrals.json).
 
-**Disclosure.** The hosting, hardware and finance links on this page are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.
+**Disclosure.** The hosting, hardware, finance and genomics links on this page are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.
 
 ### Cloud, VPS, PaaS and GPU hosting
 
@@ -75,6 +76,10 @@ Every link below funds the GeiserX projects. The [site](https://geiserx.github.i
 - [CoinTracking](https://cointracking.info?ref=G962413): 10% off paid plans ([plain link](https://cointracking.info)).
 - [Ledger](https://shop.ledger.com/?r=338845272f7e): A hardware wallet that keeps crypto keys off an online computer ([plain link](https://shop.ledger.com)).
 - [BitBox](https://bitbox.swiss/?ref=zqjjajhn): An open-source hardware wallet made in Switzerland ([plain link](https://bitbox.swiss)).
+
+### DNA tests and genome sequencing
+
+- [Dante Labs](https://dantelabs.com?via=owngenome): 10% off your first order with the code OWNGENOME ([plain link](https://dantelabs.com)).
 
 ### Earn with CashPilot
 

@@ -3,7 +3,7 @@
   "name": "GeiserX Referrals",
   "source": "https://github.com/GeiserX/referrals/blob/main/data/referrals.yml",
   "site": "https://geiserx.github.io/referrals/",
-  "disclosure": "Disclosure. The hosting, hardware and finance links on this feed are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.",
+  "disclosure": "Disclosure. The hosting, hardware, finance and genomics links on this feed are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.",
   "categories": [
     {
       "id": "hosting",
@@ -36,6 +36,15 @@
         "cointracking",
         "ledger",
         "bitbox"
+      ]
+    },
+    {
+      "id": "genomics",
+      "title": "DNA tests and genome sequencing",
+      "kind": "affiliate",
+      "page": "https://geiserx.github.io/referrals/genomics/",
+      "entries": [
+        "dante-labs"
       ]
     },
     {
@@ -198,6 +207,20 @@
       "best_for": "an open-source hardware wallet made in Switzerland",
       "repos": [
         "CashPilot"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "dante-labs",
+      "name": "Dante Labs",
+      "category": "genomics",
+      "affiliate": true,
+      "url": "https://dantelabs.com?via=owngenome",
+      "plain_url": "https://dantelabs.com",
+      "user_benefit": "10% off your first order with the code OWNGENOME",
+      "best_for": "a whole-genome sequencing kit with downloadable raw data",
+      "repos": [
+        "OwnGenome"
       ],
       "status": "active"
     },

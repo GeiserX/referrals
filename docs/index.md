@@ -11,7 +11,7 @@ hide:
 
 Every affiliate, referral and sponsorship link that the GeiserX projects use, in one list. Each entry says what you get, what it is good for and which projects it fits, with a plain link beside it that carries no code.
 
-**Disclosure.** The hosting, hardware and finance links on this site are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code. The [Disclosure](disclosure.md) page has the details.
+**Disclosure.** The hosting, hardware, finance and genomics links on this site are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code. The [Disclosure](disclosure.md) page has the details.
 
 <div class="grid cards" markdown>
 
@@ -32,6 +32,12 @@ Every affiliate, referral and sponsorship link that the GeiserX projects use, in
     ---
 
     Crypto tax reports, portfolio tracking and self-custody wallets. 4 links.
+
+-   :lucide-dna: **[DNA tests and genome sequencing](genomics.md)**
+
+    ---
+
+    Whole-genome sequencing kits whose raw data OwnGenome can analyse. 1 link.
 
 -   :lucide-trending-up: **[Earn with CashPilot](cashpilot.md)**
 
