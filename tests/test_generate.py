@@ -225,5 +225,21 @@ def test_deals_table_skips_nothing_extra_and_sits_before_the_category_lists():
     model = generate.validate(raw())
     block = generate.render_readme_block(model)
     deals = block[block.index("### Discounts, credits and codes"):block.index("### Cloud, VPS")]
-    assert "Dante Labs" in deals and "pcloud.com" in deals
-    assert "Koinly" not in deals and "Vast.ai" not in deals
+    assert "Dante Labs" in deals and "Hostinger" in deals
+    assert "Koinly" not in deals and "Vast.ai" not in deals and "pCloud" not in deals
+    # each direct affiliate link in the README table has its plain link beside it
+    assert "| Plain link |" in deals and "[dantelabs.com](https://dantelabs.com)" in deals
+
+
+def test_deals_skip_nothing_extra_written_across_lines():
+    data = raw()
+    entry(data, "vast-ai")["user_benefit"] = "Nothing\nextra"
+    ids = {e["id"] for e in generate._deals(generate.validate(data))}
+    assert "vast-ai" not in ids
+
+
+def test_coupon_code_with_a_trailing_newline_is_refused():
+    data = raw()
+    entry(data, "railway")["coupon_code"] = "SAVE10\n"
+    with pytest.raises(generate.DataError, match="coupon_code"):
+        generate.validate(data)

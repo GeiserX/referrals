@@ -6,9 +6,9 @@ A remote box for the media tools when a home line is too slow or too exposed: a 
 
 ## RapidSeedbox
 
-**What you get:** Managed seedboxes with Jellyfin/Plex and high-speed transfers.
+**What you get:** Nothing extra.
 
-- **Good for:** Remote media automation and seedbox hosting.
+- **Good for:** Managed seedboxes with Jellyfin/Plex and high-speed transfers, for remote media automation.
 - **Affiliate link:** [members.rapidseedbox.com/aff.php](https://members.rapidseedbox.com/aff.php?aff=2342)
 - **Plain link, no code:** [rapidseedbox.com](https://www.rapidseedbox.com)
 - **Fits:** [media-download](https://github.com/GeiserX/media-download), [telegram-slskd-local-bot](https://github.com/GeiserX/telegram-slskd-local-bot), [jellyfin-telegram-channel-sync](https://github.com/GeiserX/jellyfin-telegram-channel-sync), [qbittorrent-orphaned](https://github.com/GeiserX/qbittorrent-orphaned), [slskd-transform](https://github.com/GeiserX/slskd-transform), [vettarr](https://github.com/GeiserX/vettarr)
