@@ -55,7 +55,8 @@
         "cointracking",
         "koinly",
         "bitbox",
-        "ledger"
+        "ledger",
+        "coinledger"
       ]
     },
     {
@@ -65,6 +66,19 @@
       "page": "https://geiserx.github.io/referrals/genomics/",
       "entries": [
         "dante-labs"
+      ]
+    },
+    {
+      "id": "tools",
+      "title": "Privacy, monitoring and developer tools",
+      "kind": "affiliate",
+      "page": "https://geiserx.github.io/referrals/tools/",
+      "entries": [
+        "adguard-vpn",
+        "adguard",
+        "adguard-dns",
+        "better-stack",
+        "raycast"
       ]
     },
     {
@@ -294,6 +308,24 @@
       "status": "active"
     },
     {
+      "id": "coinledger",
+      "name": "CoinLedger",
+      "category": "finance",
+      "affiliate": true,
+      "user_benefit": "10% off crypto tax reports",
+      "coupon_codes": [
+        "CRYPTOTAX10"
+      ],
+      "url": "https://coinledger.io?fpr=yzipn7",
+      "best_for": "Crypto tax reports and portfolio imports across exchanges and wallets",
+      "repos": [
+        "DeclaRenta",
+        "CashPilot",
+        "IBKR-Telegram"
+      ],
+      "status": "active"
+    },
+    {
       "id": "dante-labs",
       "name": "Dante Labs",
       "category": "genomics",
@@ -308,6 +340,75 @@
       "repos": [
         "OwnGenome",
         "OwnHealth"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "adguard-vpn",
+      "name": "AdGuard VPN",
+      "category": "tools",
+      "affiliate": true,
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://adguard-vpn.com?aid=138805",
+      "best_for": "A privacy-focused VPN with its own protocol and split tunnelling",
+      "repos": [
+        "VPN-Bypass"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "adguard",
+      "name": "AdGuard Ad Blocker",
+      "category": "tools",
+      "affiliate": true,
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://adguard.com?aid=138805",
+      "best_for": "System-wide ad and tracker blocking on macOS, iOS, Windows and Android",
+      "repos": [],
+      "status": "active"
+    },
+    {
+      "id": "adguard-dns",
+      "name": "AdGuard DNS",
+      "category": "tools",
+      "affiliate": true,
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://adguard-dns.io?aid=138805",
+      "best_for": "Encrypted DNS filtering for every device and router on your network",
+      "repos": [],
+      "status": "active"
+    },
+    {
+      "id": "better-stack",
+      "name": "Better Stack",
+      "category": "tools",
+      "affiliate": true,
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://betterstack.com/?ref=b-kcns",
+      "best_for": "Uptime monitoring, status pages and log management for self-hosted services",
+      "repos": [
+        "gha-deadman",
+        "SuperChangeDetection",
+        "duplicacy-exporter"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "raycast",
+      "name": "Raycast",
+      "category": "tools",
+      "affiliate": true,
+      "user_benefit": "10% off Raycast Pro",
+      "coupon_codes": [],
+      "url": "https://raycast.com/?via=sergio-fernandez",
+      "best_for": "A fast macOS launcher with extensions, AI commands and developer workflows",
+      "repos": [
+        "VPN-Bypass",
+        "akou"
       ],
       "status": "active"
     },

@@ -77,6 +77,16 @@ categories:
       Places to get your own DNA sequenced. The raw files they deliver (FASTQ, BAM or VCF) are
       what OwnGenome reads to build a private report on your own machine.
 
+  - id: tools
+    title: Privacy, monitoring and developer tools
+    kind: affiliate
+    icon: lucide-shield-check
+    summary: A VPN, ad and DNS blocking, uptime monitoring and a macOS launcher.
+    intro: >-
+      Tools that sit next to the GeiserX projects: a VPN and ad and DNS blocking for your own
+      devices, uptime checks and status pages for self-hosted services, and a launcher for the
+      macOS apps.
+
   - id: cashpilot
     title: Earn with CashPilot
     kind: project
@@ -198,6 +208,15 @@ entries:
     best_for: A hardware wallet that keeps crypto keys off an online computer
     repos: [CashPilot]
 
+  - id: coinledger
+    name: CoinLedger
+    category: finance
+    url: https://coinledger.io?fpr=yzipn7
+    user_benefit: 10% off crypto tax reports
+    coupon_code: CRYPTOTAX10
+    best_for: Crypto tax reports and portfolio imports across exchanges and wallets
+    repos: [DeclaRenta, CashPilot, IBKR-Telegram]
+
   # Genomics and DNA sequencing
   - id: dante-labs
     name: Dante Labs
@@ -207,6 +226,41 @@ entries:
     coupon_code: [OWNGENOME, SERGIO]
     best_for: 30x whole-genome sequencing (WGS) kits whose raw data OwnGenome reads
     repos: [OwnGenome, OwnHealth]
+
+  # Privacy, monitoring and developer tools
+  - id: adguard-vpn
+    name: AdGuard VPN
+    category: tools
+    url: https://adguard-vpn.com?aid=138805
+    best_for: A privacy-focused VPN with its own protocol and split tunnelling
+    repos: [VPN-Bypass]
+
+  - id: adguard
+    name: AdGuard Ad Blocker
+    category: tools
+    url: https://adguard.com?aid=138805
+    best_for: System-wide ad and tracker blocking on macOS, iOS, Windows and Android
+
+  - id: adguard-dns
+    name: AdGuard DNS
+    category: tools
+    url: https://adguard-dns.io?aid=138805
+    best_for: Encrypted DNS filtering for every device and router on your network
+
+  - id: better-stack
+    name: Better Stack
+    category: tools
+    url: https://betterstack.com/?ref=b-kcns
+    best_for: Uptime monitoring, status pages and log management for self-hosted services
+    repos: [gha-deadman, SuperChangeDetection, duplicacy-exporter]
+
+  - id: raycast
+    name: Raycast
+    category: tools
+    url: https://raycast.com/?via=sergio-fernandez
+    user_benefit: 10% off Raycast Pro
+    best_for: A fast macOS launcher with extensions, AI commands and developer workflows
+    repos: [VPN-Bypass, akou]
 
   # Earn with CashPilot
   - id: cashpilot

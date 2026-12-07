@@ -47,6 +47,7 @@ The site is at https://geiserx.github.io/referrals/.
 - [Media and seedboxes](https://geiserx.github.io/referrals/media/)
 - [Finance, crypto tax and hardware wallets](https://geiserx.github.io/referrals/finance/)
 - [Genomics and DNA sequencing](https://geiserx.github.io/referrals/genomics/)
+- [Privacy, monitoring and developer tools](https://geiserx.github.io/referrals/tools/)
 - [Earn with CashPilot](https://geiserx.github.io/referrals/cashpilot/)
 - [Support this project](https://geiserx.github.io/referrals/support/)
 - [JSON feed](https://geiserx.github.io/referrals/referrals.json)
@@ -66,7 +67,9 @@ The [site](https://geiserx.github.io/referrals/) also shows which GeiserX projec
 | **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` | [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) |
 | **$20 credit when you upgrade to a paid plan** | [Railway](https://railway.com?referralCode=QfZlHJ) |
 | **10% off paid plans** with code `G962413` | [CoinTracking](https://cointracking.info?ref=G962413) |
+| **10% off crypto tax reports** with code `CRYPTOTAX10` | [CoinLedger](https://coinledger.io?fpr=yzipn7) |
 | **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` | [Dante Labs](https://dantelabs.com?via=owngenome) |
+| **10% off Raycast Pro** | [Raycast](https://raycast.com/?via=sergio-fernandez) |
 
 ### Cloud, VPS, PaaS and GPU hosting
 
@@ -95,10 +98,19 @@ The [site](https://geiserx.github.io/referrals/) also shows which GeiserX projec
 - [Koinly](https://koinly.io/?via=FFF185D5): Crypto tax reports and portfolio tracking across exchanges and wallets.
 - [BitBox](https://bitbox.swiss/?ref=zqjjajhn): An open-source hardware wallet made in Switzerland.
 - [Ledger](https://shop.ledger.com/?r=338845272f7e): A hardware wallet that keeps crypto keys off an online computer.
+- **10% off crypto tax reports** with code `CRYPTOTAX10`: [CoinLedger](https://coinledger.io?fpr=yzipn7). Crypto tax reports and portfolio imports across exchanges and wallets.
 
 ### Genomics and DNA sequencing
 
 - **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO`: [Dante Labs](https://dantelabs.com?via=owngenome). 30x whole-genome sequencing (WGS) kits whose raw data OwnGenome reads.
+
+### Privacy, monitoring and developer tools
+
+- [AdGuard VPN](https://adguard-vpn.com?aid=138805): A privacy-focused VPN with its own protocol and split tunnelling.
+- [AdGuard Ad Blocker](https://adguard.com?aid=138805): System-wide ad and tracker blocking on macOS, iOS, Windows and Android.
+- [AdGuard DNS](https://adguard-dns.io?aid=138805): Encrypted DNS filtering for every device and router on your network.
+- [Better Stack](https://betterstack.com/?ref=b-kcns): Uptime monitoring, status pages and log management for self-hosted services.
+- **10% off Raycast Pro**: [Raycast](https://raycast.com/?via=sergio-fernandez). A fast macOS launcher with extensions, AI commands and developer workflows.
 
 ### Earn with CashPilot
 
