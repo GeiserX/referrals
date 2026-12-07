@@ -10,8 +10,12 @@ browser first.
 
 ## Change the data
 
-1. Edit `data/referrals.yml`. The comment at the top shows the shape of an entry. `plain_url` is the same site
-   with no referral code.
+1. Edit `data/referrals.yml`. The comment at the top shows the shape of an entry. What `plain_url` holds depends
+   on the category's `kind`:
+   - `affiliate`: the same site as `url`, with no referral code. The generator refuses another site.
+   - `project` (CashPilot): `url` is the project's repository and `plain_url` is the page that lists the referral
+     links it uses.
+   - `support`: the same link as `url`, since a sponsorship link carries no code.
 2. Regenerate and test:
 
    ```bash
