@@ -67,12 +67,12 @@ Some links below are referral links — using them supports GeiserX projects at 
 
 ## Discounts and credits
 
-| Provider | What you get |
+| What you get | Provider |
 |---|---|
-| [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) | **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` |
-| [Railway](https://railway.com?referralCode=QfZlHJ) | **$20 credit when you upgrade to a paid plan** |
-| [CoinTracking](https://cointracking.info?ref=G962413) | **10% off paid plans** with code `G962413` |
-| [Dante Labs](https://dantelabs.com?via=owngenome) | **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` |
+| **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` | [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) |
+| **$20 credit when you upgrade to a paid plan** | [Railway](https://railway.com?referralCode=QfZlHJ) |
+| **10% off paid plans** with code `G962413` | [CoinTracking](https://cointracking.info?ref=G962413) |
+| **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` | [Dante Labs](https://dantelabs.com?via=owngenome) |
 
 ## Machine-readable feed
 

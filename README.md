@@ -17,7 +17,7 @@ YAML file feeds this README, a documentation site and a JSON feed.
 - One file, `data/referrals.yml`, holds every active link; nothing else is edited by hand.
 - Each entry says what it is good for, the discount or credit it gets you when there is one, and the code to type
   at checkout.
-- Each entry lists the GeiserX projects it is used with.
+- Entries list the GeiserX projects they are used with, where there are any.
 - A generator writes this README section, the site pages and the feed, and its `--check` mode fails CI on drift.
 - The generator refuses duplicate ids, non-https URLs, placeholder codes and missing fields.
 - A JSON feed at `referrals.json` lets other repos check that the links they show are current.
@@ -61,17 +61,17 @@ The [site](https://geiserx.github.io/referrals/) also shows which GeiserX projec
 
 ### Discounts and credits
 
-| Provider | What you get |
+| What you get | Provider |
 |---|---|
-| [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) | **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` |
-| [Railway](https://railway.com?referralCode=QfZlHJ) | **$20 credit when you upgrade to a paid plan** |
-| [CoinTracking](https://cointracking.info?ref=G962413) | **10% off paid plans** with code `G962413` |
-| [Dante Labs](https://dantelabs.com?via=owngenome) | **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` |
+| **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` | [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) |
+| **$20 credit when you upgrade to a paid plan** | [Railway](https://railway.com?referralCode=QfZlHJ) |
+| **10% off paid plans** with code `G962413` | [CoinTracking](https://cointracking.info?ref=G962413) |
+| **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` | [Dante Labs](https://dantelabs.com?via=owngenome) |
 
 ### Cloud, VPS, PaaS and GPU hosting
 
-- [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB): **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB`. A Docker-ready Linux VPS for the self-hosted GeiserX apps.
-- [Railway](https://railway.com?referralCode=QfZlHJ): **$20 credit when you upgrade to a paid plan**. Running an app from Git or a Docker image with no server to look after.
+- **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB`: [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB). A Docker-ready Linux VPS for the self-hosted GeiserX apps.
+- **$20 credit when you upgrade to a paid plan**: [Railway](https://railway.com?referralCode=QfZlHJ). Running an app from Git or a Docker image with no server to look after.
 - [Webdock](https://webdock.io/?via=d447af): Fast European Linux VPS for Docker and self-hosted stacks.
 - [MonoVM](https://dashboard.monovm.com/order?aff=2954&p=vps-hosting): VPS and dedicated servers across global locations.
 - [Vast.ai](https://cloud.vast.ai/?ref_id=452772): On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.
@@ -91,14 +91,14 @@ The [site](https://geiserx.github.io/referrals/) also shows which GeiserX projec
 
 ### Finance, crypto tax and hardware wallets
 
-- [CoinTracking](https://cointracking.info?ref=G962413): **10% off paid plans** with code `G962413`. Crypto tax reports and long-term portfolio tracking.
+- **10% off paid plans** with code `G962413`: [CoinTracking](https://cointracking.info?ref=G962413). Crypto tax reports and long-term portfolio tracking.
 - [Koinly](https://koinly.io/?via=FFF185D5): Crypto tax reports and portfolio tracking across exchanges and wallets.
 - [BitBox](https://bitbox.swiss/?ref=zqjjajhn): An open-source hardware wallet made in Switzerland.
 - [Ledger](https://shop.ledger.com/?r=338845272f7e): A hardware wallet that keeps crypto keys off an online computer.
 
 ### Genomics and DNA sequencing
 
-- [Dante Labs](https://dantelabs.com?via=owngenome): **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO`. 30x whole-genome sequencing (WGS) kits whose raw data OwnGenome reads.
+- **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO`: [Dante Labs](https://dantelabs.com?via=owngenome). 30x whole-genome sequencing (WGS) kits whose raw data OwnGenome reads.
 
 ### Earn with CashPilot
 

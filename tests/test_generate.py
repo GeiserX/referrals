@@ -87,6 +87,8 @@ def test_current_entries_and_fits():
         (lambda d: entry(d, "railway").update(user_benefit=""), "non-empty"),
         (lambda d: entry(d, "railway").update(user_benefit="Nothing more"), "leave the field out"),
         (lambda d: entry(d, "railway").update(user_benefit="None"), "leave the field out"),
+        (lambda d: entry(d, "railway").update(user_benefit="No discount"), "leave the field out"),
+        (lambda d: entry(d, "railway").update(user_benefit="No"), "leave the field out"),
         (lambda d: entry(d, "github-sponsors").update(user_benefit="A badge"), "only an affiliate"),
         (lambda d: entry(d, "railway").pop("best_for"), "non-empty"),
         (lambda d: entry(d, "railway").update(category="nope"), "unknown category"),
@@ -263,6 +265,23 @@ def test_used_with_only_when_there_are_repos():
     assert "Used with" not in monovm
     hostinger = hosting[hosting.index("## Hostinger VPS"):hosting.index("## Railway")]
     assert "**Used with:** [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive)" in hostinger
+
+
+@pytest.mark.parametrize("benefit", ["No setup fees for referred customers", "No-fee first year"])
+def test_fee_waiver_is_a_real_benefit(benefit):
+    data = raw()
+    entry(data, "railway")["user_benefit"] = benefit
+    model = generate.validate(data)
+    assert next(e for c in model["categories"] for e in c["entries"] if e["id"] == "railway")["user_benefit"] == benefit
+
+
+def test_readme_puts_the_offer_before_the_link():
+    model = generate.validate(raw())
+    block = generate.render_readme_block(model)
+    for e in generate._deals(model):
+        for line in [l for l in block.splitlines() if f"]({e['url']})" in l]:
+            assert line.index(f"`{e['coupon_codes'][0]}`" if e["coupon_codes"] else f"**{e['user_benefit']}**") \
+                < line.index(e["url"])
 
 
 def test_deals_table_lists_only_real_offers():
