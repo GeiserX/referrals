@@ -31,7 +31,7 @@ SOURCE_URL = f"{REPO_URL}/blob/main/data/referrals.yml"
 NAME = "GeiserX Referrals"
 
 KINDS = ("affiliate", "project", "support")
-STATUSES = ("active", "inactive")
+STATUSES = ("active", "discontinued")
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REPO_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 ICON_RE = re.compile(r"^(lucide|material|fontawesome)-[a-z0-9-]+$")
@@ -411,17 +411,22 @@ def render_disclosure(model: dict) -> str:
 
 
 def render_json(model: dict) -> str:
+    """The feed. `referrals` holds only affiliate links, the list affiliate-audit.py reads to tell an affiliate URL
+    from a plain one; `projects` and `support` hold the rest. `discontinued` lists the affiliate links taken off,
+    so the audit can flag a repo that still shows one."""
     cats = model["categories"]
     kind = {c["id"]: c["kind"] for c in cats}
-    entries = []
+    groups = {"affiliate": [], "project": [], "support": []}
+    discontinued = []
     for e in model["entries"]:
         if e["status"] != "active":
+            if kind[e["category"]] == "affiliate":
+                discontinued.append({"id": e["id"], "url": e["url"], "status": e["status"]})
             continue
         item = {
             "id": e["id"],
             "name": e["name"],
             "category": e["category"],
-            "affiliate": kind[e["category"]] == "affiliate",
             "url": e["url"],
             "plain_url": e["plain_url"],
             "user_benefit": " ".join(e["user_benefit"].split()),
@@ -431,7 +436,7 @@ def render_json(model: dict) -> str:
         }
         if e.get("notes"):
             item["notes"] = " ".join(e["notes"].split())
-        entries.append(item)
+        groups[kind[e["category"]]].append(item)
     doc = {
         "schema_version": 1,
         "name": NAME,
@@ -448,7 +453,10 @@ def render_json(model: dict) -> str:
             }
             for c in cats
         ],
-        "entries": entries,
+        "referrals": groups["affiliate"],
+        "projects": groups["project"],
+        "support": groups["support"],
+        "discontinued": discontinued,
     }
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 

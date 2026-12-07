@@ -16,8 +16,9 @@
 #     repos: [CashPilot]     # optional: GeiserX repos it fits
 #     notes: optional caveat
 #
-# `status` is optional and defaults to `active`. Set `status: inactive` to take an entry off every
-# page and the feed without losing its history in git. Only add a link once it answers in a browser.
+# `status` is optional and defaults to `active`. Set `status: discontinued` when a programme ends or a link is
+# withdrawn: the entry leaves every page, and the feed lists its URL under `discontinued` so the affiliate audit
+# flags any repo that still links it. Only add a link once it answers in a browser.
 
 schema_version: 1
 

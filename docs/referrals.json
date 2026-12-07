@@ -60,12 +60,11 @@
       ]
     }
   ],
-  "entries": [
+  "referrals": [
     {
       "id": "hostinger-vps",
       "name": "Hostinger VPS",
       "category": "hosting",
-      "affiliate": true,
       "url": "https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB",
       "plain_url": "https://www.hostinger.com/vps-hosting",
       "user_benefit": "20% off your first plan",
@@ -83,7 +82,6 @@
       "id": "railway",
       "name": "Railway",
       "category": "hosting",
-      "affiliate": true,
       "url": "https://railway.com?referralCode=QfZlHJ",
       "plain_url": "https://railway.com",
       "user_benefit": "$20 of starter credit",
@@ -98,7 +96,6 @@
       "id": "vast-ai",
       "name": "Vast.ai",
       "category": "hosting",
-      "affiliate": true,
       "url": "https://cloud.vast.ai/?ref_id=452772",
       "plain_url": "https://vast.ai",
       "user_benefit": "Nothing extra",
@@ -115,7 +112,6 @@
       "id": "seeed-studio",
       "name": "Seeed Studio",
       "category": "hardware",
-      "affiliate": true,
       "url": "https://www.seeedstudio.com/?ref=z9chjIn",
       "plain_url": "https://www.seeedstudio.com",
       "user_benefit": "Seeed's current promotions for referred buyers",
@@ -133,7 +129,6 @@
       "id": "freshminers",
       "name": "FreshMiners",
       "category": "hardware",
-      "affiliate": true,
       "url": "https://freshminers.com/?ref=35",
       "plain_url": "https://freshminers.com",
       "user_benefit": "Nothing extra",
@@ -147,7 +142,6 @@
       "id": "koinly",
       "name": "Koinly",
       "category": "finance",
-      "affiliate": true,
       "url": "https://koinly.io/?via=FFF185D5",
       "plain_url": "https://koinly.io",
       "user_benefit": "Nothing extra",
@@ -162,7 +156,6 @@
       "id": "cointracking",
       "name": "CoinTracking",
       "category": "finance",
-      "affiliate": true,
       "url": "https://cointracking.info?ref=G962413",
       "plain_url": "https://cointracking.info",
       "user_benefit": "10% off paid plans",
@@ -177,7 +170,6 @@
       "id": "ledger",
       "name": "Ledger",
       "category": "finance",
-      "affiliate": true,
       "url": "https://shop.ledger.com/?r=338845272f7e",
       "plain_url": "https://shop.ledger.com",
       "user_benefit": "Nothing extra",
@@ -191,7 +183,6 @@
       "id": "bitbox",
       "name": "BitBox",
       "category": "finance",
-      "affiliate": true,
       "url": "https://bitbox.swiss/?ref=zqjjajhn",
       "plain_url": "https://bitbox.swiss",
       "user_benefit": "Nothing extra",
@@ -200,12 +191,13 @@
         "CashPilot"
       ],
       "status": "active"
-    },
+    }
+  ],
+  "projects": [
     {
       "id": "cashpilot",
       "name": "CashPilot",
       "category": "cashpilot",
-      "affiliate": false,
       "url": "https://github.com/GeiserX/CashPilot",
       "plain_url": "https://cashpilot.club/referrals/",
       "user_benefit": "A dashboard for every earning app, server and payout in one place",
@@ -219,12 +211,13 @@
       ],
       "status": "active",
       "notes": "What it earns depends on your country, your ISP and your hardware, and for many setups it is small. CashPilot lists every referral link it uses on its referrals page."
-    },
+    }
+  ],
+  "support": [
     {
       "id": "github-sponsors",
       "name": "GitHub Sponsors",
       "category": "support",
-      "affiliate": false,
       "url": "https://github.com/sponsors/geiserx",
       "plain_url": "https://github.com/sponsors/geiserx",
       "user_benefit": "A monthly or one-time sponsorship, with GitHub's own receipts",
@@ -236,7 +229,6 @@
       "id": "patreon",
       "name": "Patreon",
       "category": "support",
-      "affiliate": false,
       "url": "https://www.patreon.com/geiser",
       "plain_url": "https://www.patreon.com/geiser",
       "user_benefit": "A monthly membership",
@@ -248,7 +240,6 @@
       "id": "buy-me-a-coffee",
       "name": "Buy Me a Coffee",
       "category": "support",
-      "affiliate": false,
       "url": "https://www.buymeacoffee.com/geiser",
       "plain_url": "https://www.buymeacoffee.com/geiser",
       "user_benefit": "A one-time tip, no account needed",
@@ -260,7 +251,6 @@
       "id": "thanks-dev",
       "name": "thanks.dev",
       "category": "support",
-      "affiliate": false,
       "url": "https://thanks.dev/u/gh/geiserx",
       "plain_url": "https://thanks.dev/u/gh/geiserx",
       "user_benefit": "Funding shared out across the open-source projects your code depends on",
@@ -268,5 +258,6 @@
       "repos": [],
       "status": "active"
     }
-  ]
+  ],
+  "discontinued": []
 }
