@@ -10,18 +10,17 @@
 </p>
 
 GeiserX Referrals is the data set behind every affiliate, referral and sponsorship link in the GeiserX projects. One
-YAML file feeds this README, a documentation site and a JSON feed, and every affiliate link sits beside a plain link
-with no code.
+YAML file feeds this README, a documentation site and a JSON feed.
 
 ## Features
 
 - One file, `data/referrals.yml`, holds every active link; nothing else is edited by hand.
-- Each entry states what the reader gets, what it is good for, and any caveat.
-- Every affiliate link has a plain link to the same site with no referral code.
+- Each entry says what it is good for, the discount or credit it gets you when there is one, and the code to type
+  at checkout.
+- Each entry lists the GeiserX projects it is used with.
 - A generator writes this README section, the site pages and the feed, and its `--check` mode fails CI on drift.
 - The generator refuses duplicate ids, non-https URLs, placeholder codes and missing fields.
 - A JSON feed at `referrals.json` lets other repos check that the links they show are current.
-- The disclosure sits in normal text right before the links, as the FTC, EU and Spanish rules ask.
 
 ## Quick start
 
@@ -50,69 +49,66 @@ The site is at https://geiserx.github.io/referrals/.
 - [Genomics and DNA sequencing](https://geiserx.github.io/referrals/genomics/)
 - [Earn with CashPilot](https://geiserx.github.io/referrals/cashpilot/)
 - [Support this project](https://geiserx.github.io/referrals/support/)
-- [Disclosure](https://geiserx.github.io/referrals/disclosure/): what an affiliate link is here and the rules it follows
 - [JSON feed](https://geiserx.github.io/referrals/referrals.json)
 <!-- END GENERATED: docs -->
 
 ## Support this project
 
 <!-- BEGIN GENERATED: links -->
-Every link below funds the GeiserX projects. The [site](https://geiserx.github.io/referrals/) adds what each one is good for, the caveats, and a [JSON feed](https://geiserx.github.io/referrals/referrals.json).
+Some links below are referral links — using them supports GeiserX projects at no extra cost to you.
 
-**Disclosure.** The hosting, storage, hardware, media, finance and genomics links on this page are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.
+The [site](https://geiserx.github.io/referrals/) also shows which GeiserX projects each provider is used with, and the [JSON feed](https://geiserx.github.io/referrals/referrals.json) lists every link.
 
-### Discounts, credits and codes
+### Discounts and credits
 
-What each link gets you. Where there is a code, type it at checkout so the discount applies.
-
-| Provider | What you get | Code at checkout | Plain link |
-|---|---|---|---|
-| [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) | **20% off your first plan.** | `ZETQINFOOMAB` | [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting) |
-| [Railway](https://railway.com?referralCode=QfZlHJ) | **$20 of starter credit.** | No code | [railway.com](https://railway.com) |
-| [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn) | **Seeed's current promotions for referred buyers.** | `z9chjIn` | [seeedstudio.com](https://www.seeedstudio.com) |
-| [CoinTracking](https://cointracking.info?ref=G962413) | **10% off paid plans.** | `G962413` | [cointracking.info](https://cointracking.info) |
-| [Dante Labs](https://dantelabs.com?via=owngenome) | **10% off 30x whole-genome sequencing kits with code OWNGENOME or SERGIO.** | `OWNGENOME` | [dantelabs.com](https://dantelabs.com) |
+| Provider | What you get |
+|---|---|
+| [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) | **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` |
+| [Railway](https://railway.com?referralCode=QfZlHJ) | **$20 credit when you upgrade to a paid plan** |
+| [CoinTracking](https://cointracking.info?ref=G962413) | **10% off paid plans** with code `G962413` |
+| [Dante Labs](https://dantelabs.com?via=owngenome) | **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` |
 
 ### Cloud, VPS, PaaS and GPU hosting
 
-- [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB): **20% off your first plan**, code `ZETQINFOOMAB` ([plain link](https://www.hostinger.com/vps-hosting)).
-- [Railway](https://railway.com?referralCode=QfZlHJ): **$20 of starter credit** ([plain link](https://railway.com)).
-- [Vast.ai](https://cloud.vast.ai/?ref_id=452772): Renting GPUs by the hour for transcription, encoding and AI workloads ([plain link](https://vast.ai)).
+- [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB): **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB`. A Docker-ready Linux VPS for the self-hosted GeiserX apps.
+- [Railway](https://railway.com?referralCode=QfZlHJ): **$20 credit when you upgrade to a paid plan**. Running an app from Git or a Docker image with no server to look after.
+- [Webdock](https://webdock.io/?via=d447af): Fast European Linux VPS for Docker and self-hosted stacks.
+- [MonoVM](https://dashboard.monovm.com/order?aff=2954&p=vps-hosting): VPS and dedicated servers across global locations.
+- [Vast.ai](https://cloud.vast.ai/?ref_id=452772): On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.
 
 ### Cloud storage and encrypted backups
 
-- [pCloud](https://partner.pcloud.com/r/159820): WebDAV backup target for Duplicacy and off-site storage for Telegram-Archive, Wayback-Archive and Paperless ([plain link](https://www.pcloud.com)).
+- [pCloud](https://partner.pcloud.com/r/159820): WebDAV backup target for Duplicacy and encrypted off-site archives.
 
 ### Smart home and homelab hardware
 
-- [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn): **Seeed's current promotions for referred buyers**, code `z9chjIn` ([plain link](https://www.seeedstudio.com)).
-- [FreshMiners](https://freshminers.com/?ref=35): Network devices and homelab hardware shipped from the EU ([plain link](https://freshminers.com)).
+- [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn): Home Assistant Green, reComputer mini PCs, single-board computers and sensors.
+- [FreshMiners](https://freshminers.com/?ref=35): DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands.
 
 ### Media and seedboxes
 
-- [RapidSeedbox](https://members.rapidseedbox.com/aff.php?aff=2342): Managed seedboxes with Jellyfin/Plex and high-speed transfers, for remote media automation ([plain link](https://www.rapidseedbox.com)).
+- [RapidSeedbox](https://members.rapidseedbox.com/aff.php?aff=2342): Managed seedboxes with Jellyfin/Plex streaming, for remote media automation.
 
 ### Finance, crypto tax and hardware wallets
 
-- [Koinly](https://koinly.io/?via=FFF185D5): Crypto tax reports and portfolio tracking across exchanges and wallets ([plain link](https://koinly.io)).
-- [CoinTracking](https://cointracking.info?ref=G962413): **10% off paid plans**, code `G962413` ([plain link](https://cointracking.info)).
-- [Ledger](https://shop.ledger.com/?r=338845272f7e): A hardware wallet that keeps crypto keys off an online computer ([plain link](https://shop.ledger.com)).
-- [BitBox](https://bitbox.swiss/?ref=zqjjajhn): An open-source hardware wallet made in Switzerland ([plain link](https://bitbox.swiss)).
+- [CoinTracking](https://cointracking.info?ref=G962413): **10% off paid plans** with code `G962413`. Crypto tax reports and long-term portfolio tracking.
+- [Koinly](https://koinly.io/?via=FFF185D5): Crypto tax reports and portfolio tracking across exchanges and wallets.
+- [BitBox](https://bitbox.swiss/?ref=zqjjajhn): An open-source hardware wallet made in Switzerland.
+- [Ledger](https://shop.ledger.com/?r=338845272f7e): A hardware wallet that keeps crypto keys off an online computer.
 
 ### Genomics and DNA sequencing
 
-- [Dante Labs](https://dantelabs.com?via=owngenome): **10% off 30x whole-genome sequencing kits with code OWNGENOME or SERGIO** ([plain link](https://dantelabs.com)).
+- [Dante Labs](https://dantelabs.com?via=owngenome): **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO`. 30x whole-genome sequencing (WGS) kits whose raw data OwnGenome reads.
 
 ### Earn with CashPilot
 
-- [CashPilot](https://github.com/GeiserX/CashPilot): A dashboard for every earning app, server and payout in one place. It signs you up through [referral links](https://cashpilot.club/referrals/).
+- [CashPilot](https://github.com/GeiserX/CashPilot): A self-hosted dashboard for bandwidth sharing, storage, DePIN and GPU compute apps on hardware you already have.
 
 ### Direct support
 
 A star on GitHub helps other people find the projects.
 
-- [GitHub Sponsors](https://github.com/sponsors/geiserx): A monthly or one-time sponsorship, with GitHub's own receipts.
-- [Patreon](https://www.patreon.com/geiser): A monthly membership.
+- [GitHub Sponsors](https://github.com/sponsors/geiserx): A monthly or one-time sponsorship from your GitHub account, with GitHub's own receipts.
 - [Buy Me a Coffee](https://www.buymeacoffee.com/geiser): A one-time tip, no account needed.
 - [thanks.dev](https://thanks.dev/u/gh/geiserx): Funding shared out across the open-source projects your code depends on.
 <!-- END GENERATED: links -->

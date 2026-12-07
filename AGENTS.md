@@ -9,7 +9,7 @@ The single source of truth for every affiliate, referral and sponsorship link th
 
 - the `docs` and `links` blocks in `README.md` (between the `GENERATED` markers),
 - the `nav` block in `zensical.toml`,
-- `docs/index.md`, `docs/disclosure.md`, one `docs/<category>.md` per category, and `docs/referrals.json`.
+- `docs/index.md`, one `docs/<category>.md` per category, and `docs/referrals.json`.
 
 Never edit a generated file by hand. Change the data or the generator, then run `python scripts/generate.py`.
 
@@ -17,8 +17,9 @@ Never edit a generated file by hand. Change the data or the generator, then run 
 
 1. Open the link in a real browser and confirm it loads. Several shops sit behind a bot challenge that answers
    403 to curl, so a 403 from curl is not proof that a link is dead.
-2. Add the entry to `data/referrals.yml` (the comment at the top shows the shape). For an affiliate entry,
-   `plain_url` is the same site with no code; `CONTRIBUTING.md` says what it holds for project and support entries.
+2. Add the entry to `data/referrals.yml` (the comment at the top shows the shape). Set `user_benefit` and
+   `coupon_code` only when the reader really gets a discount, a credit or a code; otherwise leave them out.
+   List in `repos` only the GeiserX projects the provider is genuinely used with.
 3. `pip install -r scripts/requirements.txt`, then `python scripts/generate.py`, then
    `python -m pytest -q tests` and `python scripts/generate.py --check`.
 
@@ -26,7 +27,7 @@ Never edit a generated file by hand. Change the data or the generator, then run 
 
 - Licence: CC0-1.0.
 - Never a placeholder code, a secret, an account id, a vault id or the name of a private server in this repo.
-- The disclosure stays in normal text right before the links: never small print, a footnote or a collapsed block.
+- Each page with referral links opens with one calm sentence saying so, in normal text, before the links.
 - Commits follow Conventional Commits. Every change reaches `main` through a pull request with green CI.
 - No AI attribution anywhere: no `Co-Authored-By` trailers, no "Generated with" lines.
 

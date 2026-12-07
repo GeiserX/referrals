@@ -5,6 +5,7 @@ from __future__ import annotations
 import copy
 import json
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 
@@ -44,17 +45,32 @@ def test_generated_files_are_current():
 def test_no_placeholder_or_http_anywhere_in_feed():
     feed = json.loads((ROOT / "docs" / "referrals.json").read_text(encoding="utf-8"))
     for e in feed["entries"]:
-        for key in ("url", "plain_url"):
-            assert e[key].startswith("https://"), e
-            assert "pending" not in e[key].lower(), e
+        assert e["url"].startswith("https://"), e
+        assert "pending" not in e["url"].lower(), e
 
 
-def test_every_affiliate_entry_has_a_distinct_plain_link():
+def test_feed_entries_carry_only_the_referral_link():
     feed = json.loads((ROOT / "docs" / "referrals.json").read_text(encoding="utf-8"))
     affiliates = [e for e in feed["entries"] if e["affiliate"]]
     assert affiliates
-    for e in affiliates:
-        assert e["url"] != e["plain_url"]
+    for e in feed["entries"]:
+        assert [k for k in e if k.endswith("url")] == ["url"], e
+
+
+def test_current_entries_and_fits():
+    model = generate.validate(raw())
+    by_id = {e["id"]: e for e in model["entries"]}
+    assert {"webdock", "monovm"} <= set(by_id)
+    assert by_id["webdock"]["url"] == "https://webdock.io/?via=d447af"
+    assert by_id["monovm"]["url"] == "https://dashboard.monovm.com/order?aff=2954&p=vps-hosting"
+    assert by_id["hostinger-vps"]["user_benefit"] == "Up to 20% off your first 12+ month plan (new customers)"
+    assert by_id["railway"]["user_benefit"] == "$20 credit when you upgrade to a paid plan"
+    assert by_id["dante-labs"]["coupon_codes"] == ["OWNGENOME", "SERGIO"]
+    # A datacenter VPS is the wrong place for CashPilot's bandwidth apps.
+    assert "CashPilot" not in by_id["hostinger-vps"]["repos"]
+    assert "CashPilot" not in by_id["vast-ai"]["repos"]
+    assert {e["name"] for e in model["entries"] if e["category"] == "support"} == {
+        "GitHub Sponsors", "Buy Me a Coffee", "thanks.dev"}
 
 
 # --------------------------------------------------------------------------- validation must go red
@@ -69,20 +85,25 @@ def test_every_affiliate_entry_has_a_distinct_plain_link():
         (lambda d: entry(d, "railway").update(url="railway.com"), "https URL"),
         (lambda d: entry(d, "railway").update(url="https://railway.com/?a= b"), "whitespace"),
         (lambda d: entry(d, "railway").update(user_benefit=""), "non-empty"),
+        (lambda d: entry(d, "railway").update(user_benefit="Nothing more"), "leave the field out"),
+        (lambda d: entry(d, "railway").update(user_benefit="None"), "leave the field out"),
+        (lambda d: entry(d, "github-sponsors").update(user_benefit="A badge"), "only an affiliate"),
         (lambda d: entry(d, "railway").pop("best_for"), "non-empty"),
         (lambda d: entry(d, "railway").update(category="nope"), "unknown category"),
         (lambda d: entry(d, "railway").update(status="maybe"), "status"),
         (lambda d: entry(d, "railway").update(colour="red"), "unknown keys"),
         (lambda d: entry(d, "railway").update(id="Railway_1"), "kebab-case"),
-        (lambda d: entry(d, "railway").update(plain_url=entry(d, "railway")["url"]), "must differ"),
-        (lambda d: entry(d, "railway").update(plain_url="https://render.com"), "same site"),
+        (lambda d: entry(d, "railway").update(mirror_url="https://railway.com"), "unknown keys"),
         (lambda d: entry(d, "railway").update(repos="LynxPrompt"), "repos"),
         (lambda d: entry(d, "railway").update(repos=["LynxPrompt", "LynxPrompt"]), "twice"),
         (lambda d: entry(d, "railway").update(coupon_code="has space"), "coupon_code"),
         (lambda d: entry(d, "railway").update(coupon_code="AB"), "coupon_code"),
         (lambda d: entry(d, "railway").update(coupon_code=123456), "coupon_code"),
+        (lambda d: entry(d, "railway").update(coupon_code=[]), "coupon_code"),
+        (lambda d: entry(d, "railway").update(coupon_code=["SAVE10", "SAVE10"]), "twice"),
+        (lambda d: entry(d, "railway").update(coupon_code=["SAVE10", "has space"]), "coupon_code"),
         (lambda d: entry(d, "railway").update(coupon_code="TODO123"), "placeholder"),
-        (lambda d: entry(d, "patreon").update(coupon_code="SAVE10"), "only an affiliate"),
+        (lambda d: entry(d, "buy-me-a-coffee").update(coupon_code="SAVE10"), "only an affiliate"),
         (lambda d: d["categories"].append(copy.deepcopy(d["categories"][0])), "duplicate category id"),
         (lambda d: d["categories"][0].update(kind="shop"), "kind"),
         (lambda d: d["categories"][0].update(id="index"), "reserved"),
@@ -112,24 +133,27 @@ def test_inactive_entry_disappears_from_every_output():
 # --------------------------------------------------------------------------- rendering
 
 
-def test_disclosure_comes_before_the_first_affiliate_link():
+def test_disclosure_is_one_sentence_before_the_first_affiliate_link():
     model = generate.validate(raw())
+    sentence = generate.DISCLOSURE
     for cat in model["categories"]:
         page = generate.render_category(cat)
         if cat["kind"] != "affiliate":
             continue
         first_link = min(page.index(e["url"]) for e in cat["entries"])
-        assert 0 < page.index("**Disclosure.**") < first_link, cat["id"]
-    block = generate.render_readme_block(model)
-    assert block.index("**Disclosure.**") < block.index("https://www.hostinger.com")
-    assert "<sub>" not in block and "<details>" not in block
+        assert 0 < page.index(sentence) < first_link, cat["id"]
+        assert page.count(sentence) == 1, cat["id"]
+    for text in (generate.render_readme_block(model), generate.render_index(model)):
+        assert text.count(sentence) == 1
+        assert text.index(sentence) < text.index("https://www.hostinger.com")
+        assert "<sub>" not in text and "<details>" not in text
 
 
 def test_every_page_is_linked_from_index_and_in_nav():
     model = generate.validate(raw())
     index = generate.render_index(model)
     nav = generate.render_nav(model)
-    pages = [f"{c['id']}.md" for c in model["categories"]] + ["disclosure.md", "referrals.json"]
+    pages = [f"{c['id']}.md" for c in model["categories"]] + ["referrals.json"]
     for page in pages:
         assert f"({page})" in index, page
     for page in pages[:-1]:
@@ -138,11 +162,11 @@ def test_every_page_is_linked_from_index_and_in_nav():
 
 def test_pages_have_one_h1_first():
     model = generate.validate(raw())
-    pages = [generate.render_category(c) for c in model["categories"]] + [generate.render_disclosure(model)]
+    pages = [generate.render_category(c) for c in model["categories"]] + [generate.render_index(model)]
     for page in pages:
         headings = [line for line in page.splitlines() if line.startswith("# ")]
         assert len(headings) == 1
-        assert page.startswith("# ")
+        assert page.startswith("# ") or page.startswith("---\nhide:")
 
 
 def test_output_is_deterministic():
@@ -187,55 +211,71 @@ def test_splice_needs_exactly_one_marker_pair():
     assert generate.splice(text, "links", "new") == "a\n<!-- BEGIN GENERATED: links -->\nnew\n<!-- END GENERATED: links -->\nb"
 
 
-# --------------------------------------------------------------------------- coupons and benefits come first
+# --------------------------------------------------------------------------- offers come first
 
 
 def test_coupon_codes_reach_every_output():
     model = generate.validate(raw())
-    coupons = {e["id"]: e["coupon_code"] for e in model["entries"] if e.get("coupon_code")}
-    assert coupons["dante-labs"] == "OWNGENOME"
-    assert coupons["hostinger-vps"] == "ZETQINFOOMAB"
+    coupons = {e["id"]: e["coupon_codes"] for e in model["entries"] if e["coupon_codes"]}
+    assert coupons["hostinger-vps"] == ["ZETQINFOOMAB"]
+    assert coupons["cointracking"] == ["G962413"]
     feed = json.loads(generate.render_json(model))
     by_id = {e["id"]: e for e in feed["entries"]}
-    for eid, code in coupons.items():
-        assert by_id[eid]["coupon_code"] == code
-        assert f"`{code}`" in generate.render_readme_block(model)
-        assert f"`{code}`" in generate.render_index(model)
-        assert f"`{code}`" in generate.render_disclosure(model)
-    assert by_id["koinly"]["coupon_code"] is None
-    # The benefit and the code come before the links in every feed entry.
+    readme, index = generate.render_readme_block(model), generate.render_index(model)
+    for eid, codes in coupons.items():
+        assert by_id[eid]["coupon_codes"] == codes
+        page = generate.render_category(next(c for c in model["categories"] if c["id"] == by_id[eid]["category"]))
+        for code in codes:
+            assert f"`{code}`" in readme and f"`{code}`" in index and f"`{code}`" in page
+    assert by_id["koinly"]["coupon_codes"] == []
+    assert by_id["koinly"]["user_benefit"] is None
     keys = list(by_id["dante-labs"])
-    assert keys.index("user_benefit") < keys.index("coupon_code") < keys.index("url")
+    assert keys.index("user_benefit") < keys.index("coupon_codes") < keys.index("url")
 
 
-def test_benefit_and_code_come_before_the_links_on_each_page():
+def test_offer_comes_before_the_link_on_each_page():
     model = generate.validate(raw())
     for cat in model["categories"]:
-        if cat["kind"] != "affiliate":
-            continue
         page = generate.render_category(cat)
         for e in cat["entries"]:
             section = page[page.index(f"## {e['name']}"):]
-            assert section.index("**What you get:**") < section.index(e["url"])
-            if e.get("coupon_code"):
-                assert section.index(f"**Code at checkout:** `{e['coupon_code']}`") < section.index(e["url"])
+            if e.get("user_benefit"):
+                assert section.index(f"**{e['user_benefit']}**") < section.index(e["url"])
+            for code in e["coupon_codes"]:
+                assert section.index(f"`{code}`") < section.index(e["url"])
+            # the link sits on a clean call to action named after the provider
+            assert f"[Go to {e['name']}]({e['url']})" in section
 
 
-def test_deals_table_skips_nothing_extra_and_sits_before_the_category_lists():
+def test_entry_without_benefit_shows_what_it_is_good_for():
     model = generate.validate(raw())
     block = generate.render_readme_block(model)
-    deals = block[block.index("### Discounts, credits and codes"):block.index("### Cloud, VPS")]
-    assert "Dante Labs" in deals and "Hostinger" in deals
-    assert "Koinly" not in deals and "Vast.ai" not in deals and "pCloud" not in deals
-    # each direct affiliate link in the README table has its plain link beside it
-    assert "| Plain link |" in deals and "[dantelabs.com](https://dantelabs.com)" in deals
+    assert "- [Vast.ai](https://cloud.vast.ai/?ref_id=452772): On-demand GPUs by the hour" in block
+    hosting = generate.render_category(next(c for c in model["categories"] if c["id"] == "hosting"))
+    vast = hosting[hosting.index("## Vast.ai"):]
+    assert vast.split("\n")[2].startswith("On-demand GPUs by the hour")
 
 
-def test_deals_skip_nothing_extra_written_across_lines():
-    data = raw()
-    entry(data, "vast-ai")["user_benefit"] = "Nothing\nextra"
-    ids = {e["id"] for e in generate._deals(generate.validate(data))}
-    assert "vast-ai" not in ids
+def test_used_with_only_when_there_are_repos():
+    model = generate.validate(raw())
+    hosting = generate.render_category(next(c for c in model["categories"] if c["id"] == "hosting"))
+    monovm = hosting[hosting.index("## MonoVM"):hosting.index("## Vast.ai")]
+    assert "Used with" not in monovm
+    hostinger = hosting[hosting.index("## Hostinger VPS"):hosting.index("## Railway")]
+    assert "**Used with:** [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive)" in hostinger
+
+
+def test_deals_table_lists_only_real_offers():
+    model = generate.validate(raw())
+    block = generate.render_readme_block(model)
+    deals = block[block.index("### Discounts and credits"):block.index("### Cloud, VPS")]
+    for name in ("Hostinger VPS", "Railway", "CoinTracking", "Dante Labs"):
+        assert f"[{name}](" in deals
+    for name in ("Koinly", "Vast.ai", "pCloud", "Webdock", "MonoVM"):
+        assert name not in deals
+    index = generate.render_index(model)
+    # the home page table links each provider straight to its referral link
+    assert "| [Dante Labs](https://dantelabs.com?via=owngenome) |" in index
 
 
 def test_coupon_code_with_a_trailing_newline_is_refused():
@@ -243,3 +283,50 @@ def test_coupon_code_with_a_trailing_newline_is_refused():
     entry(data, "railway")["coupon_code"] = "SAVE10\n"
     with pytest.raises(generate.DataError, match="coupon_code"):
         generate.validate(data)
+
+
+# --------------------------------------------------------------------------- nothing self-defeating ships
+
+# Built from fragments so this file does not contain the words it bans.
+BANNED = [
+    "plain" + "_url", "plain " + "link", "nothing " + "extra", "fits" + ":", "no " + "code",
+    "non-" + "affiliate", "without " + "referral", "prefer not to be " + "referred",
+    "patr" + "eon", "public" + "idad", "advert" + "isement", "advert" + "ising", "disclos" + "ure.md",
+]
+# CC0's legal text uses one of the banned words and cannot be edited.
+NOT_SCANNED = {"LICENSE"}
+
+
+def _tracked_text_files():
+    out = subprocess.run(["git", "ls-files", "-z"], cwd=ROOT, capture_output=True, check=True).stdout
+    for rel in out.decode().split("\0"):
+        path = ROOT / rel
+        if not rel or rel in NOT_SCANNED or not path.is_file():
+            continue
+        try:
+            yield rel, path.read_text(encoding="utf-8")
+        except UnicodeDecodeError:
+            continue
+
+
+def test_banned_phrases_appear_in_no_generated_output():
+    for path, text in generate.outputs(generate.validate(raw())).items():
+        low = text.lower()
+        for phrase in BANNED:
+            assert phrase not in low, (path.name, phrase)
+
+
+def test_banned_phrases_appear_in_no_tracked_file():
+    files = dict(_tracked_text_files())
+    assert "data/referrals.yml" in files and "README.md" in files
+    for rel, text in files.items():
+        low = text.lower()
+        for phrase in BANNED:
+            assert phrase not in low, (rel, phrase)
+
+
+def test_banned_phrase_check_can_go_red():
+    data = raw()
+    entry(data, "railway")["best_for"] = "Use the pl" + "ain link if you like"
+    page = generate.render_category(next(c for c in generate.validate(data)["categories"] if c["id"] == "hosting"))
+    assert any(phrase in page.lower() for phrase in BANNED)
