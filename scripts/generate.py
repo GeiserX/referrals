@@ -7,7 +7,7 @@
 Generated outputs:
   README.md        the blocks between the BEGIN/END GENERATED: docs and links markers
   zensical.toml    the nav between the BEGIN/END GENERATED: nav markers
-  docs/index.md, docs/disclosure.md, docs/<category>.md for every category
+  docs/index.md, docs/<category>.md for every category
   docs/referrals.json
 
 Everything else in the repo is written by hand.
@@ -37,20 +37,16 @@ REPO_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 ICON_RE = re.compile(r"^(lucide|material|fontawesome)-[a-z0-9-]+$")
 COUPON_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$")
 PLACEHOLDER_RE = re.compile(r"pending|placeholder|todo|xxx|example\.(com|org)|<|>|\{|\}", re.I)
+# A benefit that says the reader gets nothing is noise: leave `user_benefit` out instead.
+EMPTY_BENEFIT_RE = re.compile(r"^\s*(nothing|none|no)\b", re.I)
 
 CATEGORY_REQUIRED = ("id", "title", "kind", "icon", "summary", "intro")
 CATEGORY_OPTIONAL = ("page_title",)
-ENTRY_REQUIRED = ("id", "name", "category", "url", "plain_url", "user_benefit", "best_for")
-ENTRY_OPTIONAL = ("repos", "notes", "status", "coupon_code")
+ENTRY_REQUIRED = ("id", "name", "category", "url", "best_for")
+ENTRY_OPTIONAL = ("user_benefit", "coupon_code", "repos", "notes", "status")
 
-NOTHING_EXTRA = "Nothing extra"
-GENERATED_NOTE ="<!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->"
-
-DISCLOSURE = (
-    "**Disclosure.** The {what} links on this {where} are affiliate or referral links: if you sign up "
-    "or buy through them, the maintainer earns a commission or a credit at no extra cost to you. "
-    "Each one has a plain link beside it that carries no code."
-)
+GENERATED_NOTE = "<!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->"
+DISCLOSURE = "Some links below are referral links — using them supports GeiserX projects at no extra cost to you."
 
 
 class DataError(ValueError):
@@ -80,10 +76,18 @@ def _https_url(where: str, key: str, value) -> str:
     return value
 
 
-def _site(url: str) -> str:
-    """The registrable part of a host, good enough for the sites listed here: shop.ledger.com -> ledger.com."""
-    host = urlsplit(url).hostname or ""
-    return ".".join(host.split(".")[-2:])
+def _codes(where: str, value) -> list[str]:
+    codes = value if isinstance(value, list) else [value]
+    if not codes:
+        raise DataError(f"{where}: `coupon_code` must be a code or a non-empty list of codes")
+    for code in codes:
+        if not isinstance(code, str) or not COUPON_RE.fullmatch(code):
+            raise DataError(f"{where}: `coupon_code` must be 3-40 letters, digits, - or _, got {code!r}")
+        if PLACEHOLDER_RE.search(code):
+            raise DataError(f"{where}: `coupon_code` looks like a placeholder, not a live code: {code!r}")
+    if len(set(codes)) != len(codes):
+        raise DataError(f"{where}: `coupon_code` lists a code twice")
+    return codes
 
 
 def validate(data) -> dict:
@@ -113,8 +117,8 @@ def validate(data) -> dict:
         where = f"category {cid!r}"
         if not ID_RE.match(cid):
             raise DataError(f"{where}: `id` must be lowercase kebab-case")
-        if cid in ("index", "disclosure"):
-            raise DataError(f"{where}: `id` {cid!r} is reserved for a fixed page")
+        if cid == "index":
+            raise DataError(f"{where}: `id` {cid!r} is reserved for the home page")
         if cid in seen:
             raise DataError(f"{where}: duplicate category id")
         seen.add(cid)
@@ -156,13 +160,7 @@ def validate(data) -> dict:
         if raw["category"] not in by_id:
             raise DataError(f"{where}: unknown category {raw['category']!r}")
         _https_url(where, "url", raw["url"])
-        _https_url(where, "plain_url", raw["plain_url"])
         kind = by_id[raw["category"]]["kind"]
-        if kind == "affiliate":
-            if raw["url"] == raw["plain_url"]:
-                raise DataError(f"{where}: an affiliate `url` must differ from its `plain_url`")
-            if _site(raw["url"]) != _site(raw["plain_url"]):
-                raise DataError(f"{where}: `url` and `plain_url` must be on the same site")
         entry = dict(raw)
         entry["status"] = raw.get("status", "active")
         if entry["status"] not in STATUSES:
@@ -175,14 +173,17 @@ def validate(data) -> dict:
         entry["repos"] = repos
         if "notes" in raw:
             _text(where, "notes", raw["notes"])
+        if "user_benefit" in raw:
+            _text(where, "user_benefit", raw["user_benefit"])
+            if EMPTY_BENEFIT_RE.match(raw["user_benefit"]):
+                raise DataError(f"{where}: `user_benefit` says the reader gets nothing; leave the field out instead")
+            if kind != "affiliate":
+                raise DataError(f"{where}: only an affiliate entry can have a `user_benefit`")
+        entry["coupon_codes"] = []
         if "coupon_code" in raw:
-            code = raw["coupon_code"]
-            if not isinstance(code, str) or not COUPON_RE.fullmatch(code):
-                raise DataError(f"{where}: `coupon_code` must be 3-40 letters, digits, - or _, got {code!r}")
-            if PLACEHOLDER_RE.search(code):
-                raise DataError(f"{where}: `coupon_code` looks like a placeholder, not a live code: {code!r}")
             if kind != "affiliate":
                 raise DataError(f"{where}: only an affiliate entry can have a `coupon_code`")
+            entry["coupon_codes"] = _codes(where, raw["coupon_code"])
         out.append(entry)
 
     for cat in cats:
@@ -200,15 +201,13 @@ def load(path: Path = DATA) -> dict:
 # --------------------------------------------------------------------------- rendering
 
 
-def _display(url: str) -> str:
-    """hostinger.com/vps-hosting for https://www.hostinger.com/vps-hosting?REFERRALCODE=..."""
-    parts = urlsplit(url)
-    host = parts.netloc[4:] if parts.netloc.startswith("www.") else parts.netloc
-    return host + parts.path.rstrip("/")
+def _flat(text: str) -> str:
+    return " ".join(text.split())
 
 
 def _sentence(text: str) -> str:
-    text = " ".join(text.split())
+    text = _flat(text)
+    text = text[0].upper() + text[1:]
     return text if text.endswith((".", "!", "?")) else text + "."
 
 
@@ -216,87 +215,74 @@ def _repo_links(repos: list[str]) -> str:
     return ", ".join(f"[{r}](https://github.com/GeiserX/{r})" for r in repos)
 
 
-def _affiliate_titles(cats: list[dict]) -> str:
-    titles = [c["id"].replace("-", " ") for c in cats if c["kind"] == "affiliate"]
-    if len(titles) == 1:
-        return titles[0]
-    return ", ".join(titles[:-1]) + " and " + titles[-1]
-
-
 def _page(cat: dict) -> str:
     return f"{cat['id']}.md"
 
 
-def _benefit(e: dict) -> str:
-    return " ".join(e["user_benefit"].split())
+def _link(e: dict) -> str:
+    return f"[{e['name']}]({e['url']})"
 
 
-def _code(e: dict) -> str:
-    return f"`{e['coupon_code']}`" if e.get("coupon_code") else "No code"
+def _code_text(e: dict) -> str:
+    """`ZETQINFOOMAB`, or `OWNGENOME` or `SERGIO`."""
+    return " or ".join(f"`{c}`" for c in e["coupon_codes"])
+
+
+def _offer(e: dict) -> str:
+    """The benefit in bold, then the code: **10% off paid plans** with code `G962413`. Empty when neither."""
+    parts = []
+    if e.get("user_benefit"):
+        parts.append(f"**{_flat(e['user_benefit'])}**")
+    if e["coupon_codes"]:
+        parts.append(f"with code {_code_text(e)}" if parts else f"Code {_code_text(e)}")
+    return " ".join(parts)
 
 
 def _deals(model: dict) -> list[dict]:
     """Affiliate entries that give the reader something: a discount, a credit or a code."""
     return [e for c in model["categories"] if c["kind"] == "affiliate" for e in c["entries"]
-            if e.get("coupon_code") or _benefit(e) != NOTHING_EXTRA]
+            if e.get("user_benefit") or e["coupon_codes"]]
 
 
 def _cell(text: str) -> str:
     return text.replace("|", "\\|")
 
 
-def _deals_table(model: dict, link, plain: bool = False) -> list[str]:
-    """`plain` adds a column with each provider's plain link, for a table of direct affiliate links."""
-    head, rule = "| Provider | What you get | Code at checkout |", "|---|---|---|"
-    if plain:
-        head, rule = head + " Plain link |", rule + "---|"
-    rows = [head, rule]
-    for e in _deals(model):
-        row = f"| {link(e)} | **{_cell(_sentence(_benefit(e)))}** | {_code(e)} |"
-        rows.append(row + f" [{_display(e['plain_url'])}]({e['plain_url']}) |" if plain else row)
+def _deals_table(model: dict) -> list[str]:
+    rows = ["| Provider | What you get |", "|---|---|"]
+    rows += [f"| {_link(e)} | {_cell(_offer(e))} |" for e in _deals(model)]
     return rows
 
 
+def _support_names(model: dict) -> str:
+    names = [e["name"] for c in model["categories"] if c["kind"] == "support" for e in c["entries"]]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
 def render_readme_block(model: dict) -> str:
-    cats = model["categories"]
     lines = [
-        f"Every link below funds the GeiserX projects. The [site]({SITE_URL}) adds what each one is good for, "
-        f"the caveats, and a [JSON feed]({SITE_URL}referrals.json).",
+        DISCLOSURE,
         "",
-        DISCLOSURE.format(what=_affiliate_titles(cats), where="page"),
+        f"The [site]({SITE_URL}) also shows which GeiserX projects each provider is used with, and the "
+        f"[JSON feed]({SITE_URL}referrals.json) lists every link.",
         "",
-        "### Discounts, credits and codes",
+        "### Discounts and credits",
         "",
-        "What each link gets you. Where there is a code, type it at checkout so the discount applies.",
-        "",
-        *_deals_table(model, lambda e: f"[{e['name']}]({e['url']})", plain=True),
+        *_deals_table(model),
     ]
-    for cat in cats:
+    for cat in model["categories"]:
         lines += ["", f"### {cat['title']}", ""]
         if cat["kind"] == "support":
             lines += ["A star on GitHub helps other people find the projects.", ""]
         for e in cat["entries"]:
-            # "Nothing extra" tells a README reader nothing; say what the provider is for instead.
-            text = e["user_benefit"] if _benefit(e) != NOTHING_EXTRA else e["best_for"]
-            text = " ".join(text.split())
-            text = text[0].upper() + text[1:]
-            if cat["kind"] == "affiliate":
-                if _benefit(e) != NOTHING_EXTRA:
-                    text = f"**{text}**"
-                if e.get("coupon_code") and e["coupon_code"] not in text:
-                    text += f", code `{e['coupon_code']}`"
-                lines.append(f"- [{e['name']}]({e['url']}): {text} ([plain link]({e['plain_url']})).")
-            elif cat["kind"] == "project":
-                lines.append(f"- [{e['name']}]({e['url']}): {_sentence(text)} "
-                             f"It signs you up through [referral links]({e['plain_url']}).")
-            else:
-                lines.append(f"- [{e['name']}]({e['url']}): {_sentence(text)}")
+            offer = _offer(e)
+            lead = f"{offer}. " if offer else ""
+            lines.append(f"- {_link(e)}: {lead}{_sentence(e['best_for'])}")
     return "\n".join(lines)
 
 
 def render_docs_list(model: dict) -> str:
     lines = [f"- [{c['page_title']}]({SITE_URL}{c['id']}/)" for c in model["categories"]]
-    lines.append(f"- [Disclosure]({SITE_URL}disclosure/): what an affiliate link is here and the rules it follows")
     lines.append(f"- [JSON feed]({SITE_URL}referrals.json)")
     return "\n".join(lines)
 
@@ -304,29 +290,21 @@ def render_docs_list(model: dict) -> str:
 def render_category(cat: dict) -> str:
     out = [f"# {cat['page_title']}", "", _sentence(cat["intro"])]
     if cat["kind"] == "affiliate":
-        out += ["", DISCLOSURE.format(what="provider", where="page")]
+        out += ["", DISCLOSURE]
     if cat["kind"] == "support":
-        out += ["", f"A star on [GitHub]({REPO_URL}) helps other people find the projects. Every affiliate link on "
+        out += ["", f"A star on [GitHub]({REPO_URL}) helps other people find the projects. Every referral link on "
                     "the [other pages](index.md) supports them too."]
     for e in cat["entries"]:
-        out += ["", f"## {e['name']}", "", f"**What you get:** {_sentence(e['user_benefit'])}", ""]
-        if e.get("coupon_code"):
-            out += [f"**Code at checkout:** `{e['coupon_code']}`", ""]
-        if cat["kind"] == "affiliate":
-            out += [f"- **Good for:** {_sentence(e['best_for'])}",
-                    f"- **Affiliate link:** [{_display(e['url'])}]({e['url']})",
-                    f"- **Plain link, no code:** [{_display(e['plain_url'])}]({e['plain_url']})"]
-        elif cat["kind"] == "project":
-            out += [f"- **Good for:** {_sentence(e['best_for'])}",
-                    f"- **Project:** [{_display(e['url'])}]({e['url']})",
-                    f"- **Its referral links:** [{_display(e['plain_url'])}]({e['plain_url']})"]
-        else:
-            out += [f"- **Good for:** {_sentence(e['best_for'])}",
-                    f"- **Link:** [{_display(e['url'])}]({e['url']})"]
+        out += ["", f"## {e['name']}", ""]
+        offer = _offer(e)
+        if offer:
+            out += [f"{offer}.", ""]
+        out.append(_sentence(e["best_for"]))
         if e["repos"]:
-            out.append(f"- **Fits:** {_repo_links(e['repos'])}")
+            out += ["", f"**Used with:** {_repo_links(e['repos'])}"]
         if e.get("notes"):
-            out.append(f"- **Note:** {_sentence(e['notes'])}")
+            out += ["", f"**Note:** {_sentence(e['notes'])}"]
+        out += ["", f"[Go to {e['name']}]({e['url']}){{ .md-button }}"]
     return "\n".join(out) + "\n\n" + GENERATED_NOTE + "\n"
 
 
@@ -344,11 +322,10 @@ def render_index(model: dict) -> str:
         f'  <img src="images/banner.svg" alt="{NAME}" width="100%">',
         "</p>",
         "",
-        "Every affiliate, referral and sponsorship link that the GeiserX projects use, in one list. Each entry says "
-        "what you get, what it is good for and which projects it fits, with a plain link beside it that carries no code.",
+        "Every affiliate, referral and sponsorship link that the GeiserX projects use, in one place: what each one "
+        "gets you, what it is good for and which projects it goes with.",
         "",
-        DISCLOSURE.format(what=_affiliate_titles(cats), where="site") + " The [Disclosure](disclosure.md) page has "
-        "the details.",
+        DISCLOSURE,
         "",
         '<div class="grid cards" markdown>',
     ]
@@ -367,100 +344,23 @@ def render_index(model: dict) -> str:
         "",
         "</div>",
         "",
-        "## Discounts, credits and codes",
+        "## Discounts and credits",
         "",
-        "What each link gets you. Where there is a code, type it at checkout so the discount applies.",
-        "",
-        *_deals_table(model, lambda e: f"[{e['name']}]({e['category']}.md#{e['name'].lower().replace(' ', '-').replace('.', '')})"),
+        *_deals_table(model),
         "",
         "## Machine-readable feed",
         "",
-        f"[referrals.json](referrals.json) holds every active link with its plain link, category and the GeiserX "
-        f"repos it fits. Other projects read it to check that the links they show are current. The source is "
-        f"[data/referrals.yml]({SOURCE_URL}).",
-        "",
-        "## Disclosure",
-        "",
-        "[Disclosure](disclosure.md) explains what an affiliate link is here, who earns what, and the rules this "
-        "site follows.",
+        f"[referrals.json](referrals.json) holds every active link with its category, what it gets you and the "
+        f"GeiserX repos it is used with. Other projects read it to check that the links they show are current. "
+        f"The source is [data/referrals.yml]({SOURCE_URL}).",
         "",
         "## Support this project",
         "",
-        "[Support this project](support.md) lists the direct ways to back the work: GitHub Sponsors, Patreon, "
-        "Buy Me a Coffee and thanks.dev.",
+        f"[Support this project](support.md) lists the direct ways to back the work: {_support_names(model)}.",
         "",
         "## License",
         "",
         f"The data and the site are [CC0-1.0]({REPO_URL}/blob/main/LICENSE): copy them freely.",
-        "",
-        GENERATED_NOTE,
-        "",
-    ]
-    return "\n".join(out)
-
-
-def render_disclosure(model: dict) -> str:
-    cats = model["categories"]
-    rows = [
-        f"| {e['name']} | {_cell(_sentence(_benefit(e)))} | {_code(e)} | [{_display(e['url'])}]({e['url']}) "
-        f"| [{_display(e['plain_url'])}]({e['plain_url']}) |"
-        for c in cats if c["kind"] == "affiliate" for e in c["entries"]
-    ]
-    out = [
-        "# Disclosure",
-        "",
-        DISCLOSURE.format(what=_affiliate_titles(cats), where="site"),
-        "",
-        "## What an affiliate link is here",
-        "",
-        "An affiliate or referral link is a normal link to a shop or a service with a code in it. The code tells "
-        "the provider who sent you. If you sign up or buy through it, the provider pays the maintainer a "
-        "commission or gives a credit. You pay the same price, and some providers give you a discount or a "
-        "credit too; each entry says what you get, and says \"Nothing extra\" when you get nothing.",
-        "",
-        "## Who earns what",
-        "",
-        "The maintainer of the GeiserX projects receives the commission or the credit. It pays for hosting, "
-        "hardware and the time that goes into the projects. A commission never changes what a project does or "
-        "how it works.",
-        "",
-        "## How the links are chosen",
-        "",
-        "- A provider is listed only when it fits what the GeiserX projects do, and only once its link loads.",
-        "- Each entry states what you get and any caveat, such as a VPS being the wrong place for apps that need "
-        "a home IP address.",
-        "- Every affiliate link has a plain link beside it that carries no code. Use it if you prefer not to be "
-        "referred: the service is the same.",
-        "- Direct support (GitHub Sponsors, Patreon, Buy Me a Coffee, thanks.dev) is not affiliate income and "
-        "has no code.",
-        "",
-        "## Every affiliate link and its plain link",
-        "",
-        "| Provider | What you get | Code at checkout | Affiliate link | Plain link, no code |",
-        "|---|---|---|---|---|",
-        *rows,
-        "",
-        "## The rules this follows",
-        "",
-        "- **United States:** the FTC Guides Concerning the Use of Endorsements and Testimonials in Advertising "
-        "(16 CFR Part 255) ask for a clear disclosure close to the link.",
-        "- **European Union:** the Unfair Commercial Practices Directive (2005/29/EC) treats hidden paid "
-        "promotion as a misleading practice.",
-        "- **Spain:** Ley 34/2002 (LSSI-CE), article 20, requires commercial communications to be clearly "
-        "identifiable as such, and Ley 3/1991 de Competencia Desleal, article 26, bans covert advertising.",
-        "",
-        "That is why every page with affiliate links opens with the disclosure in normal text, right before the "
-        "links, and never in small print, a footnote or a collapsed block.",
-        "",
-        "## Cookies",
-        "",
-        "Following an affiliate link lets the provider set a cookie on its own site that records the referral. "
-        "The plain link carries no code.",
-        "",
-        "## Questions and corrections",
-        "",
-        f"If a link is broken, a benefit is out of date or something here is unclear, open an issue at "
-        f"[GeiserX/referrals]({REPO_URL}/issues).",
         "",
         GENERATED_NOTE,
         "",
@@ -480,23 +380,22 @@ def render_json(model: dict) -> str:
             "name": e["name"],
             "category": e["category"],
             "affiliate": kind[e["category"]] == "affiliate",
-            "user_benefit": _benefit(e),
-            "coupon_code": e.get("coupon_code"),
+            "user_benefit": _flat(e["user_benefit"]) if e.get("user_benefit") else None,
+            "coupon_codes": e["coupon_codes"],
             "url": e["url"],
-            "plain_url": e["plain_url"],
-            "best_for": " ".join(e["best_for"].split()),
+            "best_for": _flat(e["best_for"]),
             "repos": e["repos"],
             "status": e["status"],
         }
         if e.get("notes"):
-            item["notes"] = " ".join(e["notes"].split())
+            item["notes"] = _flat(e["notes"])
         entries.append(item)
     doc = {
         "schema_version": 1,
         "name": NAME,
         "source": SOURCE_URL,
         "site": SITE_URL,
-        "disclosure": DISCLOSURE.format(what=_affiliate_titles(cats), where="feed").replace("**", ""),
+        "disclosure": DISCLOSURE,
         "categories": [
             {
                 "id": c["id"],
@@ -515,7 +414,7 @@ def render_json(model: dict) -> str:
 def render_nav(model: dict) -> str:
     lines = ["nav = [", '  { "Home" = "index.md" },']
     lines += [f'  {{ "{c["page_title"]}" = "{_page(c)}" }},' for c in model["categories"]]
-    lines += ['  { "Disclosure" = "disclosure.md" },', "]"]
+    lines.append("]")
     return "\n".join(lines)
 
 
@@ -541,7 +440,6 @@ def outputs(model: dict, root: Path = ROOT) -> dict[Path, str]:
         root / "zensical.toml": splice((root / "zensical.toml").read_text(encoding="utf-8"), "nav",
                                        render_nav(model), comment="toml"),
         root / "docs" / "index.md": render_index(model),
-        root / "docs" / "disclosure.md": render_disclosure(model),
         root / "docs" / "referrals.json": render_json(model),
     }
     for cat in model["categories"]:

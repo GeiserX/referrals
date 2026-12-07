@@ -9,9 +9,9 @@ hide:
   <img src="images/banner.svg" alt="GeiserX Referrals" width="100%">
 </p>
 
-Every affiliate, referral and sponsorship link that the GeiserX projects use, in one list. Each entry says what you get, what it is good for and which projects it fits, with a plain link beside it that carries no code.
+Every affiliate, referral and sponsorship link that the GeiserX projects use, in one place: what each one gets you, what it is good for and which projects it goes with.
 
-**Disclosure.** The hosting, storage, hardware, media, finance and genomics links on this site are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code. The [Disclosure](disclosure.md) page has the details.
+Some links below are referral links — using them supports GeiserX projects at no extra cost to you.
 
 <div class="grid cards" markdown>
 
@@ -19,7 +19,7 @@ Every affiliate, referral and sponsorship link that the GeiserX projects use, in
 
     ---
 
-    A VPS for Docker stacks, a managed platform for apps, and GPUs by the hour. 3 links.
+    Linux VPS for Docker stacks, a managed platform for apps, and GPUs by the hour. 5 links.
 
 -   :lucide-hard-drive: **[Cloud storage and encrypted backups](storage.md)**
 
@@ -31,7 +31,7 @@ Every affiliate, referral and sponsorship link that the GeiserX projects use, in
 
     ---
 
-    Home Assistant hubs, single-board computers, sensors and network devices. 2 links.
+    Home Assistant hubs, single-board computers, sensors and DePIN devices. 2 links.
 
 -   :lucide-clapperboard: **[Media and seedboxes](media.md)**
 
@@ -61,33 +61,26 @@ Every affiliate, referral and sponsorship link that the GeiserX projects use, in
 
     ---
 
-    GitHub Sponsors, Patreon, Buy Me a Coffee and thanks.dev. 4 links.
+    GitHub Sponsors, Buy Me a Coffee and thanks.dev. 3 links.
 
 </div>
 
-## Discounts, credits and codes
+## Discounts and credits
 
-What each link gets you. Where there is a code, type it at checkout so the discount applies.
-
-| Provider | What you get | Code at checkout |
-|---|---|---|
-| [Hostinger VPS](hosting.md#hostinger-vps) | **20% off your first plan.** | `ZETQINFOOMAB` |
-| [Railway](hosting.md#railway) | **$20 of starter credit.** | No code |
-| [Seeed Studio](hardware.md#seeed-studio) | **Seeed's current promotions for referred buyers.** | `z9chjIn` |
-| [CoinTracking](finance.md#cointracking) | **10% off paid plans.** | `G962413` |
-| [Dante Labs](genomics.md#dante-labs) | **10% off 30x whole-genome sequencing kits with code OWNGENOME or SERGIO.** | `OWNGENOME` |
+| Provider | What you get |
+|---|---|
+| [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) | **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` |
+| [Railway](https://railway.com?referralCode=QfZlHJ) | **$20 credit when you upgrade to a paid plan** |
+| [CoinTracking](https://cointracking.info?ref=G962413) | **10% off paid plans** with code `G962413` |
+| [Dante Labs](https://dantelabs.com?via=owngenome) | **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` |
 
 ## Machine-readable feed
 
-[referrals.json](referrals.json) holds every active link with its plain link, category and the GeiserX repos it fits. Other projects read it to check that the links they show are current. The source is [data/referrals.yml](https://github.com/GeiserX/referrals/blob/main/data/referrals.yml).
-
-## Disclosure
-
-[Disclosure](disclosure.md) explains what an affiliate link is here, who earns what, and the rules this site follows.
+[referrals.json](referrals.json) holds every active link with its category, what it gets you and the GeiserX repos it is used with. Other projects read it to check that the links they show are current. The source is [data/referrals.yml](https://github.com/GeiserX/referrals/blob/main/data/referrals.yml).
 
 ## Support this project
 
-[Support this project](support.md) lists the direct ways to back the work: GitHub Sponsors, Patreon, Buy Me a Coffee and thanks.dev.
+[Support this project](support.md) lists the direct ways to back the work: GitHub Sponsors, Buy Me a Coffee and thanks.dev.
 
 ## License
 
