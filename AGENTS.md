@@ -17,8 +17,8 @@ Never edit a generated file by hand. Change the data or the generator, then run 
 
 1. Open the link in a real browser and confirm it loads. Several shops sit behind a bot challenge that answers
    403 to curl, so a 403 from curl is not proof that a link is dead.
-2. Add the entry to `data/referrals.yml` (the comment at the top shows the shape). `plain_url` is the same site
-   with no code.
+2. Add the entry to `data/referrals.yml` (the comment at the top shows the shape). For an affiliate entry,
+   `plain_url` is the same site with no code; `CONTRIBUTING.md` says what it holds for project and support entries.
 3. `pip install -r scripts/requirements.txt`, then `python scripts/generate.py`, then
    `python -m pytest -q tests` and `python scripts/generate.py --check`.
 
