@@ -1,0 +1,210 @@
+# The single source of truth for every GeiserX affiliate, referral and sponsorship link.
+#
+# Edit this file, then run `python scripts/generate.py`. It rewrites the README section between
+# the GENERATED markers, every page under docs/ except the stylesheet and images, and
+# docs/referrals.json. CI runs `python scripts/generate.py --check` and fails when they drift.
+#
+# Adding a provider is one entry in `entries`:
+#
+#   - id: example            # unique, lowercase kebab-case
+#     name: Example
+#     category: hosting      # one of the category ids below
+#     url: https://example.com/?ref=CODE    # the live affiliate or referral link
+#     plain_url: https://example.com        # the same site with no code, for readers who prefer it
+#     user_benefit: 10% off the first year  # what the reader gets; "Nothing extra" when nothing
+#     best_for: one line on what it is good for
+#     repos: [CashPilot]     # optional: GeiserX repos it fits
+#     notes: optional caveat
+#
+# `status` is optional and defaults to `active`. Set `status: inactive` to take an entry off every
+# page and the feed without losing its history in git. Only add a link once it answers in a browser.
+
+schema_version: 1
+
+categories:
+  - id: hosting
+    title: Cloud, VPS, PaaS and GPU hosting
+    kind: affiliate
+    icon: lucide-server
+    summary: A VPS for Docker stacks, a managed platform for apps, and GPUs by the hour.
+    intro: >-
+      Places to run the self-hosted GeiserX projects when there is no spare machine at home: a
+      plain Linux VPS, a platform that deploys from Git or a Docker image, and rented GPUs for
+      transcription, encoding and AI work.
+
+  - id: hardware
+    title: Smart home and homelab hardware
+    kind: affiliate
+    icon: lucide-cpu
+    summary: Home Assistant hubs, single-board computers, sensors and network devices.
+    intro: >-
+      Shops for the hardware the Home Assistant integrations and the homelab tools run on, and for
+      the network devices that CashPilot can track.
+
+  - id: finance
+    title: Finance, crypto tax and hardware wallets
+    kind: affiliate
+    icon: lucide-wallet
+    summary: Crypto tax reports, portfolio tracking and self-custody wallets.
+    intro: >-
+      Tools for the money side: tax reports for crypto income, portfolio tracking across exchanges
+      and wallets, and hardware wallets that keep the keys off an online computer.
+
+  - id: cashpilot
+    title: Earn with CashPilot
+    kind: project
+    icon: lucide-trending-up
+    summary: A self-hosted dashboard for passive-income apps, with referral sign-up links.
+    intro: >-
+      CashPilot is a GeiserX project, not a shop. It runs passive-income apps on hardware you
+      already have and shows what each one earns. Its catalog signs you up through referral links,
+      so using it also supports the GeiserX projects.
+
+  - id: support
+    title: Direct support
+    page_title: Support this project
+    kind: support
+    icon: lucide-heart
+    summary: GitHub Sponsors, Patreon, Buy Me a Coffee and thanks.dev.
+    intro: >-
+      Ways to back the work directly. None of these are affiliate links: the money goes to the
+      maintainer, minus each platform's fee.
+
+entries:
+  # Cloud, VPS, PaaS and GPU hosting
+  - id: hostinger-vps
+    name: Hostinger VPS
+    category: hosting
+    url: https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB
+    plain_url: https://www.hostinger.com/vps-hosting
+    user_benefit: 20% off your first plan
+    best_for: a Docker-ready Linux VPS to self-host a GeiserX app
+    repos: [CashPilot, LynxPrompt, Pumperly, Telegram-Archive]
+    notes: >-
+      A VPS has a datacenter IP address. Most bandwidth-sharing apps in CashPilot pay only for
+      home (residential) IP addresses, so a VPS is the wrong place to run them.
+
+  - id: railway
+    name: Railway
+    category: hosting
+    url: https://railway.com?referralCode=QfZlHJ
+    plain_url: https://railway.com
+    user_benefit: $20 of starter credit
+    best_for: running an app from Git or a Docker image with no server to look after
+    repos: [LynxPrompt, Pumperly]
+
+  - id: vast-ai
+    name: Vast.ai
+    category: hosting
+    url: https://cloud.vast.ai/?ref_id=452772
+    plain_url: https://vast.ai
+    user_benefit: Nothing extra
+    best_for: renting GPUs by the hour for transcription, encoding and AI workloads
+    repos: [akou, whisper-subs, CashPilot]
+    notes: >-
+      CashPilot also tracks Vast.ai from the other side, for people who rent out their own GPU.
+
+  # Smart home and homelab hardware
+  - id: seeed-studio
+    name: Seeed Studio
+    category: hardware
+    url: https://www.seeedstudio.com/?ref=z9chjIn
+    plain_url: https://www.seeedstudio.com
+    user_benefit: Seeed's current promotions for referred buyers
+    best_for: Home Assistant Green, reComputer mini PCs, single-board computers and sensors
+    repos: [cashpilot-ha, pumperly-ha, genieacs-ha, CashPilot]
+    notes: >-
+      The discount depends on Seeed's promotion of the day (for example 5% off a Lite order or $2
+      off a Universal one) and is not always on.
+
+  - id: freshminers
+    name: FreshMiners
+    category: hardware
+    url: https://freshminers.com/?ref=35
+    plain_url: https://freshminers.com
+    user_benefit: Nothing extra
+    best_for: network devices and homelab hardware shipped from the EU
+    repos: [CashPilot]
+
+  # Finance, crypto tax and hardware wallets
+  - id: koinly
+    name: Koinly
+    category: finance
+    url: https://koinly.io/?via=FFF185D5
+    plain_url: https://koinly.io
+    user_benefit: Nothing extra
+    best_for: crypto tax reports and portfolio tracking across exchanges and wallets
+    repos: [DeclaRenta, CashPilot]
+
+  - id: cointracking
+    name: CoinTracking
+    category: finance
+    url: https://cointracking.info?ref=G962413
+    plain_url: https://cointracking.info
+    user_benefit: 10% off paid plans
+    best_for: crypto tax reports and long-term portfolio tracking
+    repos: [DeclaRenta, CashPilot]
+
+  - id: ledger
+    name: Ledger
+    category: finance
+    url: https://shop.ledger.com/?r=338845272f7e
+    plain_url: https://shop.ledger.com
+    user_benefit: Nothing extra
+    best_for: a hardware wallet that keeps crypto keys off an online computer
+    repos: [CashPilot]
+
+  - id: bitbox
+    name: BitBox
+    category: finance
+    url: https://bitbox.swiss/?ref=zqjjajhn
+    plain_url: https://bitbox.swiss
+    user_benefit: Nothing extra
+    best_for: an open-source hardware wallet made in Switzerland
+    repos: [CashPilot]
+
+  # Earn with CashPilot
+  - id: cashpilot
+    name: CashPilot
+    category: cashpilot
+    url: https://github.com/GeiserX/CashPilot
+    plain_url: https://cashpilot.club/referrals/
+    user_benefit: A dashboard for every earning app, server and payout in one place
+    best_for: bandwidth sharing, storage, DePIN and GPU compute apps on hardware you already have
+    repos: [CashPilot, CashPilot-Desktop, CashPilot-android, cashpilot-ha, cashpilot-mcp]
+    notes: >-
+      What it earns depends on your country, your ISP and your hardware, and for many setups it is
+      small. CashPilot lists every referral link it uses on its referrals page.
+
+  # Direct support
+  - id: github-sponsors
+    name: GitHub Sponsors
+    category: support
+    url: https://github.com/sponsors/geiserx
+    plain_url: https://github.com/sponsors/geiserx
+    user_benefit: A monthly or one-time sponsorship, with GitHub's own receipts
+    best_for: backing every GeiserX project from your GitHub account
+
+  - id: patreon
+    name: Patreon
+    category: support
+    url: https://www.patreon.com/geiser
+    plain_url: https://www.patreon.com/geiser
+    user_benefit: A monthly membership
+    best_for: backing the work every month
+
+  - id: buy-me-a-coffee
+    name: Buy Me a Coffee
+    category: support
+    url: https://www.buymeacoffee.com/geiser
+    plain_url: https://www.buymeacoffee.com/geiser
+    user_benefit: A one-time tip, no account needed
+    best_for: a one-off thank you
+
+  - id: thanks-dev
+    name: thanks.dev
+    category: support
+    url: https://thanks.dev/u/gh/geiserx
+    plain_url: https://thanks.dev/u/gh/geiserx
+    user_benefit: Funding shared out across the open-source projects your code depends on
+    best_for: companies and developers who fund their dependencies
