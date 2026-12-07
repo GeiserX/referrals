@@ -103,6 +103,8 @@ def test_every_active_entry_is_kept():
         (lambda d: entry(d, "railway").update(user_benefit="None"), "leave the field out"),
         (lambda d: entry(d, "railway").update(user_benefit="No discount"), "leave the field out"),
         (lambda d: entry(d, "railway").update(user_benefit="No"), "leave the field out"),
+        (lambda d: entry(d, "railway").update(user_benefit="No discounts for readers"), "leave the field out"),
+        (lambda d: entry(d, "railway").update(user_benefit="No credit."), "leave the field out"),
         (lambda d: entry(d, "github-sponsors").update(user_benefit="A badge"), "only an affiliate"),
         (lambda d: entry(d, "railway").pop("best_for"), "non-empty"),
         (lambda d: entry(d, "railway").update(category="nope"), "unknown category"),
@@ -322,7 +324,8 @@ def test_used_with_only_when_there_are_repos():
     assert "**Used with:** [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive)" in hostinger
 
 
-@pytest.mark.parametrize("benefit", ["No setup fees for referred customers", "No-fee first year"])
+@pytest.mark.parametrize("benefit", [
+    "No setup fees for referred customers", "No-fee first year", "No credit card processing fees for referred customers"])
 def test_fee_waiver_is_a_real_benefit(benefit):
     data = raw()
     entry(data, "railway")["user_benefit"] = benefit
@@ -404,3 +407,12 @@ def test_banned_phrase_check_can_go_red():
     entry(data, "railway")["best_for"] = "Use the pl" + "ain link if you like"
     page = generate.render_category(next(c for c in generate.validate(data)["categories"] if c["id"] == "hosting"))
     assert any(phrase in page.lower() for phrase in BANNED)
+
+
+def test_deals_table_escapes_a_pipe_in_the_provider_name():
+    data = raw()
+    entry(data, "railway")["name"] = "Hosting | VPS"
+    rows = generate._deals_table(generate.validate(data))
+    row = next(r for r in rows if "railway.com" in r)
+    assert "Hosting \\| VPS" in row
+    assert row.replace("\\|", "").count("|") == 3
