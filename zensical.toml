@@ -41,6 +41,7 @@ nav = [
   { "Media and seedboxes" = "media.md" },
   { "Finance, crypto tax and hardware wallets" = "finance.md" },
   { "Genomics and DNA sequencing" = "genomics.md" },
+  { "Privacy, monitoring and developer tools" = "tools.md" },
   { "Earn with CashPilot" = "cashpilot.md" },
   { "Support this project" = "support.md" },
 ]

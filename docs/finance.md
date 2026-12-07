@@ -38,4 +38,14 @@ A hardware wallet that keeps crypto keys off an online computer.
 
 [Go to Ledger](https://shop.ledger.com/?r=338845272f7e){ .md-button }
 
+## CoinLedger
+
+**10% off crypto tax reports** with code `CRYPTOTAX10`.
+
+Crypto tax reports and portfolio imports across exchanges and wallets.
+
+**Used with:** [DeclaRenta](https://github.com/GeiserX/DeclaRenta), [CashPilot](https://github.com/GeiserX/CashPilot), [IBKR-Telegram](https://github.com/GeiserX/IBKR-Telegram)
+
+[Go to CoinLedger](https://coinledger.io?fpr=yzipn7){ .md-button }
+
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->

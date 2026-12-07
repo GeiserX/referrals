@@ -43,13 +43,19 @@ Some links below are referral links — using them supports GeiserX projects at 
 
     ---
 
-    Crypto tax reports, portfolio tracking and self-custody wallets. 4 links.
+    Crypto tax reports, portfolio tracking and self-custody wallets. 5 links.
 
 -   :lucide-dna: **[Genomics and DNA sequencing](genomics.md)**
 
     ---
 
     Whole-genome sequencing kits whose raw data OwnGenome can analyse. 1 link.
+
+-   :lucide-shield-check: **[Privacy, monitoring and developer tools](tools.md)**
+
+    ---
+
+    A VPN, ad and DNS blocking, uptime monitoring and a macOS launcher. 5 links.
 
 -   :lucide-trending-up: **[Earn with CashPilot](cashpilot.md)**
 
@@ -72,7 +78,9 @@ Some links below are referral links — using them supports GeiserX projects at 
 | **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` | [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) |
 | **$20 credit when you upgrade to a paid plan** | [Railway](https://railway.com?referralCode=QfZlHJ) |
 | **10% off paid plans** with code `G962413` | [CoinTracking](https://cointracking.info?ref=G962413) |
+| **10% off crypto tax reports** with code `CRYPTOTAX10` | [CoinLedger](https://coinledger.io?fpr=yzipn7) |
 | **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` | [Dante Labs](https://dantelabs.com?via=owngenome) |
+| **10% off Raycast Pro** | [Raycast](https://raycast.com/?via=sergio-fernandez) |
 
 ## Machine-readable feed
 
