@@ -12,6 +12,7 @@
 #     url: https://example.com/?ref=CODE    # the live affiliate or referral link
 #     plain_url: https://example.com        # the same site with no code, for readers who prefer it
 #     user_benefit: 10% off the first year  # what the reader gets; "Nothing extra" when nothing
+#     coupon_code: SAVE10    # optional: a code the reader types at checkout; shown next to the benefit
 #     best_for: one line on what it is good for
 #     repos: [CashPilot]     # optional: GeiserX repos it fits
 #     notes: optional caveat
@@ -32,6 +33,15 @@ categories:
       plain Linux VPS, a platform that deploys from Git or a Docker image, and rented GPUs for
       transcription, encoding and AI work.
 
+  - id: storage
+    title: Cloud storage and encrypted backups
+    kind: affiliate
+    icon: lucide-hard-drive
+    summary: Off-site storage for backups, archives and documents.
+    intro: >-
+      Somewhere off your own hardware to keep a copy of what the self-hosted GeiserX projects
+      produce: Duplicacy backups, Telegram and Wayback archives, and scanned documents.
+
   - id: hardware
     title: Smart home and homelab hardware
     kind: affiliate
@@ -41,6 +51,15 @@ categories:
       Shops for the hardware the Home Assistant integrations and the homelab tools run on, and for
       the network devices that CashPilot can track.
 
+  - id: media
+    title: Media and seedboxes
+    kind: affiliate
+    icon: lucide-clapperboard
+    summary: Managed seedboxes for remote downloads and media streaming.
+    intro: >-
+      A remote box for the media tools when a home line is too slow or too exposed: a seedbox
+      that downloads, keeps seeding and can stream to Jellyfin or Plex.
+
   - id: finance
     title: Finance, crypto tax and hardware wallets
     kind: affiliate
@@ -49,6 +68,15 @@ categories:
     intro: >-
       Tools for the money side: tax reports for crypto income, portfolio tracking across exchanges
       and wallets, and hardware wallets that keep the keys off an online computer.
+
+  - id: genomics
+    title: Genomics and DNA sequencing
+    kind: affiliate
+    icon: lucide-dna
+    summary: Whole-genome sequencing kits whose raw data OwnGenome can analyse.
+    intro: >-
+      Places to get your own DNA sequenced. The raw files they deliver (FASTQ, BAM or VCF) are
+      what OwnGenome reads to build a private report on your own machine.
 
   - id: cashpilot
     title: Earn with CashPilot
@@ -78,6 +106,7 @@ entries:
     url: https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB
     plain_url: https://www.hostinger.com/vps-hosting
     user_benefit: 20% off your first plan
+    coupon_code: ZETQINFOOMAB
     best_for: a Docker-ready Linux VPS to self-host a GeiserX app
     repos: [CashPilot, LynxPrompt, Pumperly, Telegram-Archive]
     notes: >-
@@ -104,6 +133,18 @@ entries:
     notes: >-
       CashPilot also tracks Vast.ai from the other side, for people who rent out their own GPU.
 
+  # Cloud storage and encrypted backups
+  - id: pcloud
+    name: pCloud
+    category: storage
+    url: https://partner.pcloud.com/r/159820
+    plain_url: https://www.pcloud.com
+    user_benefit: Free 10 GB starter tier; lifetime and recurring encrypted storage plans
+    best_for: >-
+      WebDAV backup target for Duplicacy and off-site storage for Telegram-Archive,
+      Wayback-Archive and Paperless
+    repos: [duplicacy-exporter, duplicacy-container, duplicacy-cli-cron, Telegram-Archive, Wayback-Archive, paperless-telegram-bot]
+
   # Smart home and homelab hardware
   - id: seeed-studio
     name: Seeed Studio
@@ -111,6 +152,7 @@ entries:
     url: https://www.seeedstudio.com/?ref=z9chjIn
     plain_url: https://www.seeedstudio.com
     user_benefit: Seeed's current promotions for referred buyers
+    coupon_code: z9chjIn
     best_for: Home Assistant Green, reComputer mini PCs, single-board computers and sensors
     repos: [cashpilot-ha, pumperly-ha, genieacs-ha, CashPilot]
     notes: >-
@@ -125,6 +167,16 @@ entries:
     user_benefit: Nothing extra
     best_for: network devices and homelab hardware shipped from the EU
     repos: [CashPilot]
+
+  # Media and seedboxes
+  - id: rapidseedbox
+    name: RapidSeedbox
+    category: media
+    url: https://members.rapidseedbox.com/aff.php?aff=2342
+    plain_url: https://www.rapidseedbox.com
+    user_benefit: Managed seedboxes with Jellyfin/Plex and high-speed transfers
+    best_for: Remote media automation and seedbox hosting
+    repos: [media-download, telegram-slskd-local-bot, jellyfin-telegram-channel-sync, qbittorrent-orphaned, slskd-transform, vettarr]
 
   # Finance, crypto tax and hardware wallets
   - id: koinly
@@ -142,6 +194,7 @@ entries:
     url: https://cointracking.info?ref=G962413
     plain_url: https://cointracking.info
     user_benefit: 10% off paid plans
+    coupon_code: G962413
     best_for: crypto tax reports and long-term portfolio tracking
     repos: [DeclaRenta, CashPilot]
 
@@ -162,6 +215,17 @@ entries:
     user_benefit: Nothing extra
     best_for: an open-source hardware wallet made in Switzerland
     repos: [CashPilot]
+
+  # Genomics and DNA sequencing
+  - id: dante-labs
+    name: Dante Labs
+    category: genomics
+    url: https://dantelabs.com?via=owngenome
+    plain_url: https://dantelabs.com
+    user_benefit: 10% off 30x whole-genome sequencing kits with code OWNGENOME or SERGIO
+    coupon_code: OWNGENOME
+    best_for: 30x whole-genome sequencing (WGS) kits compatible with OwnGenome
+    repos: [OwnGenome, OwnHealth]
 
   # Earn with CashPilot
   - id: cashpilot

@@ -33,7 +33,8 @@ def entry(data, eid):
 def test_real_data_validates():
     model = generate.validate(raw())
     assert len(model["entries"]) >= 10
-    assert {c["id"] for c in model["categories"]} >= {"hosting", "hardware", "finance", "cashpilot", "support"}
+    assert {c["id"] for c in model["categories"]} >= {
+        "hosting", "storage", "hardware", "media", "finance", "genomics", "cashpilot", "support"}
 
 
 def test_generated_files_are_current():
@@ -77,6 +78,11 @@ def test_every_affiliate_entry_has_a_distinct_plain_link():
         (lambda d: entry(d, "railway").update(plain_url="https://render.com"), "same site"),
         (lambda d: entry(d, "railway").update(repos="LynxPrompt"), "repos"),
         (lambda d: entry(d, "railway").update(repos=["LynxPrompt", "LynxPrompt"]), "twice"),
+        (lambda d: entry(d, "railway").update(coupon_code="has space"), "coupon_code"),
+        (lambda d: entry(d, "railway").update(coupon_code="AB"), "coupon_code"),
+        (lambda d: entry(d, "railway").update(coupon_code=123456), "coupon_code"),
+        (lambda d: entry(d, "railway").update(coupon_code="TODO123"), "placeholder"),
+        (lambda d: entry(d, "patreon").update(coupon_code="SAVE10"), "only an affiliate"),
         (lambda d: d["categories"].append(copy.deepcopy(d["categories"][0])), "duplicate category id"),
         (lambda d: d["categories"][0].update(kind="shop"), "kind"),
         (lambda d: d["categories"][0].update(id="index"), "reserved"),
@@ -179,3 +185,45 @@ def test_splice_needs_exactly_one_marker_pair():
         generate.splice("no markers here", "links", "x")
     text = "a\n<!-- BEGIN GENERATED: links -->\nold\n<!-- END GENERATED: links -->\nb"
     assert generate.splice(text, "links", "new") == "a\n<!-- BEGIN GENERATED: links -->\nnew\n<!-- END GENERATED: links -->\nb"
+
+
+# --------------------------------------------------------------------------- coupons and benefits come first
+
+
+def test_coupon_codes_reach_every_output():
+    model = generate.validate(raw())
+    coupons = {e["id"]: e["coupon_code"] for e in model["entries"] if e.get("coupon_code")}
+    assert coupons["dante-labs"] == "OWNGENOME"
+    assert coupons["hostinger-vps"] == "ZETQINFOOMAB"
+    feed = json.loads(generate.render_json(model))
+    by_id = {e["id"]: e for e in feed["entries"]}
+    for eid, code in coupons.items():
+        assert by_id[eid]["coupon_code"] == code
+        assert f"`{code}`" in generate.render_readme_block(model)
+        assert f"`{code}`" in generate.render_index(model)
+        assert f"`{code}`" in generate.render_disclosure(model)
+    assert by_id["koinly"]["coupon_code"] is None
+    # The benefit and the code come before the links in every feed entry.
+    keys = list(by_id["dante-labs"])
+    assert keys.index("user_benefit") < keys.index("coupon_code") < keys.index("url")
+
+
+def test_benefit_and_code_come_before_the_links_on_each_page():
+    model = generate.validate(raw())
+    for cat in model["categories"]:
+        if cat["kind"] != "affiliate":
+            continue
+        page = generate.render_category(cat)
+        for e in cat["entries"]:
+            section = page[page.index(f"## {e['name']}"):]
+            assert section.index("**What you get:**") < section.index(e["url"])
+            if e.get("coupon_code"):
+                assert section.index(f"**Code at checkout:** `{e['coupon_code']}`") < section.index(e["url"])
+
+
+def test_deals_table_skips_nothing_extra_and_sits_before_the_category_lists():
+    model = generate.validate(raw())
+    block = generate.render_readme_block(model)
+    deals = block[block.index("### Discounts, credits and codes"):block.index("### Cloud, VPS")]
+    assert "Dante Labs" in deals and "pcloud.com" in deals
+    assert "Koinly" not in deals and "Vast.ai" not in deals

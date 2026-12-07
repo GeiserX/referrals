@@ -35,12 +35,13 @@ STATUSES = ("active", "inactive")
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REPO_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 ICON_RE = re.compile(r"^(lucide|material|fontawesome)-[a-z0-9-]+$")
+COUPON_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$")
 PLACEHOLDER_RE = re.compile(r"pending|placeholder|todo|xxx|example\.(com|org)|<|>|\{|\}", re.I)
 
 CATEGORY_REQUIRED = ("id", "title", "kind", "icon", "summary", "intro")
 CATEGORY_OPTIONAL = ("page_title",)
 ENTRY_REQUIRED = ("id", "name", "category", "url", "plain_url", "user_benefit", "best_for")
-ENTRY_OPTIONAL = ("repos", "notes", "status")
+ENTRY_OPTIONAL = ("repos", "notes", "status", "coupon_code")
 
 NOTHING_EXTRA = "Nothing extra"
 GENERATED_NOTE ="<!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->"
@@ -174,6 +175,14 @@ def validate(data) -> dict:
         entry["repos"] = repos
         if "notes" in raw:
             _text(where, "notes", raw["notes"])
+        if "coupon_code" in raw:
+            code = raw["coupon_code"]
+            if not isinstance(code, str) or not COUPON_RE.match(code):
+                raise DataError(f"{where}: `coupon_code` must be 3-40 letters, digits, - or _, got {code!r}")
+            if PLACEHOLDER_RE.search(code):
+                raise DataError(f"{where}: `coupon_code` looks like a placeholder, not a live code: {code!r}")
+            if kind != "affiliate":
+                raise DataError(f"{where}: only an affiliate entry can have a `coupon_code`")
         out.append(entry)
 
     for cat in cats:
@@ -218,6 +227,30 @@ def _page(cat: dict) -> str:
     return f"{cat['id']}.md"
 
 
+def _benefit(e: dict) -> str:
+    return " ".join(e["user_benefit"].split())
+
+
+def _code(e: dict) -> str:
+    return f"`{e['coupon_code']}`" if e.get("coupon_code") else "No code"
+
+
+def _deals(model: dict) -> list[dict]:
+    """Affiliate entries that give the reader something: a discount, a credit or a code."""
+    return [e for c in model["categories"] if c["kind"] == "affiliate" for e in c["entries"]
+            if e.get("coupon_code") or e["user_benefit"] != NOTHING_EXTRA]
+
+
+def _cell(text: str) -> str:
+    return text.replace("|", "\\|")
+
+
+def _deals_table(model: dict, link) -> list[str]:
+    rows = ["| Provider | What you get | Code at checkout |", "|---|---|---|"]
+    rows += [f"| {link(e)} | **{_cell(_sentence(_benefit(e)))}** | {_code(e)} |" for e in _deals(model)]
+    return rows
+
+
 def render_readme_block(model: dict) -> str:
     cats = model["categories"]
     lines = [
@@ -225,6 +258,12 @@ def render_readme_block(model: dict) -> str:
         f"the caveats, and a [JSON feed]({SITE_URL}referrals.json).",
         "",
         DISCLOSURE.format(what=_affiliate_titles(cats), where="page"),
+        "",
+        "### Discounts, credits and codes",
+        "",
+        "What each link gets you. Where there is a code, type it at checkout so the discount applies.",
+        "",
+        *_deals_table(model, lambda e: f"[{e['name']}]({e['url']})"),
     ]
     for cat in cats:
         lines += ["", f"### {cat['title']}", ""]
@@ -236,6 +275,10 @@ def render_readme_block(model: dict) -> str:
             text = " ".join(text.split())
             text = text[0].upper() + text[1:]
             if cat["kind"] == "affiliate":
+                if e["user_benefit"] != NOTHING_EXTRA:
+                    text = f"**{text}**"
+                if e.get("coupon_code") and e["coupon_code"] not in text:
+                    text += f", code `{e['coupon_code']}`"
                 lines.append(f"- [{e['name']}]({e['url']}): {text} ([plain link]({e['plain_url']})).")
             elif cat["kind"] == "project":
                 lines.append(f"- [{e['name']}]({e['url']}): {_sentence(text)} "
@@ -261,6 +304,8 @@ def render_category(cat: dict) -> str:
                     "the [other pages](index.md) supports them too."]
     for e in cat["entries"]:
         out += ["", f"## {e['name']}", "", f"**What you get:** {_sentence(e['user_benefit'])}", ""]
+        if e.get("coupon_code"):
+            out += [f"**Code at checkout:** `{e['coupon_code']}`", ""]
         if cat["kind"] == "affiliate":
             out += [f"- **Good for:** {_sentence(e['best_for'])}",
                     f"- **Affiliate link:** [{_display(e['url'])}]({e['url']})",
@@ -316,6 +361,12 @@ def render_index(model: dict) -> str:
         "",
         "</div>",
         "",
+        "## Discounts, credits and codes",
+        "",
+        "What each link gets you. Where there is a code, type it at checkout so the discount applies.",
+        "",
+        *_deals_table(model, lambda e: f"[{e['name']}]({e['category']}.md#{e['name'].lower().replace(' ', '-').replace('.', '')})"),
+        "",
         "## Machine-readable feed",
         "",
         f"[referrals.json](referrals.json) holds every active link with its plain link, category and the GeiserX "
@@ -345,7 +396,8 @@ def render_index(model: dict) -> str:
 def render_disclosure(model: dict) -> str:
     cats = model["categories"]
     rows = [
-        f"| {e['name']} | [{_display(e['url'])}]({e['url']}) | [{_display(e['plain_url'])}]({e['plain_url']}) |"
+        f"| {e['name']} | {_cell(_sentence(_benefit(e)))} | {_code(e)} | [{_display(e['url'])}]({e['url']}) "
+        f"| [{_display(e['plain_url'])}]({e['plain_url']}) |"
         for c in cats if c["kind"] == "affiliate" for e in c["entries"]
     ]
     out = [
@@ -378,8 +430,8 @@ def render_disclosure(model: dict) -> str:
         "",
         "## Every affiliate link and its plain link",
         "",
-        "| Provider | Affiliate link | Plain link, no code |",
-        "|---|---|---|",
+        "| Provider | What you get | Code at checkout | Affiliate link | Plain link, no code |",
+        "|---|---|---|---|---|",
         *rows,
         "",
         "## The rules this follows",
@@ -422,9 +474,10 @@ def render_json(model: dict) -> str:
             "name": e["name"],
             "category": e["category"],
             "affiliate": kind[e["category"]] == "affiliate",
+            "user_benefit": _benefit(e),
+            "coupon_code": e.get("coupon_code"),
             "url": e["url"],
             "plain_url": e["plain_url"],
-            "user_benefit": " ".join(e["user_benefit"].split()),
             "best_for": " ".join(e["best_for"].split()),
             "repos": e["repos"],
             "status": e["status"],
