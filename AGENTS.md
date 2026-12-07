@@ -27,7 +27,9 @@ Never edit a generated file by hand. Change the data or the generator, then run 
 
 - Licence: CC0-1.0.
 - Never a placeholder code, a secret, an account id, a vault id or the name of a private server in this repo.
-- Each page with referral links opens with one calm sentence saying so, in normal text, before the links.
+- Each page opens with what helps the reader: the discounts and the tools. The affiliate note is one sentence of
+  small print (`<sub>`) at the bottom of every page with referral links, never before the value. The Support page
+  has no affiliate links and no note.
 - Commits follow Conventional Commits. Every change reaches `main` through a pull request with green CI.
 - No AI attribution anywhere: no `Co-Authored-By` trailers, no "Generated with" lines.
 

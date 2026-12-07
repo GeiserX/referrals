@@ -3,7 +3,7 @@
   "name": "GeiserX Referrals",
   "source": "https://github.com/GeiserX/referrals/blob/main/data/referrals.yml",
   "site": "https://geiserx.github.io/referrals/",
-  "disclosure": "Some links below are referral links — using them supports GeiserX projects at no extra cost to you.",
+  "disclosure": "Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.",
   "categories": [
     {
       "id": "hosting",
@@ -92,7 +92,7 @@
     },
     {
       "id": "support",
-      "title": "Support this project",
+      "title": "Support",
       "kind": "support",
       "page": "https://geiserx.github.io/referrals/support/",
       "entries": [

@@ -2,8 +2,6 @@
 
 Places to run the self-hosted GeiserX projects when there is no spare machine at home: a Linux VPS or a dedicated server, a platform that deploys from Git or a Docker image, and rented GPUs for transcription, encoding and AI work.
 
-Some links below are referral links — using them supports GeiserX projects at no extra cost to you.
-
 ## Hostinger VPS
 
 **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB`.
@@ -45,5 +43,7 @@ On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.
 **Used with:** [akou](https://github.com/GeiserX/akou), [whisper-subs](https://github.com/GeiserX/whisper-subs)
 
 [Go to Vast.ai](https://cloud.vast.ai/?ref_id=452772){ .md-button }
+
+<sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->

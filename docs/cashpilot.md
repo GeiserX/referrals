@@ -1,6 +1,6 @@
 # Earn with CashPilot
 
-CashPilot is a GeiserX project, not a shop. It runs passive-income apps on hardware you already have and shows what each one earns. Its catalog signs you up through referral links, so using it also supports the GeiserX projects.
+CashPilot is a GeiserX project, not a shop. It runs passive-income apps on hardware you already have, shows what each one earns, and has a sign-up link for every app in its catalog.
 
 ## CashPilot
 
@@ -11,5 +11,7 @@ A self-hosted dashboard for bandwidth sharing, storage, DePIN and GPU compute ap
 **Note:** What it earns depends on your country, your ISP and your hardware, and for many setups it is small.
 
 [Go to CashPilot](https://github.com/GeiserX/CashPilot){ .md-button }
+
+<sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->

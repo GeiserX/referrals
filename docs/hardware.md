@@ -2,8 +2,6 @@
 
 Shops for the hardware the Home Assistant integrations and the homelab tools run on, and for the DePIN devices that CashPilot can track.
 
-Some links below are referral links — using them supports GeiserX projects at no extra cost to you.
-
 ## Seeed Studio
 
 Home Assistant Green, reComputer mini PCs, single-board computers and sensors.
@@ -19,5 +17,7 @@ DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands.
 **Used with:** [CashPilot](https://github.com/GeiserX/CashPilot)
 
 [Go to FreshMiners](https://freshminers.com/?ref=35){ .md-button }
+
+<sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->

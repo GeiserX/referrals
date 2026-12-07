@@ -23,5 +23,6 @@ reviews:
         data/referrals.yml or the generator.
     - path: "scripts/**/*.py"
       instructions: >-
-        The one-sentence referral disclosure must stay in normal text before the affiliate links on every
-        page that has them. Generated output must be deterministic: no timestamps.
+        Pages lead with what helps the reader. The one-sentence affiliate note stays as small print (<sub>)
+        at the bottom of every page with affiliate links, and the Support page has none. Generated output
+        must be deterministic: no timestamps.

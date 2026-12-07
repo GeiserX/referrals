@@ -73,6 +73,20 @@ def test_current_entries_and_fits():
         "GitHub Sponsors", "Buy Me a Coffee", "thanks.dev"}
 
 
+def test_every_active_entry_is_kept():
+    model = generate.validate(raw())
+    active = {e["id"] for c in model["categories"] for e in c["entries"]}
+    assert active == {
+        "hostinger-vps", "railway", "webdock", "monovm", "vast-ai", "pcloud", "rapidseedbox", "seeed-studio",
+        "freshminers", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "dante-labs", "adguard-vpn",
+        "adguard", "adguard-dns", "better-stack", "raycast", "cashpilot", "github-sponsors", "buy-me-a-coffee",
+        "thanks-dev"}
+    by_id = {e["id"]: e for e in model["entries"]}
+    assert by_id["railway"]["url"].endswith("referralCode=QfZlHJ")
+    assert by_id["coinledger"]["coupon_codes"] == ["CRYPTOTAX10"]
+    assert by_id["raycast"]["user_benefit"] == "10% off Raycast Pro"
+
+
 # --------------------------------------------------------------------------- validation must go red
 
 
@@ -135,20 +149,61 @@ def test_inactive_entry_disappears_from_every_output():
 # --------------------------------------------------------------------------- rendering
 
 
-def test_disclosure_is_one_sentence_before_the_first_affiliate_link():
+def _last_content_line(text: str) -> str:
+    lines = [l for l in text.splitlines() if l.strip() and not l.startswith("<!-- ")]
+    return lines[-1]
+
+
+def test_disclosure_is_small_print_after_every_link():
     model = generate.validate(raw())
-    sentence = generate.DISCLOSURE
+    note = generate.SMALL_PRINT
     for cat in model["categories"]:
         page = generate.render_category(cat)
-        if cat["kind"] != "affiliate":
+        if cat["kind"] == "support":
+            # Support holds no affiliate links, so it carries no affiliate note.
+            assert generate.DISCLOSURE not in page
             continue
-        first_link = min(page.index(e["url"]) for e in cat["entries"])
-        assert 0 < page.index(sentence) < first_link, cat["id"]
-        assert page.count(sentence) == 1, cat["id"]
-    for text in (generate.render_readme_block(model), generate.render_index(model)):
-        assert text.count(sentence) == 1
-        assert text.index(sentence) < text.index("https://www.hostinger.com")
-        assert "<sub>" not in text and "<details>" not in text
+        assert page.count(generate.DISCLOSURE) == 1, cat["id"]
+        assert _last_content_line(page) == note, cat["id"]
+        assert page.index(note) > max(page.index(e["url"]) for e in cat["entries"]), cat["id"]
+    index = generate.render_index(model)
+    assert index.count(generate.DISCLOSURE) == 1
+    assert _last_content_line(index) == note
+    readme = generate.outputs(model)[ROOT / "README.md"]
+    assert readme.count(generate.DISCLOSURE) == 1
+    assert _last_content_line(readme) == note
+    assert readme.index(note) > readme.index("## License")
+    # The README tools block opens with the offers, not the note.
+    assert generate.DISCLOSURE not in generate.render_readme_block(model)
+
+
+def test_pages_lead_with_what_helps_the_reader():
+    model = generate.validate(raw())
+    index = generate.render_index(model)
+    h2 = [l for l in index.splitlines() if l.startswith("## ")]
+    assert h2[:2] == ["## Discounts & credits", "## Browse by category"]
+    assert index.index("## Discounts & credits") < index.index('<div class="grid cards"')
+    assert index.splitlines()[index.splitlines().index("---", 1) + 2] == f"# {generate.TITLE}"
+    readme = generate.outputs(model)[ROOT / "README.md"]
+    readme_h2 = [l for l in readme.splitlines() if l.startswith("## ")]
+    assert readme_h2[0] == f"## {generate.TITLE}"
+    above_tools = readme[:readme.index(f"## {generate.TITLE}")].lower()
+    assert "<sub>" not in above_tools and "affiliate" not in above_tools and "referral link" not in above_tools
+    assert generate.render_readme_block(model).startswith("### Discounts & credits\n")
+
+
+def test_support_is_named_support_everywhere():
+    model = generate.validate(raw())
+    support = next(c for c in model["categories"] if c["kind"] == "support")
+    assert support["page_title"] == "Support"
+    assert generate.render_category(support).startswith("# Support\n")
+    assert '{ "Support" = "support.md" }' in generate.render_nav(model)
+    assert "### Support\n" in generate.render_readme_block(model)
+    assert "**[Support](support.md)**" in generate.render_index(model)
+    for path, text in generate.outputs(model).items():
+        low = text.lower()
+        for phrase in ("support this project", "direct support", "using them supports"):
+            assert phrase not in low, (path.name, phrase)
 
 
 def test_every_page_is_linked_from_index_and_in_nav():
@@ -287,7 +342,7 @@ def test_readme_puts_the_offer_before_the_link():
 def test_deals_table_lists_only_real_offers():
     model = generate.validate(raw())
     block = generate.render_readme_block(model)
-    deals = block[block.index("### Discounts and credits"):block.index("### Cloud, VPS")]
+    deals = block[block.index("### Discounts & credits"):block.index("### Cloud, VPS")]
     for name in ("Hostinger VPS", "Railway", "CoinTracking", "Dante Labs"):
         assert f"[{name}](" in deals
     for name in ("Koinly", "Vast.ai", "pCloud", "Webdock", "MonoVM"):

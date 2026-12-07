@@ -1,4 +1,4 @@
-# Support this project
+# Support
 
 Ways to back the work directly. None of these are affiliate links: the money goes to the maintainer, minus each platform's fee.
 

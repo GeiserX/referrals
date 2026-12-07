@@ -2,8 +2,6 @@
 
 Tools for the money side: tax reports for crypto income, portfolio tracking across exchanges and wallets, and hardware wallets that keep the keys off an online computer.
 
-Some links below are referral links — using them supports GeiserX projects at no extra cost to you.
-
 ## CoinTracking
 
 **10% off paid plans** with code `G962413`.
@@ -47,5 +45,7 @@ Crypto tax reports and portfolio imports across exchanges and wallets.
 **Used with:** [DeclaRenta](https://github.com/GeiserX/DeclaRenta), [CashPilot](https://github.com/GeiserX/CashPilot), [IBKR-Telegram](https://github.com/GeiserX/IBKR-Telegram)
 
 [Go to CoinLedger](https://coinledger.io?fpr=yzipn7){ .md-button }
+
+<sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->
