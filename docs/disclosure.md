@@ -1,6 +1,6 @@
 # Disclosure
 
-**Disclosure.** The hosting, hardware and finance links on this site are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.
+**Disclosure.** The hosting, storage, hardware, media, finance and genomics links on this site are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.
 
 ## What an affiliate link is here
 
@@ -19,17 +19,20 @@ The maintainer of the GeiserX projects receives the commission or the credit. It
 
 ## Every affiliate link and its plain link
 
-| Provider | Affiliate link | Plain link, no code |
-|---|---|---|
-| Hostinger VPS | [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) | [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting) |
-| Railway | [railway.com](https://railway.com?referralCode=QfZlHJ) | [railway.com](https://railway.com) |
-| Vast.ai | [cloud.vast.ai](https://cloud.vast.ai/?ref_id=452772) | [vast.ai](https://vast.ai) |
-| Seeed Studio | [seeedstudio.com](https://www.seeedstudio.com/?ref=z9chjIn) | [seeedstudio.com](https://www.seeedstudio.com) |
-| FreshMiners | [freshminers.com](https://freshminers.com/?ref=35) | [freshminers.com](https://freshminers.com) |
-| Koinly | [koinly.io](https://koinly.io/?via=FFF185D5) | [koinly.io](https://koinly.io) |
-| CoinTracking | [cointracking.info](https://cointracking.info?ref=G962413) | [cointracking.info](https://cointracking.info) |
-| Ledger | [shop.ledger.com](https://shop.ledger.com/?r=338845272f7e) | [shop.ledger.com](https://shop.ledger.com) |
-| BitBox | [bitbox.swiss](https://bitbox.swiss/?ref=zqjjajhn) | [bitbox.swiss](https://bitbox.swiss) |
+| Provider | What you get | Code at checkout | Affiliate link | Plain link, no code |
+|---|---|---|---|---|
+| Hostinger VPS | 20% off your first plan. | `ZETQINFOOMAB` | [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) | [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting) |
+| Railway | $20 of starter credit. | No code | [railway.com](https://railway.com?referralCode=QfZlHJ) | [railway.com](https://railway.com) |
+| Vast.ai | Nothing extra. | No code | [cloud.vast.ai](https://cloud.vast.ai/?ref_id=452772) | [vast.ai](https://vast.ai) |
+| pCloud | Free 10 GB starter tier; lifetime and recurring encrypted storage plans. | No code | [partner.pcloud.com/r/159820](https://partner.pcloud.com/r/159820) | [pcloud.com](https://www.pcloud.com) |
+| Seeed Studio | Seeed's current promotions for referred buyers. | `z9chjIn` | [seeedstudio.com](https://www.seeedstudio.com/?ref=z9chjIn) | [seeedstudio.com](https://www.seeedstudio.com) |
+| FreshMiners | Nothing extra. | No code | [freshminers.com](https://freshminers.com/?ref=35) | [freshminers.com](https://freshminers.com) |
+| RapidSeedbox | Managed seedboxes with Jellyfin/Plex and high-speed transfers. | No code | [members.rapidseedbox.com/aff.php](https://members.rapidseedbox.com/aff.php?aff=2342) | [rapidseedbox.com](https://www.rapidseedbox.com) |
+| Koinly | Nothing extra. | No code | [koinly.io](https://koinly.io/?via=FFF185D5) | [koinly.io](https://koinly.io) |
+| CoinTracking | 10% off paid plans. | `G962413` | [cointracking.info](https://cointracking.info?ref=G962413) | [cointracking.info](https://cointracking.info) |
+| Ledger | Nothing extra. | No code | [shop.ledger.com](https://shop.ledger.com/?r=338845272f7e) | [shop.ledger.com](https://shop.ledger.com) |
+| BitBox | Nothing extra. | No code | [bitbox.swiss](https://bitbox.swiss/?ref=zqjjajhn) | [bitbox.swiss](https://bitbox.swiss) |
+| Dante Labs | 10% off 30x whole-genome sequencing kits with code OWNGENOME or SERGIO. | `OWNGENOME` | [dantelabs.com](https://dantelabs.com?via=owngenome) | [dantelabs.com](https://dantelabs.com) |
 
 ## The rules this follows
 

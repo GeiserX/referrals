@@ -8,6 +8,8 @@ Shops for the hardware the Home Assistant integrations and the homelab tools run
 
 **What you get:** Seeed's current promotions for referred buyers.
 
+**Code at checkout:** `z9chjIn`
+
 - **Good for:** Home Assistant Green, reComputer mini PCs, single-board computers and sensors.
 - **Affiliate link:** [seeedstudio.com](https://www.seeedstudio.com/?ref=z9chjIn)
 - **Plain link, no code:** [seeedstudio.com](https://www.seeedstudio.com)

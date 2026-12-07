@@ -36,8 +36,11 @@ requirements-docs.txt
 nav = [
   { "Home" = "index.md" },
   { "Cloud, VPS, PaaS and GPU hosting" = "hosting.md" },
+  { "Cloud storage and encrypted backups" = "storage.md" },
   { "Smart home and homelab hardware" = "hardware.md" },
+  { "Media and seedboxes" = "media.md" },
   { "Finance, crypto tax and hardware wallets" = "finance.md" },
+  { "Genomics and DNA sequencing" = "genomics.md" },
   { "Earn with CashPilot" = "cashpilot.md" },
   { "Support this project" = "support.md" },
   { "Disclosure" = "disclosure.md" },

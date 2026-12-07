@@ -17,6 +17,8 @@ Tools for the money side: tax reports for crypto income, portfolio tracking acro
 
 **What you get:** 10% off paid plans.
 
+**Code at checkout:** `G962413`
+
 - **Good for:** crypto tax reports and long-term portfolio tracking.
 - **Affiliate link:** [cointracking.info](https://cointracking.info?ref=G962413)
 - **Plain link, no code:** [cointracking.info](https://cointracking.info)

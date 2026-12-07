@@ -8,6 +8,8 @@ Places to run the self-hosted GeiserX projects when there is no spare machine at
 
 **What you get:** 20% off your first plan.
 
+**Code at checkout:** `ZETQINFOOMAB`
+
 - **Good for:** a Docker-ready Linux VPS to self-host a GeiserX app.
 - **Affiliate link:** [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB)
 - **Plain link, no code:** [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting)
