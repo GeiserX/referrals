@@ -65,15 +65,13 @@ Every link below funds the GeiserX projects. The [site](https://geiserx.github.i
 
 What each link gets you. Where there is a code, type it at checkout so the discount applies.
 
-| Provider | What you get | Code at checkout |
-|---|---|---|
-| [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) | **20% off your first plan.** | `ZETQINFOOMAB` |
-| [Railway](https://railway.com?referralCode=QfZlHJ) | **$20 of starter credit.** | No code |
-| [pCloud](https://partner.pcloud.com/r/159820) | **Free 10 GB starter tier; lifetime and recurring encrypted storage plans.** | No code |
-| [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn) | **Seeed's current promotions for referred buyers.** | `z9chjIn` |
-| [RapidSeedbox](https://members.rapidseedbox.com/aff.php?aff=2342) | **Managed seedboxes with Jellyfin/Plex and high-speed transfers.** | No code |
-| [CoinTracking](https://cointracking.info?ref=G962413) | **10% off paid plans.** | `G962413` |
-| [Dante Labs](https://dantelabs.com?via=owngenome) | **10% off 30x whole-genome sequencing kits with code OWNGENOME or SERGIO.** | `OWNGENOME` |
+| Provider | What you get | Code at checkout | Plain link |
+|---|---|---|---|
+| [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) | **20% off your first plan.** | `ZETQINFOOMAB` | [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting) |
+| [Railway](https://railway.com?referralCode=QfZlHJ) | **$20 of starter credit.** | No code | [railway.com](https://railway.com) |
+| [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn) | **Seeed's current promotions for referred buyers.** | `z9chjIn` | [seeedstudio.com](https://www.seeedstudio.com) |
+| [CoinTracking](https://cointracking.info?ref=G962413) | **10% off paid plans.** | `G962413` | [cointracking.info](https://cointracking.info) |
+| [Dante Labs](https://dantelabs.com?via=owngenome) | **10% off 30x whole-genome sequencing kits with code OWNGENOME or SERGIO.** | `OWNGENOME` | [dantelabs.com](https://dantelabs.com) |
 
 ### Cloud, VPS, PaaS and GPU hosting
 
@@ -83,7 +81,7 @@ What each link gets you. Where there is a code, type it at checkout so the disco
 
 ### Cloud storage and encrypted backups
 
-- [pCloud](https://partner.pcloud.com/r/159820): **Free 10 GB starter tier; lifetime and recurring encrypted storage plans** ([plain link](https://www.pcloud.com)).
+- [pCloud](https://partner.pcloud.com/r/159820): WebDAV backup target for Duplicacy and off-site storage for Telegram-Archive, Wayback-Archive and Paperless ([plain link](https://www.pcloud.com)).
 
 ### Smart home and homelab hardware
 
@@ -92,7 +90,7 @@ What each link gets you. Where there is a code, type it at checkout so the disco
 
 ### Media and seedboxes
 
-- [RapidSeedbox](https://members.rapidseedbox.com/aff.php?aff=2342): **Managed seedboxes with Jellyfin/Plex and high-speed transfers** ([plain link](https://www.rapidseedbox.com)).
+- [RapidSeedbox](https://members.rapidseedbox.com/aff.php?aff=2342): Managed seedboxes with Jellyfin/Plex and high-speed transfers, for remote media automation ([plain link](https://www.rapidseedbox.com)).
 
 ### Finance, crypto tax and hardware wallets
 

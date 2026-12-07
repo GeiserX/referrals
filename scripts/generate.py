@@ -177,7 +177,7 @@ def validate(data) -> dict:
             _text(where, "notes", raw["notes"])
         if "coupon_code" in raw:
             code = raw["coupon_code"]
-            if not isinstance(code, str) or not COUPON_RE.match(code):
+            if not isinstance(code, str) or not COUPON_RE.fullmatch(code):
                 raise DataError(f"{where}: `coupon_code` must be 3-40 letters, digits, - or _, got {code!r}")
             if PLACEHOLDER_RE.search(code):
                 raise DataError(f"{where}: `coupon_code` looks like a placeholder, not a live code: {code!r}")
@@ -238,16 +238,22 @@ def _code(e: dict) -> str:
 def _deals(model: dict) -> list[dict]:
     """Affiliate entries that give the reader something: a discount, a credit or a code."""
     return [e for c in model["categories"] if c["kind"] == "affiliate" for e in c["entries"]
-            if e.get("coupon_code") or e["user_benefit"] != NOTHING_EXTRA]
+            if e.get("coupon_code") or _benefit(e) != NOTHING_EXTRA]
 
 
 def _cell(text: str) -> str:
     return text.replace("|", "\\|")
 
 
-def _deals_table(model: dict, link) -> list[str]:
-    rows = ["| Provider | What you get | Code at checkout |", "|---|---|---|"]
-    rows += [f"| {link(e)} | **{_cell(_sentence(_benefit(e)))}** | {_code(e)} |" for e in _deals(model)]
+def _deals_table(model: dict, link, plain: bool = False) -> list[str]:
+    """`plain` adds a column with each provider's plain link, for a table of direct affiliate links."""
+    head, rule = "| Provider | What you get | Code at checkout |", "|---|---|---|"
+    if plain:
+        head, rule = head + " Plain link |", rule + "---|"
+    rows = [head, rule]
+    for e in _deals(model):
+        row = f"| {link(e)} | **{_cell(_sentence(_benefit(e)))}** | {_code(e)} |"
+        rows.append(row + f" [{_display(e['plain_url'])}]({e['plain_url']}) |" if plain else row)
     return rows
 
 
@@ -263,7 +269,7 @@ def render_readme_block(model: dict) -> str:
         "",
         "What each link gets you. Where there is a code, type it at checkout so the discount applies.",
         "",
-        *_deals_table(model, lambda e: f"[{e['name']}]({e['url']})"),
+        *_deals_table(model, lambda e: f"[{e['name']}]({e['url']})", plain=True),
     ]
     for cat in cats:
         lines += ["", f"### {cat['title']}", ""]
@@ -271,11 +277,11 @@ def render_readme_block(model: dict) -> str:
             lines += ["A star on GitHub helps other people find the projects.", ""]
         for e in cat["entries"]:
             # "Nothing extra" tells a README reader nothing; say what the provider is for instead.
-            text = e["user_benefit"] if e["user_benefit"] != NOTHING_EXTRA else e["best_for"]
+            text = e["user_benefit"] if _benefit(e) != NOTHING_EXTRA else e["best_for"]
             text = " ".join(text.split())
             text = text[0].upper() + text[1:]
             if cat["kind"] == "affiliate":
-                if e["user_benefit"] != NOTHING_EXTRA:
+                if _benefit(e) != NOTHING_EXTRA:
                     text = f"**{text}**"
                 if e.get("coupon_code") and e["coupon_code"] not in text:
                     text += f", code `{e['coupon_code']}`"

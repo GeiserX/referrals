@@ -73,9 +73,7 @@ What each link gets you. Where there is a code, type it at checkout so the disco
 |---|---|---|
 | [Hostinger VPS](hosting.md#hostinger-vps) | **20% off your first plan.** | `ZETQINFOOMAB` |
 | [Railway](hosting.md#railway) | **$20 of starter credit.** | No code |
-| [pCloud](storage.md#pcloud) | **Free 10 GB starter tier; lifetime and recurring encrypted storage plans.** | No code |
 | [Seeed Studio](hardware.md#seeed-studio) | **Seeed's current promotions for referred buyers.** | `z9chjIn` |
-| [RapidSeedbox](media.md#rapidseedbox) | **Managed seedboxes with Jellyfin/Plex and high-speed transfers.** | No code |
 | [CoinTracking](finance.md#cointracking) | **10% off paid plans.** | `G962413` |
 | [Dante Labs](genomics.md#dante-labs) | **10% off 30x whole-genome sequencing kits with code OWNGENOME or SERGIO.** | `OWNGENOME` |
 

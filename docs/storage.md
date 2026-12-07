@@ -6,7 +6,7 @@ Somewhere off your own hardware to keep a copy of what the self-hosted GeiserX p
 
 ## pCloud
 
-**What you get:** Free 10 GB starter tier; lifetime and recurring encrypted storage plans.
+**What you get:** Nothing extra.
 
 - **Good for:** WebDAV backup target for Duplicacy and off-site storage for Telegram-Archive, Wayback-Archive and Paperless.
 - **Affiliate link:** [partner.pcloud.com/r/159820](https://partner.pcloud.com/r/159820)
