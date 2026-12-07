@@ -9,58 +9,15 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/GeiserX/referrals?style=flat-square" alt="License"></a>
 </p>
 
-GeiserX Referrals is the data set behind every affiliate, referral and sponsorship link in the GeiserX projects. One
-YAML file feeds this README, a documentation site and a JSON feed.
+Useful tools, discounts and promo codes from across the GeiserX projects, in one place: what each one gets you,
+what it is good for and which projects it goes with. The same list is on the
+[site](https://geiserx.github.io/referrals/), which also shows the projects each provider is used with, and in a
+[JSON feed](https://geiserx.github.io/referrals/referrals.json).
 
-## Features
-
-- One file, `data/referrals.yml`, holds every active link; nothing else is edited by hand.
-- Each entry says what it is good for, the discount or credit it gets you when there is one, and the code to type
-  at checkout.
-- Entries list the GeiserX projects they are used with, where there are any.
-- A generator writes this README section, the site pages and the feed, and its `--check` mode fails CI on drift.
-- The generator refuses duplicate ids, non-https URLs, placeholder codes and missing fields.
-- A JSON feed at `referrals.json` lets other repos check that the links they show are current.
-
-## Quick start
-
-```bash
-# Read the feed
-curl -s https://geiserx.github.io/referrals/referrals.json | jq -r '.entries[] | "\(.name): \(.url)"'
-
-# Add or change a link: edit data/referrals.yml, then regenerate
-pip install -r scripts/requirements.txt
-python scripts/generate.py
-```
-
-A new provider is one entry of about eight lines; the comment at the top of `data/referrals.yml` shows its shape.
-`python scripts/generate.py --check` is what CI runs.
-
-## Documentation
-
-The site is at https://geiserx.github.io/referrals/.
-
-<!-- BEGIN GENERATED: docs -->
-- [Cloud, VPS, PaaS and GPU hosting](https://geiserx.github.io/referrals/hosting/)
-- [Cloud storage and encrypted backups](https://geiserx.github.io/referrals/storage/)
-- [Smart home and homelab hardware](https://geiserx.github.io/referrals/hardware/)
-- [Media and seedboxes](https://geiserx.github.io/referrals/media/)
-- [Finance, crypto tax and hardware wallets](https://geiserx.github.io/referrals/finance/)
-- [Genomics and DNA sequencing](https://geiserx.github.io/referrals/genomics/)
-- [Privacy, monitoring and developer tools](https://geiserx.github.io/referrals/tools/)
-- [Earn with CashPilot](https://geiserx.github.io/referrals/cashpilot/)
-- [Support this project](https://geiserx.github.io/referrals/support/)
-- [JSON feed](https://geiserx.github.io/referrals/referrals.json)
-<!-- END GENERATED: docs -->
-
-## Support this project
+## Useful tools & discounts
 
 <!-- BEGIN GENERATED: links -->
-Some links below are referral links — using them supports GeiserX projects at no extra cost to you.
-
-The [site](https://geiserx.github.io/referrals/) also shows which GeiserX projects each provider is used with, and the [JSON feed](https://geiserx.github.io/referrals/referrals.json) lists every link.
-
-### Discounts and credits
+### Discounts & credits
 
 | What you get | Provider |
 |---|---|
@@ -116,7 +73,7 @@ The [site](https://geiserx.github.io/referrals/) also shows which GeiserX projec
 
 - [CashPilot](https://github.com/GeiserX/CashPilot): A self-hosted dashboard for bandwidth sharing, storage, DePIN and GPU compute apps on hardware you already have.
 
-### Direct support
+### Support
 
 A star on GitHub helps other people find the projects.
 
@@ -125,6 +82,53 @@ A star on GitHub helps other people find the projects.
 - [thanks.dev](https://thanks.dev/u/gh/geiserx): Funding shared out across the open-source projects your code depends on.
 <!-- END GENERATED: links -->
 
+## Features
+
+One YAML file feeds this README, the documentation site and the JSON feed.
+
+- One file, `data/referrals.yml`, holds every active link; nothing else is edited by hand.
+- Each entry says what it is good for, the discount or credit it gets you when there is one, and the code to type
+  at checkout.
+- Entries list the GeiserX projects they are used with, where there are any.
+- A generator writes this README section, the site pages and the feed, and its `--check` mode fails CI on drift.
+- The generator refuses duplicate ids, non-https URLs, placeholder codes and missing fields.
+- A JSON feed at `referrals.json` lets other repos check that the links they show are current.
+
+## Quick start
+
+```bash
+# Read the feed
+curl -s https://geiserx.github.io/referrals/referrals.json | jq -r '.entries[] | "\(.name): \(.url)"'
+
+# Add or change a link: edit data/referrals.yml, then regenerate
+pip install -r scripts/requirements.txt
+python scripts/generate.py
+```
+
+A new provider is one entry of about eight lines; the comment at the top of `data/referrals.yml` shows its shape.
+`python scripts/generate.py --check` is what CI runs.
+
+## Documentation
+
+The site is at https://geiserx.github.io/referrals/.
+
+<!-- BEGIN GENERATED: docs -->
+- [Cloud, VPS, PaaS and GPU hosting](https://geiserx.github.io/referrals/hosting/)
+- [Cloud storage and encrypted backups](https://geiserx.github.io/referrals/storage/)
+- [Smart home and homelab hardware](https://geiserx.github.io/referrals/hardware/)
+- [Media and seedboxes](https://geiserx.github.io/referrals/media/)
+- [Finance, crypto tax and hardware wallets](https://geiserx.github.io/referrals/finance/)
+- [Genomics and DNA sequencing](https://geiserx.github.io/referrals/genomics/)
+- [Privacy, monitoring and developer tools](https://geiserx.github.io/referrals/tools/)
+- [Earn with CashPilot](https://geiserx.github.io/referrals/cashpilot/)
+- [Support](https://geiserx.github.io/referrals/support/)
+- [JSON feed](https://geiserx.github.io/referrals/referrals.json)
+<!-- END GENERATED: docs -->
+
 ## License
 
 [CC0-1.0](LICENSE)
+
+<!-- BEGIN GENERATED: disclosure -->
+<sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
+<!-- END GENERATED: disclosure -->

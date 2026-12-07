@@ -2,8 +2,6 @@
 
 Tools that sit next to the GeiserX projects: a VPN and ad and DNS blocking for your own devices, uptime checks and status pages for self-hosted services, and a launcher for the macOS apps.
 
-Some links below are referral links — using them supports GeiserX projects at no extra cost to you.
-
 ## AdGuard VPN
 
 A privacy-focused VPN with its own protocol and split tunnelling.
@@ -41,5 +39,7 @@ A fast macOS launcher with extensions, AI commands and developer workflows.
 **Used with:** [VPN-Bypass](https://github.com/GeiserX/VPN-Bypass), [akou](https://github.com/GeiserX/akou)
 
 [Go to Raycast](https://raycast.com/?via=sergio-fernandez){ .md-button }
+
+<sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->

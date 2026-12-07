@@ -3,15 +3,26 @@ hide:
   - navigation
 ---
 
-# GeiserX Referrals
+# Useful tools & discounts
 
 <p align="center">
   <img src="images/banner.svg" alt="GeiserX Referrals" width="100%">
 </p>
 
-Every affiliate, referral and sponsorship link that the GeiserX projects use, in one place: what each one gets you, what it is good for and which projects it goes with.
+Curated tools, discounts and promo codes from across the GeiserX projects: what each one gets you, what it is good for and which projects it goes with.
 
-Some links below are referral links — using them supports GeiserX projects at no extra cost to you.
+## Discounts & credits
+
+| What you get | Provider |
+|---|---|
+| **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` | [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) |
+| **$20 credit when you upgrade to a paid plan** | [Railway](https://railway.com?referralCode=QfZlHJ) |
+| **10% off paid plans** with code `G962413` | [CoinTracking](https://cointracking.info?ref=G962413) |
+| **10% off crypto tax reports** with code `CRYPTOTAX10` | [CoinLedger](https://coinledger.io?fpr=yzipn7) |
+| **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` | [Dante Labs](https://dantelabs.com?via=owngenome) |
+| **10% off Raycast Pro** | [Raycast](https://raycast.com/?via=sergio-fernandez) |
+
+## Browse by category
 
 <div class="grid cards" markdown>
 
@@ -61,9 +72,9 @@ Some links below are referral links — using them supports GeiserX projects at 
 
     ---
 
-    A self-hosted dashboard for passive-income apps, with referral sign-up links. 1 link.
+    A self-hosted dashboard that runs passive-income apps and shows what each one earns. 1 link.
 
--   :lucide-heart: **[Support this project](support.md)**
+-   :lucide-heart: **[Support](support.md)**
 
     ---
 
@@ -71,27 +82,18 @@ Some links below are referral links — using them supports GeiserX projects at 
 
 </div>
 
-## Discounts and credits
-
-| What you get | Provider |
-|---|---|
-| **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` | [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) |
-| **$20 credit when you upgrade to a paid plan** | [Railway](https://railway.com?referralCode=QfZlHJ) |
-| **10% off paid plans** with code `G962413` | [CoinTracking](https://cointracking.info?ref=G962413) |
-| **10% off crypto tax reports** with code `CRYPTOTAX10` | [CoinLedger](https://coinledger.io?fpr=yzipn7) |
-| **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` | [Dante Labs](https://dantelabs.com?via=owngenome) |
-| **10% off Raycast Pro** | [Raycast](https://raycast.com/?via=sergio-fernandez) |
-
 ## Machine-readable feed
 
 [referrals.json](referrals.json) holds every active link with its category, what it gets you and the GeiserX repos it is used with. Other projects read it to check that the links they show are current. The source is [data/referrals.yml](https://github.com/GeiserX/referrals/blob/main/data/referrals.yml).
 
-## Support this project
+## Support
 
-[Support this project](support.md) lists the direct ways to back the work: GitHub Sponsors, Buy Me a Coffee and thanks.dev.
+[Support](support.md) lists the direct ways to back the GeiserX projects: GitHub Sponsors, Buy Me a Coffee and thanks.dev.
 
 ## License
 
 The data and the site are [CC0-1.0](https://github.com/GeiserX/referrals/blob/main/LICENSE): copy them freely.
+
+<sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->

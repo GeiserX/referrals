@@ -91,15 +91,13 @@ categories:
     title: Earn with CashPilot
     kind: project
     icon: lucide-trending-up
-    summary: A self-hosted dashboard for passive-income apps, with referral sign-up links.
+    summary: A self-hosted dashboard that runs passive-income apps and shows what each one earns.
     intro: >-
       CashPilot is a GeiserX project, not a shop. It runs passive-income apps on hardware you
-      already have and shows what each one earns. Its catalog signs you up through referral links,
-      so using it also supports the GeiserX projects.
+      already have, shows what each one earns, and has a sign-up link for every app in its catalog.
 
   - id: support
-    title: Direct support
-    page_title: Support this project
+    title: Support
     kind: support
     icon: lucide-heart
     summary: GitHub Sponsors, Buy Me a Coffee and thanks.dev.

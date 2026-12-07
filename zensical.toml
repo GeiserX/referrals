@@ -4,7 +4,7 @@
 [project]
 site_name = "GeiserX Referrals"
 site_url = "https://geiserx.github.io/referrals/"
-site_description = "Every affiliate, referral and sponsorship link the GeiserX projects use, with the discount or credit each one gets you."
+site_description = "Useful tools, discounts and promo codes from across the GeiserX projects, with what each one gets you."
 repo_url = "https://github.com/GeiserX/referrals"
 repo_name = "GeiserX/referrals"
 edit_uri = "edit/main/docs/"
@@ -43,7 +43,7 @@ nav = [
   { "Genomics and DNA sequencing" = "genomics.md" },
   { "Privacy, monitoring and developer tools" = "tools.md" },
   { "Earn with CashPilot" = "cashpilot.md" },
-  { "Support this project" = "support.md" },
+  { "Support" = "support.md" },
 ]
 # END GENERATED: nav
 

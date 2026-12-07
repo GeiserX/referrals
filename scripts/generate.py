@@ -5,7 +5,7 @@
     python scripts/generate.py --check   # validate, then exit 1 if any generated file is stale
 
 Generated outputs:
-  README.md        the blocks between the BEGIN/END GENERATED: docs and links markers
+  README.md        the blocks between the BEGIN/END GENERATED: docs, links and disclosure markers
   zensical.toml    the nav between the BEGIN/END GENERATED: nav markers
   docs/index.md, docs/<category>.md for every category
   docs/referrals.json
@@ -48,7 +48,11 @@ ENTRY_REQUIRED = ("id", "name", "category", "url", "best_for")
 ENTRY_OPTIONAL = ("user_benefit", "coupon_code", "repos", "notes", "status")
 
 GENERATED_NOTE = "<!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->"
-DISCLOSURE = "Some links below are referral links — using them supports GeiserX projects at no extra cost to you."
+TITLE = "Useful tools & discounts"
+# The affiliate note is small print at the bottom of each page: the reader sees what helps them first.
+DISCLOSURE = ("Some links on this page may be affiliate links — if you use them, the author may earn a small "
+              "commission at no extra cost to you, which helps keep GeiserX projects maintained.")
+SMALL_PRINT = f"<sub>{DISCLOSURE}</sub>"
 
 
 class DataError(ValueError):
@@ -262,16 +266,7 @@ def _support_names(model: dict) -> str:
 
 
 def render_readme_block(model: dict) -> str:
-    lines = [
-        DISCLOSURE,
-        "",
-        f"The [site]({SITE_URL}) also shows which GeiserX projects each provider is used with, and the "
-        f"[JSON feed]({SITE_URL}referrals.json) lists every link.",
-        "",
-        "### Discounts and credits",
-        "",
-        *_deals_table(model),
-    ]
+    lines = ["### Discounts & credits", "", *_deals_table(model)]
     for cat in model["categories"]:
         lines += ["", f"### {cat['title']}", ""]
         if cat["kind"] == "support":
@@ -293,8 +288,6 @@ def render_docs_list(model: dict) -> str:
 
 def render_category(cat: dict) -> str:
     out = [f"# {cat['page_title']}", "", _sentence(cat["intro"])]
-    if cat["kind"] == "affiliate":
-        out += ["", DISCLOSURE]
     if cat["kind"] == "support":
         out += ["", f"A star on [GitHub]({REPO_URL}) helps other people find the projects. Every referral link on "
                     "the [other pages](index.md) supports them too."]
@@ -309,6 +302,8 @@ def render_category(cat: dict) -> str:
         if e.get("notes"):
             out += ["", f"**Note:** {_sentence(e['notes'])}"]
         out += ["", f"[Go to {e['name']}]({e['url']}){{ .md-button }}"]
+    if cat["kind"] != "support":
+        out += ["", SMALL_PRINT]
     return "\n".join(out) + "\n\n" + GENERATED_NOTE + "\n"
 
 
@@ -320,16 +315,20 @@ def render_index(model: dict) -> str:
         "  - navigation",
         "---",
         "",
-        f"# {NAME}",
+        f"# {TITLE}",
         "",
         '<p align="center">',
         f'  <img src="images/banner.svg" alt="{NAME}" width="100%">',
         "</p>",
         "",
-        "Every affiliate, referral and sponsorship link that the GeiserX projects use, in one place: what each one "
-        "gets you, what it is good for and which projects it goes with.",
+        "Curated tools, discounts and promo codes from across the GeiserX projects: what each one gets you, what it "
+        "is good for and which projects it goes with.",
         "",
-        DISCLOSURE,
+        "## Discounts & credits",
+        "",
+        *_deals_table(model),
+        "",
+        "## Browse by category",
         "",
         '<div class="grid cards" markdown>',
     ]
@@ -348,23 +347,21 @@ def render_index(model: dict) -> str:
         "",
         "</div>",
         "",
-        "## Discounts and credits",
-        "",
-        *_deals_table(model),
-        "",
         "## Machine-readable feed",
         "",
         f"[referrals.json](referrals.json) holds every active link with its category, what it gets you and the "
         f"GeiserX repos it is used with. Other projects read it to check that the links they show are current. "
         f"The source is [data/referrals.yml]({SOURCE_URL}).",
         "",
-        "## Support this project",
+        "## Support",
         "",
-        f"[Support this project](support.md) lists the direct ways to back the work: {_support_names(model)}.",
+        f"[Support](support.md) lists the direct ways to back the GeiserX projects: {_support_names(model)}.",
         "",
         "## License",
         "",
         f"The data and the site are [CC0-1.0]({REPO_URL}/blob/main/LICENSE): copy them freely.",
+        "",
+        SMALL_PRINT,
         "",
         GENERATED_NOTE,
         "",
@@ -439,6 +436,7 @@ def outputs(model: dict, root: Path = ROOT) -> dict[Path, str]:
     """Every generated file and the text it should hold."""
     readme = (root / "README.md").read_text(encoding="utf-8")
     readme = splice(readme, "docs", render_docs_list(model))
+    readme = splice(readme, "disclosure", SMALL_PRINT)
     files = {
         root / "README.md": splice(readme, "links", render_readme_block(model)),
         root / "zensical.toml": splice((root / "zensical.toml").read_text(encoding="utf-8"), "nav",
