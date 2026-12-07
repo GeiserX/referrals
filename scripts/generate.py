@@ -38,7 +38,9 @@ ICON_RE = re.compile(r"^(lucide|material|fontawesome)-[a-z0-9-]+$")
 COUPON_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9_-]{2,39}$")
 PLACEHOLDER_RE = re.compile(r"pending|placeholder|todo|xxx|example\.(com|org)|<|>|\{|\}", re.I)
 # A benefit that says the reader gets nothing is noise: leave `user_benefit` out instead.
-EMPTY_BENEFIT_RE = re.compile(r"^\s*(nothing|none|no)\b", re.I)
+# Only explicit no-benefit values match: "No setup fees" and "No-fee first year" are real benefits.
+EMPTY_BENEFIT_RE = re.compile(
+    r"^\s*(nothing\b|none\b|n/?a\s*$|no\s*$|no\s+(benefits?|discounts?|bonus(es)?|credits?|offers?|deals?)\b)", re.I)
 
 CATEGORY_REQUIRED = ("id", "title", "kind", "icon", "summary", "intro")
 CATEGORY_OPTIONAL = ("page_title",)
@@ -249,8 +251,8 @@ def _cell(text: str) -> str:
 
 
 def _deals_table(model: dict) -> list[str]:
-    rows = ["| Provider | What you get |", "|---|---|"]
-    rows += [f"| {_link(e)} | {_cell(_offer(e))} |" for e in _deals(model)]
+    rows = ["| What you get | Provider |", "|---|---|"]
+    rows += [f"| {_cell(_offer(e))} | {_link(e)} |" for e in _deals(model)]
     return rows
 
 
@@ -276,8 +278,10 @@ def render_readme_block(model: dict) -> str:
             lines += ["A star on GitHub helps other people find the projects.", ""]
         for e in cat["entries"]:
             offer = _offer(e)
-            lead = f"{offer}. " if offer else ""
-            lines.append(f"- {_link(e)}: {lead}{_sentence(e['best_for'])}")
+            if offer:
+                lines.append(f"- {offer}: {_link(e)}. {_sentence(e['best_for'])}")
+            else:
+                lines.append(f"- {_link(e)}: {_sentence(e['best_for'])}")
     return "\n".join(lines)
 
 
