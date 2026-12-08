@@ -56,6 +56,7 @@ what it is good for and which projects it goes with. The same list is on the
 - [BitBox](https://bitbox.swiss/?ref=zqjjajhn): An open-source hardware wallet made in Switzerland.
 - [Ledger](https://shop.ledger.com/?r=338845272f7e): A hardware wallet that keeps crypto keys off an online computer.
 - **10% off crypto tax reports** with code `CRYPTOTAX10`: [CoinLedger](https://coinledger.io?fpr=yzipn7). Crypto tax reports and portfolio imports across exchanges and wallets.
+- [SafePal](https://www.safepal.com/store/s1?ref=yznhnwz): Air-gapped and mobile crypto hardware wallets supporting 100+ blockchains.
 
 ### Genomics and DNA sequencing
 
