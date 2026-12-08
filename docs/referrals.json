@@ -34,7 +34,8 @@
       "page": "https://geiserx.github.io/referrals/hardware/",
       "entries": [
         "seeed-studio",
-        "freshminers"
+        "freshminers",
+        "unraid"
       ]
     },
     {
@@ -227,6 +228,23 @@
       "best_for": "DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands",
       "repos": [
         "CashPilot"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "unraid",
+      "name": "Unraid",
+      "category": "hardware",
+      "affiliate": true,
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://unraid.net/pricing?via=b4de8c",
+      "best_for": "Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware",
+      "repos": [
+        "docker-templates",
+        "duplicacy-container",
+        "runtipi-appstore",
+        "genieacs-container"
       ],
       "status": "active"
     },

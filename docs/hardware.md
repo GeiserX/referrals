@@ -18,6 +18,14 @@ DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands.
 
 [Go to FreshMiners](https://freshminers.com/?ref=35){ .md-button }
 
+## Unraid
+
+Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware.
+
+**Used with:** [docker-templates](https://github.com/GeiserX/docker-templates), [duplicacy-container](https://github.com/GeiserX/duplicacy-container), [runtipi-appstore](https://github.com/GeiserX/runtipi-appstore), [genieacs-container](https://github.com/GeiserX/genieacs-container)
+
+[Go to Unraid](https://unraid.net/pricing?via=b4de8c){ .md-button }
+
 <sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->

@@ -167,6 +167,13 @@ entries:
     best_for: DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands
     repos: [CashPilot]
 
+  - id: unraid
+    name: Unraid
+    category: hardware
+    url: https://unraid.net/pricing?via=b4de8c
+    best_for: Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware
+    repos: [docker-templates, duplicacy-container, runtipi-appstore, genieacs-container]
+
   # Media and seedboxes
   - id: rapidseedbox
     name: RapidSeedbox
