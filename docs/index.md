@@ -54,7 +54,7 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    Crypto tax reports, portfolio tracking and self-custody wallets. 5 links.
+    Crypto tax reports, portfolio tracking and self-custody wallets. 6 links.
 
 -   :lucide-dna: **[Genomics and DNA sequencing](genomics.md)**
 

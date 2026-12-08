@@ -46,6 +46,14 @@ Crypto tax reports and portfolio imports across exchanges and wallets.
 
 [Go to CoinLedger](https://coinledger.io?fpr=yzipn7){ .md-button }
 
+## SafePal
+
+Air-gapped and mobile crypto hardware wallets supporting 100+ blockchains.
+
+**Used with:** [CashPilot](https://github.com/GeiserX/CashPilot)
+
+[Go to SafePal](https://www.safepal.com/store/s1?ref=yznhnwz){ .md-button }
+
 <sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->

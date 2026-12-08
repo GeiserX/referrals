@@ -56,7 +56,8 @@
         "koinly",
         "bitbox",
         "ledger",
-        "coinledger"
+        "coinledger",
+        "safepal"
       ]
     },
     {
@@ -322,6 +323,20 @@
         "DeclaRenta",
         "CashPilot",
         "IBKR-Telegram"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "safepal",
+      "name": "SafePal",
+      "category": "finance",
+      "affiliate": true,
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://www.safepal.com/store/s1?ref=yznhnwz",
+      "best_for": "Air-gapped and mobile crypto hardware wallets supporting 100+ blockchains",
+      "repos": [
+        "CashPilot"
       ],
       "status": "active"
     },

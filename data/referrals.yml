@@ -215,6 +215,13 @@ entries:
     best_for: Crypto tax reports and portfolio imports across exchanges and wallets
     repos: [DeclaRenta, CashPilot, IBKR-Telegram]
 
+  - id: safepal
+    name: SafePal
+    category: finance
+    url: https://www.safepal.com/store/s1?ref=yznhnwz
+    best_for: Air-gapped and mobile crypto hardware wallets supporting 100+ blockchains
+    repos: [CashPilot]
+
   # Genomics and DNA sequencing
   - id: dante-labs
     name: Dante Labs
