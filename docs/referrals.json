@@ -166,11 +166,11 @@
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://www.cloudways.com/en/?id=2241032",
-      "best_for": "Managed cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself",
+      "best_for": "Managed WordPress, PHP and Laravel cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself",
       "repos": [
-        "Way-CMS",
-        "LynxPrompt",
-        "Pumperly"
+        "museopostal",
+        "awesome-spain",
+        "awesome-europe"
       ],
       "status": "active"
     },

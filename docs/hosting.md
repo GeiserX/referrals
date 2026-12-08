@@ -32,9 +32,9 @@ Fast European Linux VPS for Docker and self-hosted stacks.
 
 ## Cloudways
 
-Managed cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself.
+Managed WordPress, PHP and Laravel cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself.
 
-**Used with:** [Way-CMS](https://github.com/GeiserX/Way-CMS), [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly)
+**Used with:** [museopostal](https://github.com/GeiserX/museopostal), [awesome-spain](https://github.com/GeiserX/awesome-spain), [awesome-europe](https://github.com/GeiserX/awesome-europe)
 
 [Go to Cloudways](https://www.cloudways.com/en/?id=2241032){ .md-button }
 
