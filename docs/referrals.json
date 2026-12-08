@@ -14,6 +14,7 @@
         "hostinger-vps",
         "railway",
         "webdock",
+        "cloudways",
         "monovm",
         "vast-ai"
       ]
@@ -154,6 +155,22 @@
         "LynxPrompt",
         "Pumperly",
         "Wayback-Archive"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "cloudways",
+      "name": "Cloudways",
+      "category": "hosting",
+      "affiliate": true,
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://www.cloudways.com/en/?id=2241032",
+      "best_for": "Managed cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself",
+      "repos": [
+        "Way-CMS",
+        "LynxPrompt",
+        "Pumperly"
       ],
       "status": "active"
     },
