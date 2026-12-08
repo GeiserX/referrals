@@ -44,6 +44,7 @@ what it is good for and which projects it goes with. The same list is on the
 
 - [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn): Home Assistant Green, reComputer mini PCs, single-board computers and sensors.
 - [FreshMiners](https://freshminers.com/?ref=35): DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands.
+- [Unraid](https://unraid.net/pricing?via=b4de8c): Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware.
 
 ### Media and seedboxes
 
