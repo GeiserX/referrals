@@ -135,8 +135,8 @@ entries:
     name: Cloudways
     category: hosting
     url: https://www.cloudways.com/en/?id=2241032
-    best_for: Managed cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself
-    repos: [Way-CMS, LynxPrompt, Pumperly]
+    best_for: Managed WordPress, PHP and Laravel cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself
+    repos: [museopostal, awesome-spain, awesome-europe]
 
   - id: monovm
     name: MonoVM
