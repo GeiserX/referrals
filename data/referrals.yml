@@ -131,6 +131,13 @@ entries:
     best_for: Fast European Linux VPS for Docker and self-hosted stacks
     repos: [Telegram-Archive, LynxPrompt, Pumperly, Wayback-Archive]
 
+  - id: cloudways
+    name: Cloudways
+    category: hosting
+    url: https://www.cloudways.com/en/?id=2241032
+    best_for: Managed cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself
+    repos: [Way-CMS, LynxPrompt, Pumperly]
+
   - id: monovm
     name: MonoVM
     category: hosting

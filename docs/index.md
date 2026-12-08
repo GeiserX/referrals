@@ -30,7 +30,7 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    Linux VPS for Docker stacks, a managed platform for apps, and GPUs by the hour. 5 links.
+    Linux VPS for Docker stacks, a managed platform for apps, and GPUs by the hour. 6 links.
 
 -   :lucide-hard-drive: **[Cloud storage and encrypted backups](storage.md)**
 

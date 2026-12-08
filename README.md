@@ -33,6 +33,7 @@ what it is good for and which projects it goes with. The same list is on the
 - **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB`: [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB). A Docker-ready Linux VPS for the self-hosted GeiserX apps.
 - **$20 credit when you upgrade to a paid plan**: [Railway](https://railway.com?referralCode=QfZlHJ). Running an app from Git or a Docker image with no server to look after.
 - [Webdock](https://webdock.io/?via=d447af): Fast European Linux VPS for Docker and self-hosted stacks.
+- [Cloudways](https://www.cloudways.com/en/?id=2241032): Managed cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself.
 - [MonoVM](https://dashboard.monovm.com/order?aff=2954&p=vps-hosting): VPS and dedicated servers across global locations.
 - [Vast.ai](https://cloud.vast.ai/?ref_id=452772): On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.
 

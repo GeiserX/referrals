@@ -30,6 +30,14 @@ Fast European Linux VPS for Docker and self-hosted stacks.
 
 [Go to Webdock](https://webdock.io/?via=d447af){ .md-button }
 
+## Cloudways
+
+Managed cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself.
+
+**Used with:** [Way-CMS](https://github.com/GeiserX/Way-CMS), [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly)
+
+[Go to Cloudways](https://www.cloudways.com/en/?id=2241032){ .md-button }
+
 ## MonoVM
 
 VPS and dedicated servers across global locations.
