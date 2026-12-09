@@ -132,7 +132,7 @@ def test_every_active_entry_is_kept():
         (lambda d: d.update(schema_version=2), "schema_version"),
         (lambda d: d.update(extra=1), "unknown top-level"),
         (lambda d: d.update(entries=[]), "non-empty list"),
-        (lambda d: [e.update(status="discontinued") for e in d["entries"] if e["category"] == "finance"], "no active entry"),
+        (lambda d: [e.update(status="discontinued") for e in d["entries"] if e["category"] == "support"], "no active entry"),
     ],
 )
 def test_validation_rejects(mutate, message):
@@ -140,6 +140,18 @@ def test_validation_rejects(mutate, message):
     mutate(data)
     with pytest.raises(generate.DataError, match=message):
         generate.validate(data)
+
+
+def test_affiliate_category_with_every_link_withdrawn_leaves_the_site_and_lists_its_urls():
+    data = raw()
+    entry(data, "dante-labs")["status"] = "discontinued"
+    model = generate.validate(data)
+    assert "genomics" not in {c["id"] for c in model["categories"]}
+    assert "genomics.md" not in generate.render_nav(model)
+    assert "dantelabs.com" not in generate.render_index(model) + generate.render_readme_block(model)
+    feed = json.loads(generate.render_json(model))
+    assert "genomics" not in {c["id"] for c in feed["categories"]}
+    assert [e["id"] for e in feed["discontinued"]] == ["dante-labs"]
 
 
 def test_feed_keeps_only_affiliate_links_in_referrals():

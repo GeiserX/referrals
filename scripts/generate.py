@@ -194,11 +194,16 @@ def validate(data) -> dict:
             entry["coupon_codes"] = _codes(where, raw["coupon_code"])
         out.append(entry)
 
+    shown = []
     for cat in cats:
         cat["entries"] = [e for e in out if e["category"] == cat["id"] and e["status"] == "active"]
-        if not cat["entries"]:
+        if cat["entries"]:
+            shown.append(cat)
+        elif cat["kind"] == "affiliate" and any(e["category"] == cat["id"] for e in out):
+            continue  # every link withdrawn: the page goes, the URLs stay in the feed's `discontinued` list
+        else:
             raise DataError(f"category {cat['id']!r} has no active entry; remove it or add one")
-    return {"categories": cats, "entries": out}
+    return {"categories": shown, "entries": out, "kinds": {c["id"]: c["kind"] for c in cats}}
 
 
 def load(path: Path = DATA) -> dict:
@@ -376,7 +381,7 @@ def render_json(model: dict) -> str:
     from a plain one; `projects` and `support` hold the rest. `discontinued` lists the affiliate links taken off,
     so the audit can flag a repo that still shows one."""
     cats = model["categories"]
-    kind = {c["id"]: c["kind"] for c in cats}
+    kind = model["kinds"]
     groups = {"affiliate": [], "project": [], "support": []}
     discontinued = []
     for e in model["entries"]:
