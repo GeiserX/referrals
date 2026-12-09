@@ -1,6 +1,6 @@
 # Privacy, monitoring and developer tools
 
-Tools that sit next to the GeiserX projects: a VPN and ad and DNS blocking for your own devices, uptime checks and status pages for self-hosted services, and a launcher for the macOS apps.
+Tools that sit next to the GeiserX projects: a VPN and ad and DNS blocking for your own devices, uptime checks and status pages for self-hosted services, residential proxies for testing, and a launcher for the macOS apps.
 
 ## AdGuard VPN
 
@@ -29,6 +29,14 @@ Uptime monitoring, status pages and log management for self-hosted services.
 **Used with:** [gha-deadman](https://github.com/GeiserX/gha-deadman), [SuperChangeDetection](https://github.com/GeiserX/SuperChangeDetection), [duplicacy-exporter](https://github.com/GeiserX/duplicacy-exporter)
 
 [Go to Better Stack](https://betterstack.com/?ref=b-kcns){ .md-button }
+
+## PacketStream
+
+Residential proxies for testing and data collection, paid per GB of traffic.
+
+**Note:** We earn a commission if you sign up through this link.
+
+[Go to PacketStream](https://packetstream.io/?psr=99j1kcvrrd){ .md-button }
 
 ## Raycast
 

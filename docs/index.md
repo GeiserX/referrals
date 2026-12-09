@@ -66,9 +66,9 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    A VPN, ad and DNS blocking, uptime monitoring and a macOS launcher. 5 links.
+    A VPN, ad and DNS blocking, uptime monitoring, residential proxies and a macOS launcher. 6 links.
 
--   :lucide-trending-up: **[Earn with CashPilot](cashpilot.md)**
+-   :lucide-trending-up: **[Earn with CashPilotClub](cashpilot.md)**
 
     ---
 

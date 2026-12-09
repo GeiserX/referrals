@@ -82,7 +82,7 @@ def test_every_active_entry_is_kept():
     assert active == {
         "hostinger-vps", "railway", "webdock", "cloudways", "monovm", "vast-ai", "pcloud", "rapidseedbox", "seeed-studio",
         "freshminers", "unraid", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "dante-labs", "adguard-vpn",
-        "adguard", "adguard-dns", "better-stack", "raycast", "cashpilot", "github-sponsors", "buy-me-a-coffee",
+        "adguard", "adguard-dns", "better-stack", "packetstream", "raycast", "cashpilot", "github-sponsors", "buy-me-a-coffee",
         "thanks-dev"}
     by_id = {e["id"]: e for e in model["entries"]}
     assert by_id["railway"]["url"].endswith("referralCode=QfZlHJ")
