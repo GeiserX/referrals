@@ -42,7 +42,7 @@ nav = [
   { "Finance, crypto tax and hardware wallets" = "finance.md" },
   { "Genomics and DNA sequencing" = "genomics.md" },
   { "Privacy, monitoring and developer tools" = "tools.md" },
-  { "Earn with CashPilot" = "cashpilot.md" },
+  { "Earn with CashPilotClub" = "cashpilot.md" },
   { "Support" = "support.md" },
 ]
 # END GENERATED: nav

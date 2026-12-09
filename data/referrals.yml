@@ -50,7 +50,7 @@ categories:
     summary: Home Assistant hubs, single-board computers, sensors and DePIN devices.
     intro: >-
       Shops for the hardware the Home Assistant integrations and the homelab tools run on, and for
-      the DePIN devices that CashPilot can track.
+      the DePIN devices that CashPilotClub can track.
 
   - id: media
     title: Media and seedboxes
@@ -83,20 +83,21 @@ categories:
     title: Privacy, monitoring and developer tools
     kind: affiliate
     icon: lucide-shield-check
-    summary: A VPN, ad and DNS blocking, uptime monitoring and a macOS launcher.
+    summary: A VPN, ad and DNS blocking, uptime monitoring, residential proxies and a macOS launcher.
     intro: >-
       Tools that sit next to the GeiserX projects: a VPN and ad and DNS blocking for your own
-      devices, uptime checks and status pages for self-hosted services, and a launcher for the
-      macOS apps.
+      devices, uptime checks and status pages for self-hosted services, residential proxies for
+      testing, and a launcher for the macOS apps.
 
   - id: cashpilot
-    title: Earn with CashPilot
+    title: Earn with CashPilotClub
     kind: project
     icon: lucide-trending-up
     summary: A self-hosted dashboard that runs passive-income apps and shows what each one earns.
     intro: >-
-      CashPilot is a GeiserX project, not a shop. It runs passive-income apps on hardware you
-      already have, shows what each one earns, and has a sign-up link for every app in its catalog.
+      CashPilotClub (formerly CashPilot) is a GeiserX project, not a shop. It runs passive-income
+      apps on hardware you already have, shows what each one earns, and has a sign-up link for
+      every app in its catalog.
 
   - id: support
     title: Support
@@ -275,6 +276,13 @@ entries:
     best_for: Uptime monitoring, status pages and log management for self-hosted services
     repos: [gha-deadman, SuperChangeDetection, duplicacy-exporter]
 
+  - id: packetstream
+    name: PacketStream
+    category: tools
+    url: https://packetstream.io/?psr=99j1kcvrrd
+    best_for: Residential proxies for testing and data collection, paid per GB of traffic
+    notes: We earn a commission if you sign up through this link.
+
   - id: raycast
     name: Raycast
     category: tools
@@ -283,9 +291,9 @@ entries:
     best_for: A fast macOS launcher with extensions, AI commands and developer workflows
     repos: [VPN-Bypass, akou]
 
-  # Earn with CashPilot
+  # Earn with CashPilotClub
   - id: cashpilot
-    name: CashPilot
+    name: CashPilotClub
     category: cashpilot
     url: https://github.com/GeiserX/CashPilot
     best_for: >-

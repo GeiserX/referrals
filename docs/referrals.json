@@ -81,12 +81,13 @@
         "adguard",
         "adguard-dns",
         "better-stack",
+        "packetstream",
         "raycast"
       ]
     },
     {
       "id": "cashpilot",
-      "title": "Earn with CashPilot",
+      "title": "Earn with CashPilotClub",
       "kind": "project",
       "page": "https://geiserx.github.io/referrals/cashpilot/",
       "entries": [
@@ -426,6 +427,18 @@
       "status": "active"
     },
     {
+      "id": "packetstream",
+      "name": "PacketStream",
+      "category": "tools",
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://packetstream.io/?psr=99j1kcvrrd",
+      "best_for": "Residential proxies for testing and data collection, paid per GB of traffic",
+      "repos": [],
+      "status": "active",
+      "notes": "We earn a commission if you sign up through this link."
+    },
+    {
       "id": "raycast",
       "name": "Raycast",
       "category": "tools",
@@ -443,7 +456,7 @@
   "projects": [
     {
       "id": "cashpilot",
-      "name": "CashPilot",
+      "name": "CashPilotClub",
       "category": "cashpilot",
       "user_benefit": null,
       "coupon_codes": [],

@@ -1,6 +1,6 @@
 # Smart home and homelab hardware
 
-Shops for the hardware the Home Assistant integrations and the homelab tools run on, and for the DePIN devices that CashPilot can track.
+Shops for the hardware the Home Assistant integrations and the homelab tools run on, and for the DePIN devices that CashPilotClub can track.
 
 ## Seeed Studio
 

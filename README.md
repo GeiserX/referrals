@@ -70,11 +70,12 @@ what it is good for and which projects it goes with. The same list is on the
 - [AdGuard Ad Blocker](https://adguard.com?aid=138805): System-wide ad and tracker blocking on macOS, iOS, Windows and Android.
 - [AdGuard DNS](https://adguard-dns.io?aid=138805): Encrypted DNS filtering for every device and router on your network.
 - [Better Stack](https://betterstack.com/?ref=b-kcns): Uptime monitoring, status pages and log management for self-hosted services.
+- [PacketStream](https://packetstream.io/?psr=99j1kcvrrd): Residential proxies for testing and data collection, paid per GB of traffic.
 - **10% off Raycast Pro**: [Raycast](https://raycast.com/?via=sergio-fernandez). A fast macOS launcher with extensions, AI commands and developer workflows.
 
-### Earn with CashPilot
+### Earn with CashPilotClub
 
-- [CashPilot](https://github.com/GeiserX/CashPilot): A self-hosted dashboard for bandwidth sharing, storage, DePIN and GPU compute apps on hardware you already have.
+- [CashPilotClub](https://github.com/GeiserX/CashPilot): A self-hosted dashboard for bandwidth sharing, storage, DePIN and GPU compute apps on hardware you already have.
 
 ### Support
 
@@ -123,7 +124,7 @@ The site is at https://geiserx.github.io/referrals/.
 - [Finance, crypto tax and hardware wallets](https://geiserx.github.io/referrals/finance/)
 - [Genomics and DNA sequencing](https://geiserx.github.io/referrals/genomics/)
 - [Privacy, monitoring and developer tools](https://geiserx.github.io/referrals/tools/)
-- [Earn with CashPilot](https://geiserx.github.io/referrals/cashpilot/)
+- [Earn with CashPilotClub](https://geiserx.github.io/referrals/cashpilot/)
 - [Support](https://geiserx.github.io/referrals/support/)
 - [JSON feed](https://geiserx.github.io/referrals/referrals.json)
 <!-- END GENERATED: docs -->
