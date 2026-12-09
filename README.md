@@ -9,19 +9,93 @@
   <a href="LICENSE"><img src="https://img.shields.io/github/license/GeiserX/referrals?style=flat-square" alt="License"></a>
 </p>
 
-GeiserX Referrals is the data set behind every affiliate, referral and sponsorship link in the GeiserX projects. One
-YAML file feeds this README, a documentation site and a JSON feed, and every affiliate link sits beside a plain link
-with no code.
+Useful tools, discounts and promo codes from across the GeiserX projects, in one place: what each one gets you,
+what it is good for and which projects it goes with. The same list is on the
+[site](https://geiserx.github.io/referrals/), which also shows the projects each provider is used with, and in a
+[JSON feed](https://geiserx.github.io/referrals/referrals.json).
+
+## Useful tools & discounts
+
+<!-- BEGIN GENERATED: links -->
+### Discounts & credits
+
+| What you get | Provider |
+|---|---|
+| **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` | [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) |
+| **$20 credit when you upgrade to a paid plan** | [Railway](https://railway.com?referralCode=QfZlHJ) |
+| **10% off paid plans** with code `G962413` | [CoinTracking](https://cointracking.info?ref=G962413) |
+| **10% off crypto tax reports** with code `CRYPTOTAX10` | [CoinLedger](https://coinledger.io?fpr=yzipn7) |
+| **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` | [Dante Labs](https://dantelabs.com?via=owngenome) |
+| **10% off Raycast Pro** | [Raycast](https://raycast.com/?via=sergio-fernandez) |
+
+### Cloud, VPS, PaaS and GPU hosting
+
+- **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB`: [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB). A Docker-ready Linux VPS for the self-hosted GeiserX apps.
+- **$20 credit when you upgrade to a paid plan**: [Railway](https://railway.com?referralCode=QfZlHJ). Running an app from Git or a Docker image with no server to look after.
+- [Webdock](https://webdock.io/?via=d447af): Fast European Linux VPS for Docker and self-hosted stacks.
+- [Cloudways](https://www.cloudways.com/en/?id=2241032): Managed WordPress, PHP and Laravel cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself.
+- [MonoVM](https://dashboard.monovm.com/order?aff=2954&p=vps-hosting): VPS and dedicated servers across global locations.
+- [Vast.ai](https://cloud.vast.ai/?ref_id=452772): On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.
+
+### Cloud storage and encrypted backups
+
+- [pCloud](https://partner.pcloud.com/r/159820): WebDAV backup target for Duplicacy and encrypted off-site archives.
+
+### Smart home and homelab hardware
+
+- [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn): Home Assistant Green, reComputer mini PCs, single-board computers and sensors.
+- [FreshMiners](https://freshminers.com/?ref=35): DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands.
+- [Unraid](https://unraid.net/pricing?via=b4de8c): Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware.
+
+### Media and seedboxes
+
+- [RapidSeedbox](https://members.rapidseedbox.com/aff.php?aff=2342): Managed seedboxes with Jellyfin/Plex streaming, for remote media automation.
+
+### Finance, crypto tax and hardware wallets
+
+- **10% off paid plans** with code `G962413`: [CoinTracking](https://cointracking.info?ref=G962413). Crypto tax reports and long-term portfolio tracking.
+- [Koinly](https://koinly.io/?via=FFF185D5): Crypto tax reports and portfolio tracking across exchanges and wallets.
+- [BitBox](https://bitbox.swiss/?ref=zqjjajhn): An open-source hardware wallet made in Switzerland.
+- [Ledger](https://shop.ledger.com/?r=338845272f7e): A hardware wallet that keeps crypto keys off an online computer.
+- **10% off crypto tax reports** with code `CRYPTOTAX10`: [CoinLedger](https://coinledger.io?fpr=yzipn7). Crypto tax reports and portfolio imports across exchanges and wallets.
+- [SafePal](https://www.safepal.com/store/s1?ref=yznhnwz): Air-gapped and mobile crypto hardware wallets supporting 100+ blockchains.
+
+### Genomics and DNA sequencing
+
+- **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO`: [Dante Labs](https://dantelabs.com?via=owngenome). 30x whole-genome sequencing (WGS) kits whose raw data OwnGenome reads.
+
+### Privacy, monitoring and developer tools
+
+- [AdGuard VPN](https://adguard-vpn.com?aid=138805): A privacy-focused VPN with its own protocol and split tunnelling.
+- [AdGuard Ad Blocker](https://adguard.com?aid=138805): System-wide ad and tracker blocking on macOS, iOS, Windows and Android.
+- [AdGuard DNS](https://adguard-dns.io?aid=138805): Encrypted DNS filtering for every device and router on your network.
+- [Better Stack](https://betterstack.com/?ref=b-kcns): Uptime monitoring, status pages and log management for self-hosted services.
+- **10% off Raycast Pro**: [Raycast](https://raycast.com/?via=sergio-fernandez). A fast macOS launcher with extensions, AI commands and developer workflows.
+
+### Earn with CashPilot
+
+- [CashPilot](https://github.com/GeiserX/CashPilot): A self-hosted dashboard for bandwidth sharing, storage, DePIN and GPU compute apps on hardware you already have.
+
+### Support
+
+A star on GitHub helps other people find the projects.
+
+- [GitHub Sponsors](https://github.com/sponsors/geiserx): A monthly or one-time sponsorship from your GitHub account, with GitHub's own receipts.
+- [Buy Me a Coffee](https://www.buymeacoffee.com/geiser): A one-time tip, no account needed.
+- [thanks.dev](https://thanks.dev/u/gh/geiserx): Funding shared out across the open-source projects your code depends on.
+<!-- END GENERATED: links -->
 
 ## Features
 
+One YAML file feeds this README, the documentation site and the JSON feed.
+
 - One file, `data/referrals.yml`, holds every active link; nothing else is edited by hand.
-- Each entry states what the reader gets, what it is good for, and any caveat.
-- Every affiliate link has a plain link to the same site with no referral code.
+- Each entry says what it is good for, the discount or credit it gets you when there is one, and the code to type
+  at checkout.
+- Entries list the GeiserX projects they are used with, where there are any.
 - A generator writes this README section, the site pages and the feed, and its `--check` mode fails CI on drift.
 - The generator refuses duplicate ids, non-https URLs, placeholder codes and missing fields.
 - A JSON feed at `referrals.json` lets other repos check that the links they show are current.
-- The disclosure sits in normal text right before the links, as the FTC, EU and Spanish rules ask.
 
 ## Quick start
 
@@ -43,53 +117,21 @@ The site is at https://geiserx.github.io/referrals/.
 
 <!-- BEGIN GENERATED: docs -->
 - [Cloud, VPS, PaaS and GPU hosting](https://geiserx.github.io/referrals/hosting/)
+- [Cloud storage and encrypted backups](https://geiserx.github.io/referrals/storage/)
 - [Smart home and homelab hardware](https://geiserx.github.io/referrals/hardware/)
+- [Media and seedboxes](https://geiserx.github.io/referrals/media/)
 - [Finance, crypto tax and hardware wallets](https://geiserx.github.io/referrals/finance/)
+- [Genomics and DNA sequencing](https://geiserx.github.io/referrals/genomics/)
+- [Privacy, monitoring and developer tools](https://geiserx.github.io/referrals/tools/)
 - [Earn with CashPilot](https://geiserx.github.io/referrals/cashpilot/)
-- [Support this project](https://geiserx.github.io/referrals/support/)
-- [Disclosure](https://geiserx.github.io/referrals/disclosure/): what an affiliate link is here and the rules it follows
+- [Support](https://geiserx.github.io/referrals/support/)
 - [JSON feed](https://geiserx.github.io/referrals/referrals.json)
 <!-- END GENERATED: docs -->
-
-## Support this project
-
-<!-- BEGIN GENERATED: links -->
-Every link below funds the GeiserX projects. The [site](https://geiserx.github.io/referrals/) adds what each one is good for, the caveats, and a [JSON feed](https://geiserx.github.io/referrals/referrals.json).
-
-**Disclosure.** The hosting, hardware and finance links on this page are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.
-
-### Cloud, VPS, PaaS and GPU hosting
-
-- [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB): 20% off your first plan ([plain link](https://www.hostinger.com/vps-hosting)).
-- [Railway](https://railway.com?referralCode=QfZlHJ): $20 of starter credit ([plain link](https://railway.com)).
-- [Vast.ai](https://cloud.vast.ai/?ref_id=452772): Renting GPUs by the hour for transcription, encoding and AI workloads ([plain link](https://vast.ai)).
-
-### Smart home and homelab hardware
-
-- [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn): Seeed's current promotions for referred buyers ([plain link](https://www.seeedstudio.com)).
-- [FreshMiners](https://freshminers.com/?ref=35): Network devices and homelab hardware shipped from the EU ([plain link](https://freshminers.com)).
-
-### Finance, crypto tax and hardware wallets
-
-- [Koinly](https://koinly.io/?via=FFF185D5): Crypto tax reports and portfolio tracking across exchanges and wallets ([plain link](https://koinly.io)).
-- [CoinTracking](https://cointracking.info?ref=G962413): 10% off paid plans ([plain link](https://cointracking.info)).
-- [Ledger](https://shop.ledger.com/?r=338845272f7e): A hardware wallet that keeps crypto keys off an online computer ([plain link](https://shop.ledger.com)).
-- [BitBox](https://bitbox.swiss/?ref=zqjjajhn): An open-source hardware wallet made in Switzerland ([plain link](https://bitbox.swiss)).
-
-### Earn with CashPilot
-
-- [CashPilot](https://github.com/GeiserX/CashPilot): A dashboard for every earning app, server and payout in one place. It signs you up through [referral links](https://cashpilot.club/referrals/).
-
-### Direct support
-
-A star on GitHub helps other people find the projects.
-
-- [GitHub Sponsors](https://github.com/sponsors/geiserx): A monthly or one-time sponsorship, with GitHub's own receipts.
-- [Patreon](https://www.patreon.com/geiser): A monthly membership.
-- [Buy Me a Coffee](https://www.buymeacoffee.com/geiser): A one-time tip, no account needed.
-- [thanks.dev](https://thanks.dev/u/gh/geiserx): Funding shared out across the open-source projects your code depends on.
-<!-- END GENERATED: links -->
 
 ## License
 
 [CC0-1.0](LICENSE)
+
+<!-- BEGIN GENERATED: disclosure -->
+<sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
+<!-- END GENERATED: disclosure -->

@@ -4,7 +4,7 @@
 [project]
 site_name = "GeiserX Referrals"
 site_url = "https://geiserx.github.io/referrals/"
-site_description = "Every affiliate, referral and sponsorship link the GeiserX projects use, each with what you get and a plain link with no code."
+site_description = "Useful tools, discounts and promo codes from across the GeiserX projects, with what each one gets you."
 repo_url = "https://github.com/GeiserX/referrals"
 repo_name = "GeiserX/referrals"
 edit_uri = "edit/main/docs/"
@@ -36,11 +36,14 @@ requirements-docs.txt
 nav = [
   { "Home" = "index.md" },
   { "Cloud, VPS, PaaS and GPU hosting" = "hosting.md" },
+  { "Cloud storage and encrypted backups" = "storage.md" },
   { "Smart home and homelab hardware" = "hardware.md" },
+  { "Media and seedboxes" = "media.md" },
   { "Finance, crypto tax and hardware wallets" = "finance.md" },
+  { "Genomics and DNA sequencing" = "genomics.md" },
+  { "Privacy, monitoring and developer tools" = "tools.md" },
   { "Earn with CashPilot" = "cashpilot.md" },
-  { "Support this project" = "support.md" },
-  { "Disclosure" = "disclosure.md" },
+  { "Support" = "support.md" },
 ]
 # END GENERATED: nav
 

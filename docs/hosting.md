@@ -1,36 +1,57 @@
 # Cloud, VPS, PaaS and GPU hosting
 
-Places to run the self-hosted GeiserX projects when there is no spare machine at home: a plain Linux VPS, a platform that deploys from Git or a Docker image, and rented GPUs for transcription, encoding and AI work.
-
-**Disclosure.** The provider links on this page are affiliate or referral links: if you sign up or buy through them, the maintainer earns a commission or a credit at no extra cost to you. Each one has a plain link beside it that carries no code.
+Places to run the self-hosted GeiserX projects when there is no spare machine at home: a Linux VPS or a dedicated server, a platform that deploys from Git or a Docker image, and rented GPUs for transcription, encoding and AI work.
 
 ## Hostinger VPS
 
-**What you get:** 20% off your first plan.
+**Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB`.
 
-- **Good for:** a Docker-ready Linux VPS to self-host a GeiserX app.
-- **Affiliate link:** [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB)
-- **Plain link, no code:** [hostinger.com/vps-hosting](https://www.hostinger.com/vps-hosting)
-- **Fits:** [CashPilot](https://github.com/GeiserX/CashPilot), [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly), [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive)
-- **Note:** A VPS has a datacenter IP address. Most bandwidth-sharing apps in CashPilot pay only for home (residential) IP addresses, so a VPS is the wrong place to run them.
+A Docker-ready Linux VPS for the self-hosted GeiserX apps.
+
+**Used with:** [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive), [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly), [Wayback-Archive](https://github.com/GeiserX/Wayback-Archive), [duplicacy-exporter](https://github.com/GeiserX/duplicacy-exporter)
+
+[Go to Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB){ .md-button }
 
 ## Railway
 
-**What you get:** $20 of starter credit.
+**$20 credit when you upgrade to a paid plan**.
 
-- **Good for:** running an app from Git or a Docker image with no server to look after.
-- **Affiliate link:** [railway.com](https://railway.com?referralCode=QfZlHJ)
-- **Plain link, no code:** [railway.com](https://railway.com)
-- **Fits:** [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly)
+Running an app from Git or a Docker image with no server to look after.
+
+**Used with:** [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly)
+
+[Go to Railway](https://railway.com?referralCode=QfZlHJ){ .md-button }
+
+## Webdock
+
+Fast European Linux VPS for Docker and self-hosted stacks.
+
+**Used with:** [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive), [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly), [Wayback-Archive](https://github.com/GeiserX/Wayback-Archive)
+
+[Go to Webdock](https://webdock.io/?via=d447af){ .md-button }
+
+## Cloudways
+
+Managed WordPress, PHP and Laravel cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself.
+
+**Used with:** [museopostal](https://github.com/GeiserX/museopostal), [awesome-spain](https://github.com/GeiserX/awesome-spain), [awesome-europe](https://github.com/GeiserX/awesome-europe)
+
+[Go to Cloudways](https://www.cloudways.com/en/?id=2241032){ .md-button }
+
+## MonoVM
+
+VPS and dedicated servers across global locations.
+
+[Go to MonoVM](https://dashboard.monovm.com/order?aff=2954&p=vps-hosting){ .md-button }
 
 ## Vast.ai
 
-**What you get:** Nothing extra.
+On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.
 
-- **Good for:** renting GPUs by the hour for transcription, encoding and AI workloads.
-- **Affiliate link:** [cloud.vast.ai](https://cloud.vast.ai/?ref_id=452772)
-- **Plain link, no code:** [vast.ai](https://vast.ai)
-- **Fits:** [akou](https://github.com/GeiserX/akou), [whisper-subs](https://github.com/GeiserX/whisper-subs), [CashPilot](https://github.com/GeiserX/CashPilot)
-- **Note:** CashPilot also tracks Vast.ai from the other side, for people who rent out their own GPU.
+**Used with:** [akou](https://github.com/GeiserX/akou), [whisper-subs](https://github.com/GeiserX/whisper-subs)
+
+[Go to Vast.ai](https://cloud.vast.ai/?ref_id=452772){ .md-button }
+
+<sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->
