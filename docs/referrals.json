@@ -105,12 +105,11 @@
       ]
     }
   ],
-  "entries": [
+  "referrals": [
     {
       "id": "hostinger-vps",
       "name": "Hostinger VPS",
       "category": "hosting",
-      "affiliate": true,
       "user_benefit": "Up to 20% off your first 12+ month plan (new customers)",
       "coupon_codes": [
         "ZETQINFOOMAB"
@@ -130,7 +129,6 @@
       "id": "railway",
       "name": "Railway",
       "category": "hosting",
-      "affiliate": true,
       "user_benefit": "$20 credit when you upgrade to a paid plan",
       "coupon_codes": [],
       "url": "https://railway.com?referralCode=QfZlHJ",
@@ -145,7 +143,6 @@
       "id": "webdock",
       "name": "Webdock",
       "category": "hosting",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://webdock.io/?via=d447af",
@@ -162,7 +159,6 @@
       "id": "cloudways",
       "name": "Cloudways",
       "category": "hosting",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://www.cloudways.com/en/?id=2241032",
@@ -178,7 +174,6 @@
       "id": "monovm",
       "name": "MonoVM",
       "category": "hosting",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://dashboard.monovm.com/order?aff=2954&p=vps-hosting",
@@ -190,7 +185,6 @@
       "id": "vast-ai",
       "name": "Vast.ai",
       "category": "hosting",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://cloud.vast.ai/?ref_id=452772",
@@ -205,7 +199,6 @@
       "id": "pcloud",
       "name": "pCloud",
       "category": "storage",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://partner.pcloud.com/r/159820",
@@ -222,7 +215,6 @@
       "id": "seeed-studio",
       "name": "Seeed Studio",
       "category": "hardware",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://www.seeedstudio.com/?ref=z9chjIn",
@@ -238,7 +230,6 @@
       "id": "freshminers",
       "name": "FreshMiners",
       "category": "hardware",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://freshminers.com/?ref=35",
@@ -252,7 +243,6 @@
       "id": "unraid",
       "name": "Unraid",
       "category": "hardware",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://unraid.net/pricing?via=b4de8c",
@@ -269,7 +259,6 @@
       "id": "rapidseedbox",
       "name": "RapidSeedbox",
       "category": "media",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://members.rapidseedbox.com/aff.php?aff=2342",
@@ -287,7 +276,6 @@
       "id": "cointracking",
       "name": "CoinTracking",
       "category": "finance",
-      "affiliate": true,
       "user_benefit": "10% off paid plans",
       "coupon_codes": [
         "G962413"
@@ -304,7 +292,6 @@
       "id": "koinly",
       "name": "Koinly",
       "category": "finance",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://koinly.io/?via=FFF185D5",
@@ -319,7 +306,6 @@
       "id": "bitbox",
       "name": "BitBox",
       "category": "finance",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://bitbox.swiss/?ref=zqjjajhn",
@@ -333,7 +319,6 @@
       "id": "ledger",
       "name": "Ledger",
       "category": "finance",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://shop.ledger.com/?r=338845272f7e",
@@ -347,7 +332,6 @@
       "id": "coinledger",
       "name": "CoinLedger",
       "category": "finance",
-      "affiliate": true,
       "user_benefit": "10% off crypto tax reports",
       "coupon_codes": [
         "CRYPTOTAX10"
@@ -365,7 +349,6 @@
       "id": "safepal",
       "name": "SafePal",
       "category": "finance",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://www.safepal.com/store/s1?ref=yznhnwz",
@@ -379,7 +362,6 @@
       "id": "dante-labs",
       "name": "Dante Labs",
       "category": "genomics",
-      "affiliate": true,
       "user_benefit": "10% off 30x whole-genome sequencing kits",
       "coupon_codes": [
         "OWNGENOME",
@@ -397,7 +379,6 @@
       "id": "adguard-vpn",
       "name": "AdGuard VPN",
       "category": "tools",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://adguard-vpn.com?aid=138805",
@@ -411,7 +392,6 @@
       "id": "adguard",
       "name": "AdGuard Ad Blocker",
       "category": "tools",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://adguard.com?aid=138805",
@@ -423,7 +403,6 @@
       "id": "adguard-dns",
       "name": "AdGuard DNS",
       "category": "tools",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://adguard-dns.io?aid=138805",
@@ -435,7 +414,6 @@
       "id": "better-stack",
       "name": "Better Stack",
       "category": "tools",
-      "affiliate": true,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://betterstack.com/?ref=b-kcns",
@@ -451,7 +429,6 @@
       "id": "raycast",
       "name": "Raycast",
       "category": "tools",
-      "affiliate": true,
       "user_benefit": "10% off Raycast Pro",
       "coupon_codes": [],
       "url": "https://raycast.com/?via=sergio-fernandez",
@@ -461,12 +438,13 @@
         "akou"
       ],
       "status": "active"
-    },
+    }
+  ],
+  "projects": [
     {
       "id": "cashpilot",
       "name": "CashPilot",
       "category": "cashpilot",
-      "affiliate": false,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://github.com/GeiserX/CashPilot",
@@ -480,12 +458,13 @@
       ],
       "status": "active",
       "notes": "What it earns depends on your country, your ISP and your hardware, and for many setups it is small."
-    },
+    }
+  ],
+  "support": [
     {
       "id": "github-sponsors",
       "name": "GitHub Sponsors",
       "category": "support",
-      "affiliate": false,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://github.com/sponsors/geiserx",
@@ -497,7 +476,6 @@
       "id": "buy-me-a-coffee",
       "name": "Buy Me a Coffee",
       "category": "support",
-      "affiliate": false,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://www.buymeacoffee.com/geiser",
@@ -509,7 +487,6 @@
       "id": "thanks-dev",
       "name": "thanks.dev",
       "category": "support",
-      "affiliate": false,
       "user_benefit": null,
       "coupon_codes": [],
       "url": "https://thanks.dev/u/gh/geiserx",
@@ -517,5 +494,6 @@
       "repos": [],
       "status": "active"
     }
-  ]
+  ],
+  "discontinued": []
 }

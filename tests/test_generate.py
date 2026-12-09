@@ -42,18 +42,21 @@ def test_generated_files_are_current():
     assert generate.main(["--check"]) == 0
 
 
+def feed_entries(feed):
+    return feed["referrals"] + feed["projects"] + feed["support"]
+
+
 def test_no_placeholder_or_http_anywhere_in_feed():
     feed = json.loads((ROOT / "docs" / "referrals.json").read_text(encoding="utf-8"))
-    for e in feed["entries"]:
+    for e in feed_entries(feed) + feed["discontinued"]:
         assert e["url"].startswith("https://"), e
         assert "pending" not in e["url"].lower(), e
 
 
 def test_feed_entries_carry_only_the_referral_link():
     feed = json.loads((ROOT / "docs" / "referrals.json").read_text(encoding="utf-8"))
-    affiliates = [e for e in feed["entries"] if e["affiliate"]]
-    assert affiliates
-    for e in feed["entries"]:
+    assert feed["referrals"]
+    for e in feed_entries(feed):
         assert [k for k in e if k.endswith("url")] == ["url"], e
 
 
@@ -129,7 +132,7 @@ def test_every_active_entry_is_kept():
         (lambda d: d.update(schema_version=2), "schema_version"),
         (lambda d: d.update(extra=1), "unknown top-level"),
         (lambda d: d.update(entries=[]), "non-empty list"),
-        (lambda d: [e.update(status="inactive") for e in d["entries"] if e["category"] == "finance"], "no active entry"),
+        (lambda d: [e.update(status="discontinued") for e in d["entries"] if e["category"] == "support"], "no active entry"),
     ],
 )
 def test_validation_rejects(mutate, message):
@@ -139,13 +142,38 @@ def test_validation_rejects(mutate, message):
         generate.validate(data)
 
 
-def test_inactive_entry_disappears_from_every_output():
+def test_affiliate_category_with_every_link_withdrawn_leaves_the_site_and_lists_its_urls():
     data = raw()
-    entry(data, "koinly")["status"] = "inactive"
+    entry(data, "dante-labs")["status"] = "discontinued"
+    model = generate.validate(data)
+    assert "genomics" not in {c["id"] for c in model["categories"]}
+    assert "genomics.md" not in generate.render_nav(model)
+    assert "dantelabs.com" not in generate.render_index(model) + generate.render_readme_block(model)
+    feed = json.loads(generate.render_json(model))
+    assert "genomics" not in {c["id"] for c in feed["categories"]}
+    assert [e["id"] for e in feed["discontinued"]] == ["dante-labs"]
+
+
+def test_feed_keeps_only_affiliate_links_in_referrals():
+    feed = json.loads(generate.render_json(generate.validate(raw())))
+    ids = {e["id"] for e in feed["referrals"]}
+    assert "hostinger-vps" in ids and "koinly" in ids
+    assert "github-sponsors" not in ids and "cashpilot" not in ids
+    assert {e["id"] for e in feed["support"]} == {"github-sponsors", "buy-me-a-coffee", "thanks-dev"}
+    assert [e["id"] for e in feed["projects"]] == ["cashpilot"]
+    assert feed["discontinued"] == []
+
+
+def test_discontinued_entry_leaves_every_page_and_is_listed_in_the_feed():
+    data = raw()
+    entry(data, "koinly")["status"] = "discontinued"
     model = generate.validate(data)
     assert "koinly.io" not in generate.render_category(next(c for c in model["categories"] if c["id"] == "finance"))
-    assert "koinly" not in generate.render_json(model)
     assert "koinly.io" not in generate.render_readme_block(model)
+    assert "koinly.io" not in generate.render_index(model)
+    feed = json.loads(generate.render_json(model))
+    assert "koinly" not in {e["id"] for e in feed_entries(feed)}
+    assert feed["discontinued"] == [{"id": "koinly", "url": "https://koinly.io/?via=FFF185D5", "status": "discontinued"}]
 
 
 # --------------------------------------------------------------------------- rendering
@@ -279,7 +307,7 @@ def test_coupon_codes_reach_every_output():
     assert coupons["hostinger-vps"] == ["ZETQINFOOMAB"]
     assert coupons["cointracking"] == ["G962413"]
     feed = json.loads(generate.render_json(model))
-    by_id = {e["id"]: e for e in feed["entries"]}
+    by_id = {e["id"]: e for e in feed_entries(feed)}
     readme, index = generate.render_readme_block(model), generate.render_index(model)
     for eid, codes in coupons.items():
         assert by_id[eid]["coupon_codes"] == codes

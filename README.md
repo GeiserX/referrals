@@ -101,7 +101,7 @@ One YAML file feeds this README, the documentation site and the JSON feed.
 
 ```bash
 # Read the feed
-curl -s https://geiserx.github.io/referrals/referrals.json | jq -r '.entries[] | "\(.name): \(.url)"'
+curl -s https://geiserx.github.io/referrals/referrals.json | jq -r '(.referrals + .projects + .support)[] | "\(.name): \(.url)"'
 
 # Add or change a link: edit data/referrals.yml, then regenerate
 pip install -r scripts/requirements.txt

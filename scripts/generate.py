@@ -31,7 +31,7 @@ SOURCE_URL = f"{REPO_URL}/blob/main/data/referrals.yml"
 NAME = "GeiserX Referrals"
 
 KINDS = ("affiliate", "project", "support")
-STATUSES = ("active", "inactive")
+STATUSES = ("active", "discontinued")
 ID_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 REPO_RE = re.compile(r"^[A-Za-z0-9._-]+$")
 ICON_RE = re.compile(r"^(lucide|material|fontawesome)-[a-z0-9-]+$")
@@ -194,11 +194,16 @@ def validate(data) -> dict:
             entry["coupon_codes"] = _codes(where, raw["coupon_code"])
         out.append(entry)
 
+    shown = []
     for cat in cats:
         cat["entries"] = [e for e in out if e["category"] == cat["id"] and e["status"] == "active"]
-        if not cat["entries"]:
+        if cat["entries"]:
+            shown.append(cat)
+        elif cat["kind"] == "affiliate" and any(e["category"] == cat["id"] for e in out):
+            continue  # every link withdrawn: the page goes, the URLs stay in the feed's `discontinued` list
+        else:
             raise DataError(f"category {cat['id']!r} has no active entry; remove it or add one")
-    return {"categories": cats, "entries": out}
+    return {"categories": shown, "entries": out, "kinds": {c["id"]: c["kind"] for c in cats}}
 
 
 def load(path: Path = DATA) -> dict:
@@ -372,17 +377,22 @@ def render_index(model: dict) -> str:
 
 
 def render_json(model: dict) -> str:
+    """The feed. `referrals` holds only affiliate links, the list affiliate-audit.py reads to tell an affiliate URL
+    from a plain one; `projects` and `support` hold the rest. `discontinued` lists the affiliate links taken off,
+    so the audit can flag a repo that still shows one."""
     cats = model["categories"]
-    kind = {c["id"]: c["kind"] for c in cats}
-    entries = []
+    kind = model["kinds"]
+    groups = {"affiliate": [], "project": [], "support": []}
+    discontinued = []
     for e in model["entries"]:
         if e["status"] != "active":
+            if kind[e["category"]] == "affiliate":
+                discontinued.append({"id": e["id"], "url": e["url"], "status": e["status"]})
             continue
         item = {
             "id": e["id"],
             "name": e["name"],
             "category": e["category"],
-            "affiliate": kind[e["category"]] == "affiliate",
             "user_benefit": _flat(e["user_benefit"]) if e.get("user_benefit") else None,
             "coupon_codes": e["coupon_codes"],
             "url": e["url"],
@@ -392,7 +402,7 @@ def render_json(model: dict) -> str:
         }
         if e.get("notes"):
             item["notes"] = _flat(e["notes"])
-        entries.append(item)
+        groups[kind[e["category"]]].append(item)
     doc = {
         "schema_version": 1,
         "name": NAME,
@@ -409,7 +419,10 @@ def render_json(model: dict) -> str:
             }
             for c in cats
         ],
-        "entries": entries,
+        "referrals": groups["affiliate"],
+        "projects": groups["project"],
+        "support": groups["support"],
+        "discontinued": discontinued,
     }
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
