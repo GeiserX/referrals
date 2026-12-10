@@ -81,7 +81,7 @@ def test_every_active_entry_is_kept():
     active = {e["id"] for c in model["categories"] for e in c["entries"]}
     assert active == {
         "hostinger-vps", "railway", "webdock", "cloudways", "monovm", "vast-ai", "pcloud", "rapidseedbox", "seeed-studio",
-        "freshminers", "unraid", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "dante-labs", "adguard-vpn",
+        "freshminers", "bitaxe-de", "unraid", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "dante-labs", "adguard-vpn",
         "adguard", "adguard-dns", "better-stack", "packetstream", "raycast", "cashpilot", "github-sponsors", "buy-me-a-coffee",
         "thanks-dev"}
     by_id = {e["id"]: e for e in model["entries"]}

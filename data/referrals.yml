@@ -177,6 +177,13 @@ entries:
     best_for: DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands
     repos: [CashPilot]
 
+  - id: bitaxe-de
+    name: Bitaxe.de
+    category: hardware
+    url: https://bitaxe.de/?ref=cashpilot
+    best_for: Open-source Bitcoin miners such as the Bitaxe and NerdQaxe, with coolers and spare parts, shipped from the EU
+    repos: [CashPilot]
+
   - id: unraid
     name: Unraid
     category: hardware

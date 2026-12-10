@@ -18,6 +18,14 @@ DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands.
 
 [Go to FreshMiners](https://freshminers.com/?ref=35){ .md-button }
 
+## Bitaxe.de
+
+Open-source Bitcoin miners such as the Bitaxe and NerdQaxe, with coolers and spare parts, shipped from the EU.
+
+**Used with:** [CashPilot](https://github.com/GeiserX/CashPilot)
+
+[Go to Bitaxe.de](https://bitaxe.de/?ref=cashpilot){ .md-button }
+
 ## Unraid
 
 Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware.

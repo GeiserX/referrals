@@ -36,6 +36,7 @@
       "entries": [
         "seeed-studio",
         "freshminers",
+        "bitaxe-de",
         "unraid"
       ]
     },
@@ -235,6 +236,19 @@
       "coupon_codes": [],
       "url": "https://freshminers.com/?ref=35",
       "best_for": "DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands",
+      "repos": [
+        "CashPilot"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "bitaxe-de",
+      "name": "Bitaxe.de",
+      "category": "hardware",
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://bitaxe.de/?ref=cashpilot",
+      "best_for": "Open-source Bitcoin miners such as the Bitaxe and NerdQaxe, with coolers and spare parts, shipped from the EU",
       "repos": [
         "CashPilot"
       ],
