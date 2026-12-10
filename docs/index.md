@@ -42,7 +42,7 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    Home Assistant hubs, single-board computers, sensors and DePIN devices. 3 links.
+    Home Assistant hubs, single-board computers, sensors and DePIN devices. 4 links.
 
 -   :lucide-clapperboard: **[Media and seedboxes](media.md)**
 
