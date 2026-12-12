@@ -147,6 +147,12 @@ entries:
     url: https://dashboard.monovm.com/order?aff=2954&p=vps-hosting
     best_for: VPS and dedicated servers across global locations
 
+  - id: racknerd
+    name: RackNerd
+    category: hosting
+    url: https://my.racknerd.com/aff.php?aff=22927
+    best_for: Low-cost KVM VPS, mostly in US datacentres, for a small Docker stack
+
   - id: vast-ai
     name: Vast.ai
     category: hosting
@@ -183,6 +189,15 @@ entries:
     url: https://bitaxe.de/?ref=cashpilot
     best_for: Open-source Bitcoin miners such as the Bitaxe and NerdQaxe, with coolers and spare parts, shipped from the EU
     repos: [CashPilot]
+
+  # Amazon Associates Spain, store ID cashpilotclub-21, joined 2026-12-11. Provisional: Amazon reviews the
+  # account after three qualifying sales within 180 days, and closes it without them.
+  - id: amazon-es
+    name: Amazon.es
+    category: hardware
+    url: https://www.amazon.es/?tag=cashpilotclub-21
+    best_for: Raspberry Pi boards, mini PCs, drives and other homelab parts with fast delivery in Spain
+    notes: As an Amazon Associate, GeiserX earns from qualifying purchases
 
   - id: unraid
     name: Unraid
