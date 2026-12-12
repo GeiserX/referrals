@@ -47,7 +47,7 @@ what it is good for and which projects it goes with. The same list is on the
 - [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn): Home Assistant Green, reComputer mini PCs, single-board computers and sensors.
 - [FreshMiners](https://freshminers.com/?ref=35): DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands.
 - [Bitaxe.de](https://bitaxe.de/?ref=cashpilot): Open-source Bitcoin miners such as the Bitaxe and NerdQaxe, with coolers and spare parts, shipped from the EU.
-- [Amazon.es](https://www.amazon.es/?tag=cashpilotclub-21): Raspberry Pi boards, mini PCs, drives and other homelab parts with fast delivery in Spain.
+- [Amazon.es](https://www.amazon.es/?tag=cashpilotclub-21): Raspberry Pi boards, mini PCs, drives and other homelab parts with fast delivery in Spain. As an Amazon Associate, GeiserX earns from qualifying purchases.
 - [Unraid](https://unraid.net/pricing?via=b4de8c): Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware.
 
 ### Media and seedboxes
@@ -73,12 +73,12 @@ what it is good for and which projects it goes with. The same list is on the
 - [AdGuard Ad Blocker](https://adguard.com?aid=138805): System-wide ad and tracker blocking on macOS, iOS, Windows and Android.
 - [AdGuard DNS](https://adguard-dns.io?aid=138805): Encrypted DNS filtering for every device and router on your network.
 - [Better Stack](https://betterstack.com/?ref=b-kcns): Uptime monitoring, status pages and log management for self-hosted services.
-- [PacketStream](https://packetstream.io/?psr=99j1kcvrrd): Residential proxies for testing and data collection, paid per GB of traffic.
+- [PacketStream](https://packetstream.io/?psr=99j1kcvrrd): Residential proxies for testing and data collection, paid per GB of traffic. We earn a commission if you sign up through this link.
 - **10% off Raycast Pro**: [Raycast](https://raycast.com/?via=sergio-fernandez). A fast macOS launcher with extensions, AI commands and developer workflows.
 
 ### Earn with CashPilotClub
 
-- [CashPilotClub](https://github.com/GeiserX/CashPilot): A self-hosted dashboard for bandwidth sharing, storage, DePIN and GPU compute apps on hardware you already have.
+- [CashPilotClub](https://github.com/GeiserX/CashPilot): A self-hosted dashboard for bandwidth sharing, storage, DePIN and GPU compute apps on hardware you already have. What it earns depends on your country, your ISP and your hardware, and for many setups it is small.
 
 ### Support
 

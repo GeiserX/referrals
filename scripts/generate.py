@@ -281,9 +281,12 @@ def render_readme_block(model: dict) -> str:
         for e in cat["entries"]:
             offer = _offer(e)
             if offer:
-                lines.append(f"- {offer}: {_link(e)}. {_sentence(e['best_for'])}")
+                line = f"- {offer}: {_link(e)}. {_sentence(e['best_for'])}"
             else:
-                lines.append(f"- {_link(e)}: {_sentence(e['best_for'])}")
+                line = f"- {_link(e)}: {_sentence(e['best_for'])}"
+            if e.get("notes"):
+                line += f" {_sentence(e['notes'])}"
+            lines.append(line)
     return "\n".join(lines)
 
 
