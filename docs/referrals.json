@@ -16,6 +16,7 @@
         "webdock",
         "cloudways",
         "monovm",
+        "racknerd",
         "vast-ai"
       ]
     },
@@ -37,6 +38,7 @@
         "seeed-studio",
         "freshminers",
         "bitaxe-de",
+        "amazon-es",
         "unraid"
       ]
     },
@@ -184,6 +186,17 @@
       "status": "active"
     },
     {
+      "id": "racknerd",
+      "name": "RackNerd",
+      "category": "hosting",
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://my.racknerd.com/aff.php?aff=22927",
+      "best_for": "Low-cost KVM VPS, mostly in US datacentres, for a small Docker stack",
+      "repos": [],
+      "status": "active"
+    },
+    {
       "id": "vast-ai",
       "name": "Vast.ai",
       "category": "hosting",
@@ -253,6 +266,18 @@
         "CashPilot"
       ],
       "status": "active"
+    },
+    {
+      "id": "amazon-es",
+      "name": "Amazon.es",
+      "category": "hardware",
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://www.amazon.es/?tag=cashpilotclub-21",
+      "best_for": "Raspberry Pi boards, mini PCs, drives and other homelab parts with fast delivery in Spain",
+      "repos": [],
+      "status": "active",
+      "notes": "As an Amazon Associate, GeiserX earns from qualifying purchases"
     },
     {
       "id": "unraid",

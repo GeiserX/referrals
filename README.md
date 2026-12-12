@@ -35,6 +35,7 @@ what it is good for and which projects it goes with. The same list is on the
 - [Webdock](https://webdock.io/?via=d447af): Fast European Linux VPS for Docker and self-hosted stacks.
 - [Cloudways](https://www.cloudways.com/en/?id=2241032): Managed WordPress, PHP and Laravel cloud hosting on DigitalOcean, Vultr, AWS or Google Cloud without managing servers yourself.
 - [MonoVM](https://dashboard.monovm.com/order?aff=2954&p=vps-hosting): VPS and dedicated servers across global locations.
+- [RackNerd](https://my.racknerd.com/aff.php?aff=22927): Low-cost KVM VPS, mostly in US datacentres, for a small Docker stack.
 - [Vast.ai](https://cloud.vast.ai/?ref_id=452772): On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.
 
 ### Cloud storage and encrypted backups
@@ -46,6 +47,7 @@ what it is good for and which projects it goes with. The same list is on the
 - [Seeed Studio](https://www.seeedstudio.com/?ref=z9chjIn): Home Assistant Green, reComputer mini PCs, single-board computers and sensors.
 - [FreshMiners](https://freshminers.com/?ref=35): DePIN devices such as GEODNET and Hivemapper, shipped from the Netherlands.
 - [Bitaxe.de](https://bitaxe.de/?ref=cashpilot): Open-source Bitcoin miners such as the Bitaxe and NerdQaxe, with coolers and spare parts, shipped from the EU.
+- [Amazon.es](https://www.amazon.es/?tag=cashpilotclub-21): Raspberry Pi boards, mini PCs, drives and other homelab parts with fast delivery in Spain.
 - [Unraid](https://unraid.net/pricing?via=b4de8c): Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware.
 
 ### Media and seedboxes

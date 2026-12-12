@@ -44,6 +44,12 @@ VPS and dedicated servers across global locations.
 
 [Go to MonoVM](https://dashboard.monovm.com/order?aff=2954&p=vps-hosting){ .md-button }
 
+## RackNerd
+
+Low-cost KVM VPS, mostly in US datacentres, for a small Docker stack.
+
+[Go to RackNerd](https://my.racknerd.com/aff.php?aff=22927){ .md-button }
+
 ## Vast.ai
 
 On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.

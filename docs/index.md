@@ -30,7 +30,7 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    Linux VPS for Docker stacks, a managed platform for apps, and GPUs by the hour. 6 links.
+    Linux VPS for Docker stacks, a managed platform for apps, and GPUs by the hour. 7 links.
 
 -   :lucide-hard-drive: **[Cloud storage and encrypted backups](storage.md)**
 
@@ -42,7 +42,7 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    Home Assistant hubs, single-board computers, sensors and DePIN devices. 4 links.
+    Home Assistant hubs, single-board computers, sensors and DePIN devices. 5 links.
 
 -   :lucide-clapperboard: **[Media and seedboxes](media.md)**
 

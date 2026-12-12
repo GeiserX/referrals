@@ -26,6 +26,14 @@ Open-source Bitcoin miners such as the Bitaxe and NerdQaxe, with coolers and spa
 
 [Go to Bitaxe.de](https://bitaxe.de/?ref=cashpilot){ .md-button }
 
+## Amazon.es
+
+Raspberry Pi boards, mini PCs, drives and other homelab parts with fast delivery in Spain.
+
+**Note:** As an Amazon Associate, GeiserX earns from qualifying purchases.
+
+[Go to Amazon.es](https://www.amazon.es/?tag=cashpilotclub-21){ .md-button }
+
 ## Unraid
 
 Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware.
