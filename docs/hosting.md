@@ -8,7 +8,7 @@ Places to run the self-hosted GeiserX projects when there is no spare machine at
 
 A Docker-ready Linux VPS for the self-hosted GeiserX apps.
 
-**Used with:** [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive), [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly), [Wayback-Archive](https://github.com/GeiserX/Wayback-Archive), [duplicacy-exporter](https://github.com/GeiserX/duplicacy-exporter)
+**Used with:** [Archive-TG](https://github.com/GeiserX/Archive-TG), [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly), [Wayback-Archive](https://github.com/GeiserX/Wayback-Archive), [duplicacy-exporter](https://github.com/GeiserX/duplicacy-exporter)
 
 [Go to Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB){ .md-button }
 
@@ -26,7 +26,7 @@ Running an app from Git or a Docker image with no server to look after.
 
 Fast European Linux VPS for Docker and self-hosted stacks.
 
-**Used with:** [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive), [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly), [Wayback-Archive](https://github.com/GeiserX/Wayback-Archive)
+**Used with:** [Archive-TG](https://github.com/GeiserX/Archive-TG), [LynxPrompt](https://github.com/GeiserX/LynxPrompt), [Pumperly](https://github.com/GeiserX/Pumperly), [Wayback-Archive](https://github.com/GeiserX/Wayback-Archive)
 
 [Go to Webdock](https://webdock.io/?via=d447af){ .md-button }
 

@@ -74,7 +74,7 @@ features = [
   "navigation.expand",
   "navigation.top",
   # Page changes load only the content, with a thin progress bar on slow links.
-  # Browser-checked on 2026-11-02 (Telegram-Archive): a mermaid diagram still
+  # Browser-checked on 2026-11-02 (Archive-TG): a mermaid diagram still
   # renders after an instant page change. Needs site_url.
   "navigation.instant",
   "navigation.instant.progress",
