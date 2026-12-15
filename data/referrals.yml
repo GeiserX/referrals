@@ -13,7 +13,7 @@
 #     best_for: One line on what it is good for
 #     user_benefit: 10% off the first year  # optional: only when the reader gets a discount or a credit
 #     coupon_code: SAVE10    # optional: a code (or a list of codes) the reader types at checkout
-#     repos: [Telegram-Archive]  # optional: GeiserX repos it is genuinely used with
+#     repos: [Archive-TG]  # optional: GeiserX repos it is genuinely used with
 #     notes: optional caveat
 #
 # `status` is optional and defaults to `active`. Set `status: discontinued` when a programme ends or a link is
@@ -117,7 +117,7 @@ entries:
     user_benefit: Up to 20% off your first 12+ month plan (new customers)
     coupon_code: ZETQINFOOMAB
     best_for: A Docker-ready Linux VPS for the self-hosted GeiserX apps
-    repos: [Telegram-Archive, LynxPrompt, Pumperly, Wayback-Archive, duplicacy-exporter]
+    repos: [Archive-TG, LynxPrompt, Pumperly, Wayback-Archive, duplicacy-exporter]
 
   - id: railway
     name: Railway
@@ -132,7 +132,7 @@ entries:
     category: hosting
     url: https://webdock.io/?via=d447af
     best_for: Fast European Linux VPS for Docker and self-hosted stacks
-    repos: [Telegram-Archive, LynxPrompt, Pumperly, Wayback-Archive]
+    repos: [Archive-TG, LynxPrompt, Pumperly, Wayback-Archive]
 
   - id: cloudways
     name: Cloudways
@@ -166,7 +166,7 @@ entries:
     category: storage
     url: https://partner.pcloud.com/r/159820
     best_for: WebDAV backup target for Duplicacy and encrypted off-site archives
-    repos: [duplicacy-exporter, Telegram-Archive, Wayback-Archive, paperless-telegram-bot]
+    repos: [duplicacy-exporter, Archive-TG, Wayback-Archive, paperless-telegram-bot]
 
   # Smart home and homelab hardware
   - id: seeed-studio
