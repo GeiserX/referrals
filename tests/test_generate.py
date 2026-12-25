@@ -349,7 +349,7 @@ def test_used_with_only_when_there_are_repos():
     monovm = hosting[hosting.index("## MonoVM"):hosting.index("## Vast.ai")]
     assert "Used with" not in monovm
     hostinger = hosting[hosting.index("## Hostinger VPS"):hosting.index("## Railway")]
-    assert "**Used with:** [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive)" in hostinger
+    assert "**Used with:** [Archive-TG](https://github.com/GeiserX/Archive-TG)" in hostinger
 
 
 @pytest.mark.parametrize("benefit", [

@@ -121,7 +121,7 @@
       "url": "https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB",
       "best_for": "A Docker-ready Linux VPS for the self-hosted GeiserX apps",
       "repos": [
-        "Telegram-Archive",
+        "Archive-TG",
         "LynxPrompt",
         "Pumperly",
         "Wayback-Archive",
@@ -152,7 +152,7 @@
       "url": "https://webdock.io/?via=d447af",
       "best_for": "Fast European Linux VPS for Docker and self-hosted stacks",
       "repos": [
-        "Telegram-Archive",
+        "Archive-TG",
         "LynxPrompt",
         "Pumperly",
         "Wayback-Archive"
@@ -220,7 +220,7 @@
       "best_for": "WebDAV backup target for Duplicacy and encrypted off-site archives",
       "repos": [
         "duplicacy-exporter",
-        "Telegram-Archive",
+        "Archive-TG",
         "Wayback-Archive",
         "paperless-telegram-bot"
       ],

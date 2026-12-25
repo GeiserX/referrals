@@ -6,7 +6,7 @@ Somewhere off your own hardware to keep a copy of what the self-hosted GeiserX p
 
 WebDAV backup target for Duplicacy and encrypted off-site archives.
 
-**Used with:** [duplicacy-exporter](https://github.com/GeiserX/duplicacy-exporter), [Telegram-Archive](https://github.com/GeiserX/Telegram-Archive), [Wayback-Archive](https://github.com/GeiserX/Wayback-Archive), [paperless-telegram-bot](https://github.com/GeiserX/paperless-telegram-bot)
+**Used with:** [duplicacy-exporter](https://github.com/GeiserX/duplicacy-exporter), [Archive-TG](https://github.com/GeiserX/Archive-TG), [Wayback-Archive](https://github.com/GeiserX/Wayback-Archive), [paperless-telegram-bot](https://github.com/GeiserX/paperless-telegram-bot)
 
 [Go to pCloud](https://partner.pcloud.com/r/159820){ .md-button }
 
