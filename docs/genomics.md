@@ -1,3 +1,8 @@
+---
+title: "Whole-genome sequencing kit discount codes"
+description: "Promo codes for 30x whole-genome sequencing kits from Dante Labs, delivering raw FASTQ, BAM or VCF files for private analysis with OwnGenome."
+---
+
 # Genomics and DNA sequencing
 
 Places to get your own DNA sequenced. The raw files they deliver (FASTQ, BAM or VCF) are what OwnGenome reads to build a private report on your own machine.

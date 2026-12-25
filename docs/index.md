@@ -1,4 +1,6 @@
 ---
+title: "Discounts, promo codes and tools for self-hosting"
+description: "Discounts, promo codes and referral links for VPS hosting, backups, homelab hardware, crypto tax tools and DNA sequencing used with GeiserX projects."
 hide:
   - navigation
 ---

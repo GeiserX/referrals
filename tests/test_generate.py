@@ -226,7 +226,8 @@ def test_support_is_named_support_everywhere():
     model = generate.validate(raw())
     support = next(c for c in model["categories"] if c["kind"] == "support")
     assert support["page_title"] == "Support"
-    assert generate.render_category(support).startswith("# Support\n")
+    support_lines = generate.render_category(support).splitlines()
+    assert support_lines[support_lines.index("---", 1) + 2] == "# Support"
     assert '{ "Support" = "support.md" }' in generate.render_nav(model)
     assert "### Support\n" in generate.render_readme_block(model)
     assert "**[Support](support.md)**" in generate.render_index(model)
@@ -251,9 +252,11 @@ def test_pages_have_one_h1_first():
     model = generate.validate(raw())
     pages = [generate.render_category(c) for c in model["categories"]] + [generate.render_index(model)]
     for page in pages:
-        headings = [line for line in page.splitlines() if line.startswith("# ")]
+        lines = page.splitlines()
+        headings = [line for line in lines if line.startswith("# ")]
         assert len(headings) == 1
-        assert page.startswith("# ") or page.startswith("---\nhide:")
+        assert lines[0] == "---"
+        assert lines[lines.index("---", 1) + 2].startswith("# ")
 
 
 def test_output_is_deterministic():
