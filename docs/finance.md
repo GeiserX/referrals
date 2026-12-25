@@ -1,3 +1,8 @@
+---
+title: "Crypto tax software discounts and hardware wallets"
+description: "Crypto tax report promo codes, portfolio trackers and hardware wallets: CoinTracking, CoinLedger, Koinly, BitBox, Ledger and SafePal."
+---
+
 # Finance, crypto tax and hardware wallets
 
 Tools for the money side: tax reports for crypto income, portfolio tracking across exchanges and wallets, and hardware wallets that keep the keys off an online computer.

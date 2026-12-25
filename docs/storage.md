@@ -1,3 +1,8 @@
+---
+title: "Cloud storage and encrypted off-site backups"
+description: "Off-site cloud storage for Duplicacy WebDAV backups, Telegram and Wayback archives, and scanned documents, featuring pCloud."
+---
+
 # Cloud storage and encrypted backups
 
 Somewhere off your own hardware to keep a copy of what the self-hosted GeiserX projects produce: Duplicacy backups, Telegram and Wayback archives, and scanned documents.

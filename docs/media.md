@@ -1,3 +1,8 @@
+---
+title: "Managed seedboxes for media and Jellyfin"
+description: "Managed seedboxes for remote downloads, seeding and Jellyfin or Plex media streaming, featuring RapidSeedbox for self-hosted media automation."
+---
+
 # Media and seedboxes
 
 A remote box for the media tools when a home line is too slow or too exposed: a seedbox that downloads, keeps seeding and can stream to Jellyfin or Plex.

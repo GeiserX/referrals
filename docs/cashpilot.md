@@ -1,3 +1,8 @@
+---
+title: "CashPilotClub self-hosted passive-income dashboard"
+description: "Self-hosted dashboard for running bandwidth sharing, storage, DePIN and GPU compute apps on hardware you already own and tracking what each earns."
+---
+
 # Earn with CashPilotClub
 
 CashPilotClub (formerly CashPilot) is a GeiserX project, not a shop. It runs passive-income apps on hardware you already have, shows what each one earns, and has a sign-up link for every app in its catalog.

@@ -1,3 +1,8 @@
+---
+title: "Smart home, homelab and DePIN hardware"
+description: "Hardware shops and NAS software for Home Assistant, mini PCs, single-board computers, DePIN devices and Bitaxe miners: Seeed Studio, Unraid and more."
+---
+
 # Smart home and homelab hardware
 
 Shops for the hardware the Home Assistant integrations and the homelab tools run on, and for the DePIN devices that CashPilotClub can track.

@@ -1,3 +1,8 @@
+---
+title: "Sponsor GeiserX open-source projects"
+description: "Ways to sponsor GeiserX open-source maintenance through GitHub Sponsors, Buy Me a Coffee and thanks.dev, with funds going to the maintainer."
+---
+
 # Support
 
 Ways to back the work directly. None of these are affiliate links: the money goes to the maintainer, minus each platform's fee.

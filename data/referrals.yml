@@ -26,6 +26,10 @@ schema_version: 1
 categories:
   - id: hosting
     title: Cloud, VPS, PaaS and GPU hosting
+    search_title: VPS, PaaS and GPU hosting discounts
+    description: >-
+      VPS, dedicated servers, managed PaaS and hourly GPU hosting for Docker stacks and AI work,
+      including Hostinger VPS, Railway, Webdock and Vast.ai.
     kind: affiliate
     icon: lucide-server
     summary: Linux VPS for Docker stacks, a managed platform for apps, and GPUs by the hour.
@@ -36,6 +40,10 @@ categories:
 
   - id: storage
     title: Cloud storage and encrypted backups
+    search_title: Cloud storage and encrypted off-site backups
+    description: >-
+      Off-site cloud storage for Duplicacy WebDAV backups, Telegram and Wayback archives, and
+      scanned documents, featuring pCloud.
     kind: affiliate
     icon: lucide-hard-drive
     summary: Off-site storage for backups, archives and documents.
@@ -45,6 +53,10 @@ categories:
 
   - id: hardware
     title: Smart home and homelab hardware
+    search_title: Smart home, homelab and DePIN hardware
+    description: >-
+      Hardware shops and NAS software for Home Assistant, mini PCs, single-board computers, DePIN
+      devices and Bitaxe miners: Seeed Studio, Unraid and more.
     kind: affiliate
     icon: lucide-cpu
     summary: Home Assistant hubs, single-board computers, sensors and DePIN devices.
@@ -54,6 +66,10 @@ categories:
 
   - id: media
     title: Media and seedboxes
+    search_title: Managed seedboxes for media and Jellyfin
+    description: >-
+      Managed seedboxes for remote downloads, seeding and Jellyfin or Plex media streaming,
+      featuring RapidSeedbox for self-hosted media automation.
     kind: affiliate
     icon: lucide-clapperboard
     summary: Managed seedboxes for remote downloads and media streaming.
@@ -63,6 +79,10 @@ categories:
 
   - id: finance
     title: Finance, crypto tax and hardware wallets
+    search_title: Crypto tax software discounts and hardware wallets
+    description: >-
+      Crypto tax report promo codes, portfolio trackers and hardware wallets: CoinTracking,
+      CoinLedger, Koinly, BitBox, Ledger and SafePal.
     kind: affiliate
     icon: lucide-wallet
     summary: Crypto tax reports, portfolio tracking and self-custody wallets.
@@ -72,6 +92,10 @@ categories:
 
   - id: genomics
     title: Genomics and DNA sequencing
+    search_title: Whole-genome sequencing kit discount codes
+    description: >-
+      Promo codes for 30x whole-genome sequencing kits from Dante Labs, delivering raw FASTQ, BAM
+      or VCF files for private analysis with OwnGenome.
     kind: affiliate
     icon: lucide-dna
     summary: Whole-genome sequencing kits whose raw data OwnGenome can analyse.
@@ -81,6 +105,10 @@ categories:
 
   - id: tools
     title: Privacy, monitoring and developer tools
+    search_title: VPN, DNS blocking, monitoring and developer tools
+    description: >-
+      Privacy and developer tools used alongside GeiserX projects: AdGuard VPN, AdGuard DNS,
+      Better Stack uptime monitoring, PacketStream and Raycast Pro.
     kind: affiliate
     icon: lucide-shield-check
     summary: A VPN, ad and DNS blocking, uptime monitoring, residential proxies and a macOS launcher.
@@ -91,6 +119,10 @@ categories:
 
   - id: cashpilot
     title: Earn with CashPilotClub
+    search_title: CashPilotClub self-hosted passive-income dashboard
+    description: >-
+      Self-hosted dashboard for running bandwidth sharing, storage, DePIN and GPU compute apps on
+      hardware you already own and tracking what each earns.
     kind: project
     icon: lucide-trending-up
     summary: A self-hosted dashboard that runs passive-income apps and shows what each one earns.
@@ -101,6 +133,10 @@ categories:
 
   - id: support
     title: Support
+    search_title: Sponsor GeiserX open-source projects
+    description: >-
+      Ways to sponsor GeiserX open-source maintenance through GitHub Sponsors, Buy Me a Coffee and
+      thanks.dev, with funds going to the maintainer.
     kind: support
     icon: lucide-heart
     summary: GitHub Sponsors, Buy Me a Coffee and thanks.dev.

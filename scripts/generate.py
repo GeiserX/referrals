@@ -44,13 +44,16 @@ EMPTY_BENEFIT_RE = re.compile(
     r"^\s*(nothing\b|none\b|n/?a\s*$|no\s*$|no\s+(benefits?|discounts?|bonus(es)?|credits?|offers?|deals?)"
     r"\s*([.,;:!)]|$|(for|available|offered|included|here|yet|at)\b))", re.I)
 
-CATEGORY_REQUIRED = ("id", "title", "kind", "icon", "summary", "intro")
+CATEGORY_REQUIRED = ("id", "title", "search_title", "description", "kind", "icon", "summary", "intro")
 CATEGORY_OPTIONAL = ("page_title",)
 ENTRY_REQUIRED = ("id", "name", "category", "url", "best_for")
 ENTRY_OPTIONAL = ("user_benefit", "coupon_code", "repos", "notes", "status")
 
 GENERATED_NOTE = "<!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->"
 TITLE = "Useful tools & discounts"
+INDEX_SEARCH_TITLE = "Discounts, promo codes and tools for self-hosting"
+INDEX_DESCRIPTION = ("Discounts, promo codes and referral links for VPS hosting, backups, homelab hardware, "
+                     "crypto tax tools and DNA sequencing used with GeiserX projects.")
 # The affiliate note is small print at the bottom of each page: the reader sees what helps them first.
 DISCLOSURE = ("Some links on this page may be affiliate links — if you use them, the author may earn a small "
               "commission at no extra cost to you, which helps keep GeiserX projects maintained.")
@@ -296,8 +299,26 @@ def render_docs_list(model: dict) -> str:
     return "\n".join(lines)
 
 
+def _front_matter(title: str, description: str, extra: list[str] | None = None) -> list[str]:
+    lines = [
+        "---",
+        f"title: {json.dumps(_flat(title), ensure_ascii=False)}",
+        f"description: {json.dumps(_flat(description), ensure_ascii=False)}",
+    ]
+    if extra:
+        lines.extend(extra)
+    lines.append("---")
+    return lines
+
+
 def render_category(cat: dict) -> str:
-    out = [f"# {cat['page_title']}", "", _sentence(cat["intro"])]
+    out = [
+        *_front_matter(cat["search_title"], cat["description"]),
+        "",
+        f"# {cat['page_title']}",
+        "",
+        _sentence(cat["intro"]),
+    ]
     if cat["kind"] == "support":
         out += ["", f"A star on [GitHub]({REPO_URL}) helps other people find the projects. Every referral link on "
                     "the [other pages](index.md) supports them too."]
@@ -320,10 +341,7 @@ def render_category(cat: dict) -> str:
 def render_index(model: dict) -> str:
     cats = model["categories"]
     out = [
-        "---",
-        "hide:",
-        "  - navigation",
-        "---",
+        *_front_matter(INDEX_SEARCH_TITLE, INDEX_DESCRIPTION, ["hide:", "  - navigation"]),
         "",
         f"# {TITLE}",
         "",

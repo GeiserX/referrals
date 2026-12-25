@@ -1,3 +1,8 @@
+---
+title: "VPN, DNS blocking, monitoring and developer tools"
+description: "Privacy and developer tools used alongside GeiserX projects: AdGuard VPN, AdGuard DNS, Better Stack uptime monitoring, PacketStream and Raycast Pro."
+---
+
 # Privacy, monitoring and developer tools
 
 Tools that sit next to the GeiserX projects: a VPN and ad and DNS blocking for your own devices, uptime checks and status pages for self-hosted services, residential proxies for testing, and a launcher for the macOS apps.

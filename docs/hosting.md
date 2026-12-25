@@ -1,3 +1,8 @@
+---
+title: "VPS, PaaS and GPU hosting discounts"
+description: "VPS, dedicated servers, managed PaaS and hourly GPU hosting for Docker stacks and AI work, including Hostinger VPS, Railway, Webdock and Vast.ai."
+---
+
 # Cloud, VPS, PaaS and GPU hosting
 
 Places to run the self-hosted GeiserX projects when there is no spare machine at home: a Linux VPS or a dedicated server, a platform that deploys from Git or a Docker image, and rented GPUs for transcription, encoding and AI work.
