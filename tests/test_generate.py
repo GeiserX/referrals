@@ -80,14 +80,17 @@ def test_every_active_entry_is_kept():
     model = generate.validate(raw())
     active = {e["id"] for c in model["categories"] for e in c["entries"]}
     assert active == {
-        "hostinger-vps", "railway", "webdock", "cloudways", "monovm", "racknerd", "vast-ai", "pcloud", "rapidseedbox", "seeed-studio",
-        "freshminers", "bitaxe-de", "amazon-es", "unraid", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "dante-labs", "adguard-vpn",
+        "hostinger-vps", "railway", "webdock", "cloudways", "monovm", "racknerd", "vast-ai", "vultr", "pcloud", "rapidseedbox", "seeed-studio",
+        "freshminers", "bitaxe-de", "amazon-es", "unraid", "deeper-network", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "keystone", "dante-labs", "adguard-vpn",
         "adguard", "adguard-dns", "better-stack", "packetstream", "raycast", "cashpilot", "github-sponsors", "buy-me-a-coffee",
         "thanks-dev"}
     by_id = {e["id"]: e for e in model["entries"]}
     assert by_id["railway"]["url"].endswith("referralCode=QfZlHJ")
     assert by_id["coinledger"]["coupon_codes"] == ["CRYPTOTAX10"]
     assert by_id["raycast"]["user_benefit"] == "10% off Raycast Pro"
+    assert by_id["vultr"]["url"] == "https://www.vultr.com/?ref=9941353-9J"
+    assert by_id["keystone"]["url"] == "https://keyst.one/?rfsn=9448743.9f89a3"
+    assert by_id["deeper-network"]["coupon_codes"] == ["SERGIO"]
 
 
 # --------------------------------------------------------------------------- validation must go red

@@ -23,6 +23,8 @@ what it is good for and which projects it goes with. The same list is on the
 |---|---|
 | **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` | [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) |
 | **$20 credit when you upgrade to a paid plan** | [Railway](https://railway.com?referralCode=QfZlHJ) |
+| **$300 credit for new accounts (30-day trial, valid payment method required)** | [Vultr](https://www.vultr.com/?ref=9941353-9J) |
+| **5% off hardware** with code `SERGIO` | [Deeper Network](https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA) |
 | **10% off paid plans** with code `G962413` | [CoinTracking](https://cointracking.info?ref=G962413) |
 | **10% off crypto tax reports** with code `CRYPTOTAX10` | [CoinLedger](https://coinledger.io?fpr=yzipn7) |
 | **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` | [Dante Labs](https://dantelabs.com?via=owngenome) |
@@ -37,6 +39,7 @@ what it is good for and which projects it goes with. The same list is on the
 - [MonoVM](https://dashboard.monovm.com/order?aff=2954&p=vps-hosting): VPS and dedicated servers across global locations.
 - [RackNerd](https://my.racknerd.com/aff.php?aff=22927): Low-cost KVM VPS, mostly in US datacentres, for a small Docker stack.
 - [Vast.ai](https://cloud.vast.ai/?ref_id=452772): On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.
+- **$300 credit for new accounts (30-day trial, valid payment method required)**: [Vultr](https://www.vultr.com/?ref=9941353-9J). Cloud VPS, bare-metal and GPU servers across global datacentre regions.
 
 ### Cloud storage and encrypted backups
 
@@ -49,6 +52,7 @@ what it is good for and which projects it goes with. The same list is on the
 - [Bitaxe.de](https://bitaxe.de/?ref=cashpilot): Open-source Bitcoin miners such as the Bitaxe and NerdQaxe, with coolers and spare parts, shipped from the EU.
 - [Amazon.es](https://www.amazon.es/?tag=cashpilotclub-21): Raspberry Pi boards, mini PCs, drives and other homelab parts with fast delivery in Spain. As an Amazon Associate, GeiserX earns from qualifying purchases.
 - [Unraid](https://unraid.net/pricing?via=b4de8c): Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware.
+- **5% off hardware** with code `SERGIO`: [Deeper Network](https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA). Plug-and-play decentralized VPN and DePIN hardware nodes.
 
 ### Media and seedboxes
 
@@ -62,6 +66,7 @@ what it is good for and which projects it goes with. The same list is on the
 - [Ledger](https://shop.ledger.com/?r=338845272f7e): A hardware wallet that keeps crypto keys off an online computer.
 - **10% off crypto tax reports** with code `CRYPTOTAX10`: [CoinLedger](https://coinledger.io?fpr=yzipn7). Crypto tax reports and portfolio imports across exchanges and wallets.
 - [SafePal](https://www.safepal.com/store/s1?ref=yznhnwz): Air-gapped and mobile crypto hardware wallets supporting 100+ blockchains.
+- [Keystone](https://keyst.one/?rfsn=9448743.9f89a3): Air-gapped open-source hardware wallet using QR codes for signing.
 
 ### Genomics and DNA sequencing
 

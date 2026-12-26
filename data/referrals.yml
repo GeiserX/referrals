@@ -196,6 +196,14 @@ entries:
     best_for: On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads
     repos: [akou, whisper-subs]
 
+  - id: vultr
+    name: Vultr
+    category: hosting
+    url: https://www.vultr.com/?ref=9941353-9J
+    user_benefit: $300 credit for new accounts (30-day trial, valid payment method required)
+    best_for: Cloud VPS, bare-metal and GPU servers across global datacentre regions
+    repos: [CashPilot-web]
+
   # Cloud storage and encrypted backups
   - id: pcloud
     name: pCloud
@@ -241,6 +249,15 @@ entries:
     url: https://unraid.net/pricing?via=b4de8c
     best_for: Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware
     repos: [docker-templates, duplicacy-container, runtipi-appstore, genieacs-container]
+
+  - id: deeper-network
+    name: Deeper Network
+    category: hardware
+    url: https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA
+    user_benefit: 5% off hardware
+    coupon_code: SERGIO
+    best_for: Plug-and-play decentralized VPN and DePIN hardware nodes
+    repos: [CashPilot]
 
   # Media and seedboxes
   - id: rapidseedbox
@@ -296,6 +313,13 @@ entries:
     url: https://www.safepal.com/store/s1?ref=yznhnwz
     best_for: Air-gapped and mobile crypto hardware wallets supporting 100+ blockchains
     repos: [CashPilot]
+
+  - id: keystone
+    name: Keystone
+    category: finance
+    url: https://keyst.one/?rfsn=9448743.9f89a3
+    best_for: Air-gapped open-source hardware wallet using QR codes for signing
+    repos: [CashPilot, CashPilot-web]
 
   # Genomics and DNA sequencing
   - id: dante-labs

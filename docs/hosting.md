@@ -63,6 +63,16 @@ On-demand GPUs by the hour for Whisper transcription, encoding and AI workloads.
 
 [Go to Vast.ai](https://cloud.vast.ai/?ref_id=452772){ .md-button }
 
+## Vultr
+
+**$300 credit for new accounts (30-day trial, valid payment method required)**.
+
+Cloud VPS, bare-metal and GPU servers across global datacentre regions.
+
+**Used with:** [CashPilot-web](https://github.com/GeiserX/CashPilot-web)
+
+[Go to Vultr](https://www.vultr.com/?ref=9941353-9J){ .md-button }
+
 <sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->
