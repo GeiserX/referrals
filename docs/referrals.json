@@ -17,7 +17,8 @@
         "cloudways",
         "monovm",
         "racknerd",
-        "vast-ai"
+        "vast-ai",
+        "vultr"
       ]
     },
     {
@@ -39,7 +40,8 @@
         "freshminers",
         "bitaxe-de",
         "amazon-es",
-        "unraid"
+        "unraid",
+        "deeper-network"
       ]
     },
     {
@@ -62,7 +64,8 @@
         "bitbox",
         "ledger",
         "coinledger",
-        "safepal"
+        "safepal",
+        "keystone"
       ]
     },
     {
@@ -211,6 +214,19 @@
       "status": "active"
     },
     {
+      "id": "vultr",
+      "name": "Vultr",
+      "category": "hosting",
+      "user_benefit": "$300 credit for new accounts (30-day trial, valid payment method required)",
+      "coupon_codes": [],
+      "url": "https://www.vultr.com/?ref=9941353-9J",
+      "best_for": "Cloud VPS, bare-metal and GPU servers across global datacentre regions",
+      "repos": [
+        "CashPilot-web"
+      ],
+      "status": "active"
+    },
+    {
       "id": "pcloud",
       "name": "pCloud",
       "category": "storage",
@@ -292,6 +308,21 @@
         "duplicacy-container",
         "runtipi-appstore",
         "genieacs-container"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "deeper-network",
+      "name": "Deeper Network",
+      "category": "hardware",
+      "user_benefit": "5% off hardware",
+      "coupon_codes": [
+        "SERGIO"
+      ],
+      "url": "https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA",
+      "best_for": "Plug-and-play decentralized VPN and DePIN hardware nodes",
+      "repos": [
+        "CashPilot"
       ],
       "status": "active"
     },
@@ -395,6 +426,20 @@
       "best_for": "Air-gapped and mobile crypto hardware wallets supporting 100+ blockchains",
       "repos": [
         "CashPilot"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "keystone",
+      "name": "Keystone",
+      "category": "finance",
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://keyst.one/?rfsn=9448743.9f89a3",
+      "best_for": "Air-gapped open-source hardware wallet using QR codes for signing",
+      "repos": [
+        "CashPilot",
+        "CashPilot-web"
       ],
       "status": "active"
     },

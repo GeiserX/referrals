@@ -59,6 +59,14 @@ Air-gapped and mobile crypto hardware wallets supporting 100+ blockchains.
 
 [Go to SafePal](https://www.safepal.com/store/s1?ref=yznhnwz){ .md-button }
 
+## Keystone
+
+Air-gapped open-source hardware wallet using QR codes for signing.
+
+**Used with:** [CashPilot](https://github.com/GeiserX/CashPilot), [CashPilot-web](https://github.com/GeiserX/CashPilot-web)
+
+[Go to Keystone](https://keyst.one/?rfsn=9448743.9f89a3){ .md-button }
+
 <sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->

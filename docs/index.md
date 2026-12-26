@@ -19,6 +19,8 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 |---|---|
 | **Up to 20% off your first 12+ month plan (new customers)** with code `ZETQINFOOMAB` | [Hostinger VPS](https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB) |
 | **$20 credit when you upgrade to a paid plan** | [Railway](https://railway.com?referralCode=QfZlHJ) |
+| **$300 credit for new accounts (30-day trial, valid payment method required)** | [Vultr](https://www.vultr.com/?ref=9941353-9J) |
+| **5% off hardware** with code `SERGIO` | [Deeper Network](https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA) |
 | **10% off paid plans** with code `G962413` | [CoinTracking](https://cointracking.info?ref=G962413) |
 | **10% off crypto tax reports** with code `CRYPTOTAX10` | [CoinLedger](https://coinledger.io?fpr=yzipn7) |
 | **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO` | [Dante Labs](https://dantelabs.com?via=owngenome) |
@@ -32,7 +34,7 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    Linux VPS for Docker stacks, a managed platform for apps, and GPUs by the hour. 7 links.
+    Linux VPS for Docker stacks, a managed platform for apps, and GPUs by the hour. 8 links.
 
 -   :lucide-hard-drive: **[Cloud storage and encrypted backups](storage.md)**
 
@@ -44,7 +46,7 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    Home Assistant hubs, single-board computers, sensors and DePIN devices. 5 links.
+    Home Assistant hubs, single-board computers, sensors and DePIN devices. 6 links.
 
 -   :lucide-clapperboard: **[Media and seedboxes](media.md)**
 
@@ -56,7 +58,7 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    Crypto tax reports, portfolio tracking and self-custody wallets. 6 links.
+    Crypto tax reports, portfolio tracking and self-custody wallets. 7 links.
 
 -   :lucide-dna: **[Genomics and DNA sequencing](genomics.md)**
 

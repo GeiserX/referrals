@@ -47,6 +47,16 @@ Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on
 
 [Go to Unraid](https://unraid.net/pricing?via=b4de8c){ .md-button }
 
+## Deeper Network
+
+**5% off hardware** with code `SERGIO`.
+
+Plug-and-play decentralized VPN and DePIN hardware nodes.
+
+**Used with:** [CashPilot](https://github.com/GeiserX/CashPilot)
+
+[Go to Deeper Network](https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA){ .md-button }
+
 <sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->
