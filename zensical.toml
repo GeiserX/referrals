@@ -16,6 +16,7 @@ edit_uri = "edit/main/docs/"
 strict = true
 
 extra_css = ["stylesheets/theme.css"]
+extra_javascript = ["javascripts/outbound-telemetry.js"]
 
 # Files under docs/ that are not pages. Zensical publishes every file in docs/
 # whether or not it is in the nav, so anything that is not a page must be
@@ -58,6 +59,7 @@ language = "en"  # "es" for a Spanish repo: it changes the UI strings, not the c
 # Zensical's own look (Lucide icons, no coloured header band). `classic` is
 # the old Material look; it stays available but new sites do not use it.
 variant = "modern"
+custom_dir = "overrides"
 # System fonts, nothing from Google: no reader's browser talks to a third
 # party for a typeface, and the build downloads nothing. The alternative, the
 # privacy plugin self-hosting Inter and JetBrains Mono, downloads 27 files on
