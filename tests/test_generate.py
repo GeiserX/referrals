@@ -81,7 +81,7 @@ def test_every_active_entry_is_kept():
     active = {e["id"] for c in model["categories"] for e in c["entries"]}
     assert active == {
         "hostinger-vps", "railway", "webdock", "cloudways", "monovm", "racknerd", "vast-ai", "vultr", "pcloud", "rapidseedbox", "seeed-studio",
-        "freshminers", "bitaxe-de", "amazon-es", "unraid", "deeper-network", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "keystone", "dante-labs", "adguard-vpn",
+        "freshminers", "bitaxe-de", "amazon-es", "unraid", "deeper-network", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "keystone", "dante-labs", "familytreedna", "adguard-vpn",
         "adguard", "adguard-dns", "better-stack", "packetstream", "raycast", "cashpilot", "github-sponsors", "buy-me-a-coffee",
         "thanks-dev"}
     by_id = {e["id"]: e for e in model["entries"]}
@@ -131,6 +131,7 @@ def test_every_active_entry_is_kept():
         (lambda d: d["categories"].append(copy.deepcopy(d["categories"][0])), "duplicate category id"),
         (lambda d: d["categories"][0].update(kind="shop"), "kind"),
         (lambda d: d["categories"][0].update(id="index"), "reserved"),
+        (lambda d: d["categories"][0].update(id="go"), "reserved"),
         (lambda d: d["categories"][0].update(icon="server"), "icon"),
         (lambda d: d.update(schema_version=2), "schema_version"),
         (lambda d: d.update(extra=1), "unknown top-level"),
@@ -147,14 +148,16 @@ def test_validation_rejects(mutate, message):
 
 def test_affiliate_category_with_every_link_withdrawn_leaves_the_site_and_lists_its_urls():
     data = raw()
-    entry(data, "dante-labs")["status"] = "discontinued"
+    for item in data["entries"]:
+        if item["category"] == "genomics":
+            item["status"] = "discontinued"
     model = generate.validate(data)
     assert "genomics" not in {c["id"] for c in model["categories"]}
     assert "genomics.md" not in generate.render_nav(model)
     assert "dantelabs.com" not in generate.render_index(model) + generate.render_readme_block(model)
     feed = json.loads(generate.render_json(model))
     assert "genomics" not in {c["id"] for c in feed["categories"]}
-    assert [e["id"] for e in feed["discontinued"]] == ["dante-labs"]
+    assert [e["id"] for e in feed["discontinued"]] == ["dante-labs", "familytreedna"]
 
 
 def test_feed_keeps_only_affiliate_links_in_referrals():
@@ -281,6 +284,7 @@ def test_check_mode_fails_on_a_stale_file(tmp_path, monkeypatch):
     for name in ("README.md", "zensical.toml"):
         shutil.copy(ROOT / name, tmp_path / name)
     shutil.copytree(ROOT / "docs", tmp_path / "docs")
+    shutil.copytree(ROOT / "generated", tmp_path / "generated")
     (tmp_path / "data").mkdir()
     shutil.copy(ROOT / "data" / "referrals.yml", tmp_path / "data" / "referrals.yml")
     monkeypatch.setattr(generate, "ROOT", tmp_path)
@@ -294,6 +298,14 @@ def test_check_mode_fails_on_a_stale_file(tmp_path, monkeypatch):
     hosting.write_text(hosting.read_text(encoding="utf-8") + "hand edit\n", encoding="utf-8")
     assert generate.main(["--check"]) == 1
     assert generate.main([]) == 0
+    assert generate.main(["--check"]) == 0
+    # An orphaned redirect page is caught by --check and removed on regenerate.
+    orphan = tmp_path / "docs" / "go" / "old-provider" / "index.html"
+    orphan.parent.mkdir(parents=True, exist_ok=True)
+    orphan.write_text("stale", encoding="utf-8")
+    assert generate.main(["--check"]) == 1
+    assert generate.main([]) == 0
+    assert not orphan.exists()
     assert generate.main(["--check"]) == 0
 
 
@@ -450,3 +462,78 @@ def test_deals_table_escapes_a_pipe_in_the_provider_name():
     row = next(r for r in rows if "railway.com" in r)
     assert "Hosting \\| VPS" in row
     assert row.replace("\\|", "").count("|") == 3
+
+
+# --------------------------------------------------------------------------- redirect layer & telemetry
+
+
+def test_redirect_pages_routes_and_caddy_cover_every_active_entry():
+    model = generate.validate(raw())
+    active = [e for e in model["entries"] if e["status"] == "active"]
+    files = generate.outputs(model)
+    routes_doc = json.loads(files[ROOT / "docs" / "go" / "routes.json"])
+    caddy = files[ROOT / "generated" / "go.geiser.cloud.caddy"]
+
+    assert routes_doc["base_url"] == "https://go.geiser.cloud/"
+    assert routes_doc["pages_base_url"] == "https://geiserx.github.io/referrals/go/"
+    assert routes_doc["fallback"] == "https://geiserx.github.io/referrals/"
+    assert set(routes_doc["routes"]) == {e["id"] for e in active}
+
+    for e in active:
+        eid, url = e["id"], e["url"]
+        html_path = ROOT / "docs" / "go" / eid / "index.html"
+        assert html_path in files, eid
+        page = files[html_path]
+        assert "<title>Redirecting...</title>" in page
+        assert '<meta name="robots" content="noindex, nofollow">' in page
+        assert 'rel="sponsored noopener noreferrer"' in page
+        assert "<script" not in page.lower()
+        if model["kinds"][e["category"]] == "affiliate":
+            assert generate.SMALL_PRINT in page, eid
+            assert page.index(generate.SMALL_PRINT) > page.index(f'href="{url.replace("&", "&amp;")}"'), eid
+        else:
+            assert generate.DISCLOSURE not in page, eid
+        assert f"handle /{eid} {{\n\tredir {url} 302\n}}" in caddy
+        assert f"handle /{eid}/ {{\n\tredir {url} 302\n}}" in caddy
+        assert routes_doc["routes"][eid]["url"] == url
+        assert routes_doc["routes"][eid]["go_url"] == f"https://go.geiser.cloud/{eid}"
+        assert routes_doc["routes"][eid]["pages_url"] == f"https://geiserx.github.io/referrals/go/{eid}/"
+
+    assert f"handle {{\n\tredir {generate.SITE_URL} 302\n}}" in caddy
+
+
+def test_redirect_html_escapes_ampersands():
+    model = generate.validate(raw())
+    monovm = next(e for e in model["entries"] if e["id"] == "monovm")
+    page = generate.render_redirect_html(monovm)
+    escaped = "https://dashboard.monovm.com/order?aff=2954&amp;p=vps-hosting"
+    assert f'<link rel="canonical" href="{escaped}">' in page
+    assert f'<meta http-equiv="refresh" content="0; url={escaped}">' in page
+    assert f'<a href="{escaped}" rel="sponsored noopener noreferrer">MonoVM</a>' in page
+
+
+def test_discontinued_entry_leaves_redirect_outputs():
+    data = raw()
+    entry(data, "koinly")["status"] = "discontinued"
+    model = generate.validate(data)
+    files = generate.outputs(model)
+    assert (ROOT / "docs" / "go" / "koinly" / "index.html") not in files
+    assert "koinly" not in json.loads(files[ROOT / "docs" / "go" / "routes.json"])["routes"]
+    assert "handle /koinly " not in files[ROOT / "generated" / "go.geiser.cloud.caddy"]
+
+
+def test_umami_and_outbound_telemetry_are_wired():
+    override = (ROOT / "overrides" / "main.html").read_text(encoding="utf-8")
+    assert "https://umami.geiser.cloud/script.js" in override
+    assert 'data-website-id="a8721a86-d29b-42ca-b38e-fb0d7c158dc6"' in override
+    assert 'data-domains="geiserx.github.io"' in override
+    assert 'data-exclude-search="true"' in override
+    assert 'data-exclude-hash="true"' in override
+
+    toml_text = (ROOT / "zensical.toml").read_text(encoding="utf-8")
+    assert 'custom_dir = "overrides"' in toml_text
+    assert 'extra_javascript = ["javascripts/outbound-telemetry.js"]' in toml_text
+
+    js = (ROOT / "docs" / "javascripts" / "outbound-telemetry.js").read_text(encoding="utf-8")
+    assert len(js.splitlines()) < 30
+    assert 'umami?.track("outbound-ref"' in js

@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "base_url": "https://go.geiser.cloud/",
+  "pages_base_url": "https://geiserx.github.io/referrals/go/",
+  "fallback": "https://geiserx.github.io/referrals/",
+  "routes": {
+    "hostinger-vps": {
+      "name": "Hostinger VPS",
+      "category": "hosting",
+      "kind": "affiliate",
+      "url": "https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB",
+      "go_url": "https://go.geiser.cloud/hostinger-vps",
+      "pages_url": "https://geiserx.github.io/referrals/go/hostinger-vps/"
+    },
+    "railway": {
+      "name": "Railway",
+      "category": "hosting",
+      "kind": "affiliate",
+      "url": "https://railway.com?referralCode=QfZlHJ",
+      "go_url": "https://go.geiser.cloud/railway",
+      "pages_url": "https://geiserx.github.io/referrals/go/railway/"
+    },
+    "webdock": {
+      "name": "Webdock",
+      "category": "hosting",
+      "kind": "affiliate",
+      "url": "https://webdock.io/?via=d447af",
+      "go_url": "https://go.geiser.cloud/webdock",
+      "pages_url": "https://geiserx.github.io/referrals/go/webdock/"
+    },
+    "cloudways": {
+      "name": "Cloudways",
+      "category": "hosting",
+      "kind": "affiliate",
+      "url": "https://www.cloudways.com/en/?id=2241032",
+      "go_url": "https://go.geiser.cloud/cloudways",
+      "pages_url": "https://geiserx.github.io/referrals/go/cloudways/"
+    },
+    "monovm": {
+      "name": "MonoVM",
+      "category": "hosting",
+      "kind": "affiliate",
+      "url": "https://dashboard.monovm.com/order?aff=2954&p=vps-hosting",
+      "go_url": "https://go.geiser.cloud/monovm",
+      "pages_url": "https://geiserx.github.io/referrals/go/monovm/"
+    },
+    "racknerd": {
+      "name": "RackNerd",
+      "category": "hosting",
+      "kind": "affiliate",
+      "url": "https://my.racknerd.com/aff.php?aff=22927",
+      "go_url": "https://go.geiser.cloud/racknerd",
+      "pages_url": "https://geiserx.github.io/referrals/go/racknerd/"
+    },
+    "vast-ai": {
+      "name": "Vast.ai",
+      "category": "hosting",
+      "kind": "affiliate",
+      "url": "https://cloud.vast.ai/?ref_id=452772",
+      "go_url": "https://go.geiser.cloud/vast-ai",
+      "pages_url": "https://geiserx.github.io/referrals/go/vast-ai/"
+    },
+    "vultr": {
+      "name": "Vultr",
+      "category": "hosting",
+      "kind": "affiliate",
+      "url": "https://www.vultr.com/?ref=9941353-9J",
+      "go_url": "https://go.geiser.cloud/vultr",
+      "pages_url": "https://geiserx.github.io/referrals/go/vultr/"
+    },
+    "pcloud": {
+      "name": "pCloud",
+      "category": "storage",
+      "kind": "affiliate",
+      "url": "https://partner.pcloud.com/r/159820",
+      "go_url": "https://go.geiser.cloud/pcloud",
+      "pages_url": "https://geiserx.github.io/referrals/go/pcloud/"
+    },
+    "seeed-studio": {
+      "name": "Seeed Studio",
+      "category": "hardware",
+      "kind": "affiliate",
+      "url": "https://www.seeedstudio.com/?ref=z9chjIn",
+      "go_url": "https://go.geiser.cloud/seeed-studio",
+      "pages_url": "https://geiserx.github.io/referrals/go/seeed-studio/"
+    },
+    "freshminers": {
+      "name": "FreshMiners",
+      "category": "hardware",
+      "kind": "affiliate",
+      "url": "https://freshminers.com/?ref=35",
+      "go_url": "https://go.geiser.cloud/freshminers",
+      "pages_url": "https://geiserx.github.io/referrals/go/freshminers/"
+    },
+    "bitaxe-de": {
+      "name": "Bitaxe.de",
+      "category": "hardware",
+      "kind": "affiliate",
+      "url": "https://bitaxe.de/?ref=cashpilot",
+      "go_url": "https://go.geiser.cloud/bitaxe-de",
+      "pages_url": "https://geiserx.github.io/referrals/go/bitaxe-de/"
+    },
+    "amazon-es": {
+      "name": "Amazon.es",
+      "category": "hardware",
+      "kind": "affiliate",
+      "url": "https://www.amazon.es/?tag=cashpilotclub-21",
+      "go_url": "https://go.geiser.cloud/amazon-es",
+      "pages_url": "https://geiserx.github.io/referrals/go/amazon-es/"
+    },
+    "unraid": {
+      "name": "Unraid",
+      "category": "hardware",
+      "kind": "affiliate",
+      "url": "https://unraid.net/pricing?via=b4de8c",
+      "go_url": "https://go.geiser.cloud/unraid",
+      "pages_url": "https://geiserx.github.io/referrals/go/unraid/"
+    },
+    "deeper-network": {
+      "name": "Deeper Network",
+      "category": "hardware",
+      "kind": "affiliate",
+      "url": "https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA",
+      "go_url": "https://go.geiser.cloud/deeper-network",
+      "pages_url": "https://geiserx.github.io/referrals/go/deeper-network/"
+    },
+    "rapidseedbox": {
+      "name": "RapidSeedbox",
+      "category": "media",
+      "kind": "affiliate",
+      "url": "https://members.rapidseedbox.com/aff.php?aff=2342",
+      "go_url": "https://go.geiser.cloud/rapidseedbox",
+      "pages_url": "https://geiserx.github.io/referrals/go/rapidseedbox/"
+    },
+    "cointracking": {
+      "name": "CoinTracking",
+      "category": "finance",
+      "kind": "affiliate",
+      "url": "https://cointracking.info?ref=G962413",
+      "go_url": "https://go.geiser.cloud/cointracking",
+      "pages_url": "https://geiserx.github.io/referrals/go/cointracking/"
+    },
+    "koinly": {
+      "name": "Koinly",
+      "category": "finance",
+      "kind": "affiliate",
+      "url": "https://koinly.io/?via=FFF185D5",
+      "go_url": "https://go.geiser.cloud/koinly",
+      "pages_url": "https://geiserx.github.io/referrals/go/koinly/"
+    },
+    "bitbox": {
+      "name": "BitBox",
+      "category": "finance",
+      "kind": "affiliate",
+      "url": "https://bitbox.swiss/?ref=zqjjajhn",
+      "go_url": "https://go.geiser.cloud/bitbox",
+      "pages_url": "https://geiserx.github.io/referrals/go/bitbox/"
+    },
+    "ledger": {
+      "name": "Ledger",
+      "category": "finance",
+      "kind": "affiliate",
+      "url": "https://shop.ledger.com/?r=338845272f7e",
+      "go_url": "https://go.geiser.cloud/ledger",
+      "pages_url": "https://geiserx.github.io/referrals/go/ledger/"
+    },
+    "coinledger": {
+      "name": "CoinLedger",
+      "category": "finance",
+      "kind": "affiliate",
+      "url": "https://coinledger.io?fpr=yzipn7",
+      "go_url": "https://go.geiser.cloud/coinledger",
+      "pages_url": "https://geiserx.github.io/referrals/go/coinledger/"
+    },
+    "safepal": {
+      "name": "SafePal",
+      "category": "finance",
+      "kind": "affiliate",
+      "url": "https://www.safepal.com/store/s1?ref=yznhnwz",
+      "go_url": "https://go.geiser.cloud/safepal",
+      "pages_url": "https://geiserx.github.io/referrals/go/safepal/"
+    },
+    "keystone": {
+      "name": "Keystone",
+      "category": "finance",
+      "kind": "affiliate",
+      "url": "https://keyst.one/?rfsn=9448743.9f89a3",
+      "go_url": "https://go.geiser.cloud/keystone",
+      "pages_url": "https://geiserx.github.io/referrals/go/keystone/"
+    },
+    "dante-labs": {
+      "name": "Dante Labs",
+      "category": "genomics",
+      "kind": "affiliate",
+      "url": "https://dantelabs.com?via=owngenome",
+      "go_url": "https://go.geiser.cloud/dante-labs",
+      "pages_url": "https://geiserx.github.io/referrals/go/dante-labs/"
+    },
+    "familytreedna": {
+      "name": "FamilyTreeDNA",
+      "category": "genomics",
+      "kind": "affiliate",
+      "url": "https://click.linksynergy.com/deeplink?id=a4Fs7tNNShk&mid=53717&murl=https%3A%2F%2Fwww.familytreedna.com%2F",
+      "go_url": "https://go.geiser.cloud/familytreedna",
+      "pages_url": "https://geiserx.github.io/referrals/go/familytreedna/"
+    },
+    "adguard-vpn": {
+      "name": "AdGuard VPN",
+      "category": "tools",
+      "kind": "affiliate",
+      "url": "https://adguard-vpn.com?aid=138805",
+      "go_url": "https://go.geiser.cloud/adguard-vpn",
+      "pages_url": "https://geiserx.github.io/referrals/go/adguard-vpn/"
+    },
+    "adguard": {
+      "name": "AdGuard Ad Blocker",
+      "category": "tools",
+      "kind": "affiliate",
+      "url": "https://adguard.com?aid=138805",
+      "go_url": "https://go.geiser.cloud/adguard",
+      "pages_url": "https://geiserx.github.io/referrals/go/adguard/"
+    },
+    "adguard-dns": {
+      "name": "AdGuard DNS",
+      "category": "tools",
+      "kind": "affiliate",
+      "url": "https://adguard-dns.io?aid=138805",
+      "go_url": "https://go.geiser.cloud/adguard-dns",
+      "pages_url": "https://geiserx.github.io/referrals/go/adguard-dns/"
+    },
+    "better-stack": {
+      "name": "Better Stack",
+      "category": "tools",
+      "kind": "affiliate",
+      "url": "https://betterstack.com/?ref=b-kcns",
+      "go_url": "https://go.geiser.cloud/better-stack",
+      "pages_url": "https://geiserx.github.io/referrals/go/better-stack/"
+    },
+    "packetstream": {
+      "name": "PacketStream",
+      "category": "tools",
+      "kind": "affiliate",
+      "url": "https://packetstream.io/?psr=99j1kcvrrd",
+      "go_url": "https://go.geiser.cloud/packetstream",
+      "pages_url": "https://geiserx.github.io/referrals/go/packetstream/"
+    },
+    "raycast": {
+      "name": "Raycast",
+      "category": "tools",
+      "kind": "affiliate",
+      "url": "https://raycast.com/?via=sergio-fernandez",
+      "go_url": "https://go.geiser.cloud/raycast",
+      "pages_url": "https://geiserx.github.io/referrals/go/raycast/"
+    },
+    "cashpilot": {
+      "name": "CashPilotClub",
+      "category": "cashpilot",
+      "kind": "project",
+      "url": "https://github.com/GeiserX/CashPilot",
+      "go_url": "https://go.geiser.cloud/cashpilot",
+      "pages_url": "https://geiserx.github.io/referrals/go/cashpilot/"
+    },
+    "github-sponsors": {
+      "name": "GitHub Sponsors",
+      "category": "support",
+      "kind": "support",
+      "url": "https://github.com/sponsors/geiserx",
+      "go_url": "https://go.geiser.cloud/github-sponsors",
+      "pages_url": "https://geiserx.github.io/referrals/go/github-sponsors/"
+    },
+    "buy-me-a-coffee": {
+      "name": "Buy Me a Coffee",
+      "category": "support",
+      "kind": "support",
+      "url": "https://www.buymeacoffee.com/geiser",
+      "go_url": "https://go.geiser.cloud/buy-me-a-coffee",
+      "pages_url": "https://geiserx.github.io/referrals/go/buy-me-a-coffee/"
+    },
+    "thanks-dev": {
+      "name": "thanks.dev",
+      "category": "support",
+      "kind": "support",
+      "url": "https://thanks.dev/u/gh/geiserx",
+      "go_url": "https://go.geiser.cloud/thanks-dev",
+      "pages_url": "https://geiserx.github.io/referrals/go/thanks-dev/"
+    }
+  }
+}

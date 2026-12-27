@@ -71,6 +71,7 @@ what it is good for and which projects it goes with. The same list is on the
 ### Genomics and DNA sequencing
 
 - **10% off 30x whole-genome sequencing kits** with code `OWNGENOME` or `SERGIO`: [Dante Labs](https://dantelabs.com?via=owngenome). 30x whole-genome sequencing (WGS) kits whose raw data OwnGenome reads.
+- [FamilyTreeDNA](https://click.linksynergy.com/deeplink?id=a4Fs7tNNShk&mid=53717&murl=https%3A%2F%2Fwww.familytreedna.com%2F): Big Y-700 Y-DNA, mtFull Sequence and Family Finder DNA kits.
 
 ### Privacy, monitoring and developer tools
 

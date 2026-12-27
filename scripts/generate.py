@@ -5,16 +5,20 @@
     python scripts/generate.py --check   # validate, then exit 1 if any generated file is stale
 
 Generated outputs:
-  README.md        the blocks between the BEGIN/END GENERATED: docs, links and disclosure markers
-  zensical.toml    the nav between the BEGIN/END GENERATED: nav markers
+  README.md                   the blocks between the BEGIN/END GENERATED: docs, links and disclosure markers
+  zensical.toml               the nav between the BEGIN/END GENERATED: nav markers
   docs/index.md, docs/<category>.md for every category
   docs/referrals.json
+  docs/go/<id>/index.html     static redirect page for every active entry
+  docs/go/routes.json         machine-readable redirect map for every active entry
+  generated/go.geiser.cloud.caddy  Caddy redirect snippet for go.geiser.cloud
 
 Everything else in the repo is written by hand.
 """
 from __future__ import annotations
 
 import argparse
+import html
 import json
 import re
 import sys
@@ -26,6 +30,7 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data" / "referrals.yml"
 SITE_URL = "https://geiserx.github.io/referrals/"
+GO_BASE_URL = "https://go.geiser.cloud/"
 REPO_URL = "https://github.com/GeiserX/referrals"
 SOURCE_URL = f"{REPO_URL}/blob/main/data/referrals.yml"
 NAME = "GeiserX Referrals"
@@ -128,8 +133,8 @@ def validate(data) -> dict:
         where = f"category {cid!r}"
         if not ID_RE.match(cid):
             raise DataError(f"{where}: `id` must be lowercase kebab-case")
-        if cid == "index":
-            raise DataError(f"{where}: `id` {cid!r} is reserved for the home page")
+        if cid in ("index", "go"):
+            raise DataError(f"{where}: `id` {cid!r} is reserved")
         if cid in seen:
             raise DataError(f"{where}: duplicate category id")
         seen.add(cid)
@@ -448,6 +453,83 @@ def render_json(model: dict) -> str:
     return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
 
 
+def _active_entries(model: dict) -> list[dict]:
+    return [e for e in model["entries"] if e["status"] == "active"]
+
+
+def render_redirect_html(entry: dict, kind: str = "affiliate") -> str:
+    url = html.escape(entry["url"], quote=True)
+    name = html.escape(entry["name"], quote=True)
+    body = [f'  <p>Redirecting to <a href="{url}" rel="sponsored noopener noreferrer">{name}</a>...</p>']
+    if kind == "affiliate":
+        body.append(f"  <p>{SMALL_PRINT}</p>")
+    return "\n".join([
+        "<!doctype html>",
+        '<html lang="en">',
+        "<head>",
+        '  <meta charset="utf-8">',
+        "  <title>Redirecting...</title>",
+        '  <meta name="robots" content="noindex, nofollow">',
+        f'  <link rel="canonical" href="{url}">',
+        f'  <meta http-equiv="refresh" content="0; url={url}">',
+        "</head>",
+        "<body>",
+        *body,
+        "</body>",
+        "</html>",
+        GENERATED_NOTE,
+        "",
+    ])
+
+
+def render_caddy_redirects(model: dict) -> str:
+    lines = [
+        "# Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file.",
+        "# Import this snippet inside the go.geiser.cloud site block.",
+        "",
+    ]
+    for e in _active_entries(model):
+        eid, url = e["id"], e["url"]
+        lines += [
+            f"handle /{eid} {{",
+            f"\tredir {url} 302",
+            "}",
+            f"handle /{eid}/ {{",
+            f"\tredir {url} 302",
+            "}",
+        ]
+    lines += [
+        "handle {",
+        f"\tredir {SITE_URL} 302",
+        "}",
+        "",
+    ]
+    return "\n".join(lines)
+
+
+def render_routes_json(model: dict) -> str:
+    kind = model["kinds"]
+    routes = {}
+    for e in _active_entries(model):
+        eid = e["id"]
+        routes[eid] = {
+            "name": e["name"],
+            "category": e["category"],
+            "kind": kind[e["category"]],
+            "url": e["url"],
+            "go_url": f"{GO_BASE_URL}{eid}",
+            "pages_url": f"{SITE_URL}go/{eid}/",
+        }
+    doc = {
+        "schema_version": 1,
+        "base_url": GO_BASE_URL,
+        "pages_base_url": f"{SITE_URL}go/",
+        "fallback": SITE_URL,
+        "routes": routes,
+    }
+    return json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
+
+
 def render_nav(model: dict) -> str:
     lines = ["nav = [", '  { "Home" = "index.md" },']
     lines += [f'  {{ "{c["page_title"]}" = "{_page(c)}" }},' for c in model["categories"]]
@@ -479,10 +561,22 @@ def outputs(model: dict, root: Path = ROOT) -> dict[Path, str]:
                                        render_nav(model), comment="toml"),
         root / "docs" / "index.md": render_index(model),
         root / "docs" / "referrals.json": render_json(model),
+        root / "docs" / "go" / "routes.json": render_routes_json(model),
+        root / "generated" / "go.geiser.cloud.caddy": render_caddy_redirects(model),
     }
     for cat in model["categories"]:
         files[root / "docs" / _page(cat)] = render_category(cat)
+    for e in _active_entries(model):
+        kind = model["kinds"][e["category"]]
+        files[root / "docs" / "go" / e["id"] / "index.html"] = render_redirect_html(e, kind)
     return files
+
+
+def _stale_redirects(files: dict[Path, str], root: Path = ROOT) -> list[Path]:
+    go_dir = root / "docs" / "go"
+    if not go_dir.is_dir():
+        return []
+    return sorted(p for p in go_dir.glob("*/index.html") if p not in files)
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -502,7 +596,16 @@ def main(argv: list[str] | None = None) -> int:
             continue
         stale.append(path.relative_to(ROOT))
         if not args.check:
+            path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
+    for extra in _stale_redirects(files, ROOT):
+        stale.append(extra.relative_to(ROOT))
+        if not args.check:
+            extra.unlink()
+            try:
+                extra.parent.rmdir()
+            except OSError:
+                pass
     if args.check:
         if stale:
             print("out of date, run `python scripts/generate.py`:", file=sys.stderr)

@@ -1,0 +1,216 @@
+# Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file.
+# Import this snippet inside the go.geiser.cloud site block.
+
+handle /hostinger-vps {
+	redir https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB 302
+}
+handle /hostinger-vps/ {
+	redir https://www.hostinger.com/vps-hosting?REFERRALCODE=ZETQINFOOMAB 302
+}
+handle /railway {
+	redir https://railway.com?referralCode=QfZlHJ 302
+}
+handle /railway/ {
+	redir https://railway.com?referralCode=QfZlHJ 302
+}
+handle /webdock {
+	redir https://webdock.io/?via=d447af 302
+}
+handle /webdock/ {
+	redir https://webdock.io/?via=d447af 302
+}
+handle /cloudways {
+	redir https://www.cloudways.com/en/?id=2241032 302
+}
+handle /cloudways/ {
+	redir https://www.cloudways.com/en/?id=2241032 302
+}
+handle /monovm {
+	redir https://dashboard.monovm.com/order?aff=2954&p=vps-hosting 302
+}
+handle /monovm/ {
+	redir https://dashboard.monovm.com/order?aff=2954&p=vps-hosting 302
+}
+handle /racknerd {
+	redir https://my.racknerd.com/aff.php?aff=22927 302
+}
+handle /racknerd/ {
+	redir https://my.racknerd.com/aff.php?aff=22927 302
+}
+handle /vast-ai {
+	redir https://cloud.vast.ai/?ref_id=452772 302
+}
+handle /vast-ai/ {
+	redir https://cloud.vast.ai/?ref_id=452772 302
+}
+handle /vultr {
+	redir https://www.vultr.com/?ref=9941353-9J 302
+}
+handle /vultr/ {
+	redir https://www.vultr.com/?ref=9941353-9J 302
+}
+handle /pcloud {
+	redir https://partner.pcloud.com/r/159820 302
+}
+handle /pcloud/ {
+	redir https://partner.pcloud.com/r/159820 302
+}
+handle /seeed-studio {
+	redir https://www.seeedstudio.com/?ref=z9chjIn 302
+}
+handle /seeed-studio/ {
+	redir https://www.seeedstudio.com/?ref=z9chjIn 302
+}
+handle /freshminers {
+	redir https://freshminers.com/?ref=35 302
+}
+handle /freshminers/ {
+	redir https://freshminers.com/?ref=35 302
+}
+handle /bitaxe-de {
+	redir https://bitaxe.de/?ref=cashpilot 302
+}
+handle /bitaxe-de/ {
+	redir https://bitaxe.de/?ref=cashpilot 302
+}
+handle /amazon-es {
+	redir https://www.amazon.es/?tag=cashpilotclub-21 302
+}
+handle /amazon-es/ {
+	redir https://www.amazon.es/?tag=cashpilotclub-21 302
+}
+handle /unraid {
+	redir https://unraid.net/pricing?via=b4de8c 302
+}
+handle /unraid/ {
+	redir https://unraid.net/pricing?via=b4de8c 302
+}
+handle /deeper-network {
+	redir https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA 302
+}
+handle /deeper-network/ {
+	redir https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA 302
+}
+handle /rapidseedbox {
+	redir https://members.rapidseedbox.com/aff.php?aff=2342 302
+}
+handle /rapidseedbox/ {
+	redir https://members.rapidseedbox.com/aff.php?aff=2342 302
+}
+handle /cointracking {
+	redir https://cointracking.info?ref=G962413 302
+}
+handle /cointracking/ {
+	redir https://cointracking.info?ref=G962413 302
+}
+handle /koinly {
+	redir https://koinly.io/?via=FFF185D5 302
+}
+handle /koinly/ {
+	redir https://koinly.io/?via=FFF185D5 302
+}
+handle /bitbox {
+	redir https://bitbox.swiss/?ref=zqjjajhn 302
+}
+handle /bitbox/ {
+	redir https://bitbox.swiss/?ref=zqjjajhn 302
+}
+handle /ledger {
+	redir https://shop.ledger.com/?r=338845272f7e 302
+}
+handle /ledger/ {
+	redir https://shop.ledger.com/?r=338845272f7e 302
+}
+handle /coinledger {
+	redir https://coinledger.io?fpr=yzipn7 302
+}
+handle /coinledger/ {
+	redir https://coinledger.io?fpr=yzipn7 302
+}
+handle /safepal {
+	redir https://www.safepal.com/store/s1?ref=yznhnwz 302
+}
+handle /safepal/ {
+	redir https://www.safepal.com/store/s1?ref=yznhnwz 302
+}
+handle /keystone {
+	redir https://keyst.one/?rfsn=9448743.9f89a3 302
+}
+handle /keystone/ {
+	redir https://keyst.one/?rfsn=9448743.9f89a3 302
+}
+handle /dante-labs {
+	redir https://dantelabs.com?via=owngenome 302
+}
+handle /dante-labs/ {
+	redir https://dantelabs.com?via=owngenome 302
+}
+handle /familytreedna {
+	redir https://click.linksynergy.com/deeplink?id=a4Fs7tNNShk&mid=53717&murl=https%3A%2F%2Fwww.familytreedna.com%2F 302
+}
+handle /familytreedna/ {
+	redir https://click.linksynergy.com/deeplink?id=a4Fs7tNNShk&mid=53717&murl=https%3A%2F%2Fwww.familytreedna.com%2F 302
+}
+handle /adguard-vpn {
+	redir https://adguard-vpn.com?aid=138805 302
+}
+handle /adguard-vpn/ {
+	redir https://adguard-vpn.com?aid=138805 302
+}
+handle /adguard {
+	redir https://adguard.com?aid=138805 302
+}
+handle /adguard/ {
+	redir https://adguard.com?aid=138805 302
+}
+handle /adguard-dns {
+	redir https://adguard-dns.io?aid=138805 302
+}
+handle /adguard-dns/ {
+	redir https://adguard-dns.io?aid=138805 302
+}
+handle /better-stack {
+	redir https://betterstack.com/?ref=b-kcns 302
+}
+handle /better-stack/ {
+	redir https://betterstack.com/?ref=b-kcns 302
+}
+handle /packetstream {
+	redir https://packetstream.io/?psr=99j1kcvrrd 302
+}
+handle /packetstream/ {
+	redir https://packetstream.io/?psr=99j1kcvrrd 302
+}
+handle /raycast {
+	redir https://raycast.com/?via=sergio-fernandez 302
+}
+handle /raycast/ {
+	redir https://raycast.com/?via=sergio-fernandez 302
+}
+handle /cashpilot {
+	redir https://github.com/GeiserX/CashPilot 302
+}
+handle /cashpilot/ {
+	redir https://github.com/GeiserX/CashPilot 302
+}
+handle /github-sponsors {
+	redir https://github.com/sponsors/geiserx 302
+}
+handle /github-sponsors/ {
+	redir https://github.com/sponsors/geiserx 302
+}
+handle /buy-me-a-coffee {
+	redir https://www.buymeacoffee.com/geiser 302
+}
+handle /buy-me-a-coffee/ {
+	redir https://www.buymeacoffee.com/geiser 302
+}
+handle /thanks-dev {
+	redir https://thanks.dev/u/gh/geiserx 302
+}
+handle /thanks-dev/ {
+	redir https://thanks.dev/u/gh/geiserx 302
+}
+handle {
+	redir https://geiserx.github.io/referrals/ 302
+}

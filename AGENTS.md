@@ -9,7 +9,8 @@ The single source of truth for every affiliate, referral and sponsorship link th
 
 - the `docs` and `links` blocks in `README.md` (between the `GENERATED` markers),
 - the `nav` block in `zensical.toml`,
-- `docs/index.md`, one `docs/<category>.md` per category, and `docs/referrals.json`.
+- `docs/index.md`, one `docs/<category>.md` per category, and `docs/referrals.json`,
+- `docs/go/<id>/index.html`, `docs/go/routes.json`, and `generated/go.geiser.cloud.caddy`.
 
 Never edit a generated file by hand. Change the data or the generator, then run `python scripts/generate.py`.
 
