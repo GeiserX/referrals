@@ -74,7 +74,8 @@
       "kind": "affiliate",
       "page": "https://geiserx.github.io/referrals/genomics/",
       "entries": [
-        "dante-labs"
+        "dante-labs",
+        "familytreedna"
       ]
     },
     {
@@ -457,6 +458,19 @@
       "repos": [
         "OwnGenome",
         "OwnHealth"
+      ],
+      "status": "active"
+    },
+    {
+      "id": "familytreedna",
+      "name": "FamilyTreeDNA",
+      "category": "genomics",
+      "user_benefit": null,
+      "coupon_codes": [],
+      "url": "https://click.linksynergy.com/deeplink?id=a4Fs7tNNShk&mid=53717&murl=https%3A%2F%2Fwww.familytreedna.com%2F",
+      "best_for": "Big Y-700 Y-DNA, mtFull Sequence and Family Finder DNA kits",
+      "repos": [
+        "OwnGenome"
       ],
       "status": "active"
     },

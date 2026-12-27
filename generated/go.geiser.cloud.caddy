@@ -145,6 +145,12 @@ handle /dante-labs {
 handle /dante-labs/ {
 	redir https://dantelabs.com?via=owngenome 302
 }
+handle /familytreedna {
+	redir https://click.linksynergy.com/deeplink?id=a4Fs7tNNShk&mid=53717&murl=https%3A%2F%2Fwww.familytreedna.com%2F 302
+}
+handle /familytreedna/ {
+	redir https://click.linksynergy.com/deeplink?id=a4Fs7tNNShk&mid=53717&murl=https%3A%2F%2Fwww.familytreedna.com%2F 302
+}
 handle /adguard-vpn {
 	redir https://adguard-vpn.com?aid=138805 302
 }

@@ -64,7 +64,7 @@ Curated tools, discounts and promo codes from across the GeiserX projects: what 
 
     ---
 
-    Whole-genome sequencing kits whose raw data OwnGenome can analyse. 1 link.
+    Whole-genome sequencing kits whose raw data OwnGenome can analyse. 2 links.
 
 -   :lucide-shield-check: **[Privacy, monitoring and developer tools](tools.md)**
 

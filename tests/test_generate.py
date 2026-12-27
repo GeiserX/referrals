@@ -81,7 +81,7 @@ def test_every_active_entry_is_kept():
     active = {e["id"] for c in model["categories"] for e in c["entries"]}
     assert active == {
         "hostinger-vps", "railway", "webdock", "cloudways", "monovm", "racknerd", "vast-ai", "vultr", "pcloud", "rapidseedbox", "seeed-studio",
-        "freshminers", "bitaxe-de", "amazon-es", "unraid", "deeper-network", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "keystone", "dante-labs", "adguard-vpn",
+        "freshminers", "bitaxe-de", "amazon-es", "unraid", "deeper-network", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "keystone", "dante-labs", "familytreedna", "adguard-vpn",
         "adguard", "adguard-dns", "better-stack", "packetstream", "raycast", "cashpilot", "github-sponsors", "buy-me-a-coffee",
         "thanks-dev"}
     by_id = {e["id"]: e for e in model["entries"]}
@@ -148,14 +148,16 @@ def test_validation_rejects(mutate, message):
 
 def test_affiliate_category_with_every_link_withdrawn_leaves_the_site_and_lists_its_urls():
     data = raw()
-    entry(data, "dante-labs")["status"] = "discontinued"
+    for item in data["entries"]:
+        if item["category"] == "genomics":
+            item["status"] = "discontinued"
     model = generate.validate(data)
     assert "genomics" not in {c["id"] for c in model["categories"]}
     assert "genomics.md" not in generate.render_nav(model)
     assert "dantelabs.com" not in generate.render_index(model) + generate.render_readme_block(model)
     feed = json.loads(generate.render_json(model))
     assert "genomics" not in {c["id"] for c in feed["categories"]}
-    assert [e["id"] for e in feed["discontinued"]] == ["dante-labs"]
+    assert [e["id"] for e in feed["discontinued"]] == ["dante-labs", "familytreedna"]
 
 
 def test_feed_keeps_only_affiliate_links_in_referrals():

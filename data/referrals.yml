@@ -331,6 +331,13 @@ entries:
     best_for: 30x whole-genome sequencing (WGS) kits whose raw data OwnGenome reads
     repos: [OwnGenome, OwnHealth]
 
+  - id: familytreedna
+    name: FamilyTreeDNA
+    category: genomics
+    url: https://click.linksynergy.com/deeplink?id=a4Fs7tNNShk&mid=53717&murl=https%3A%2F%2Fwww.familytreedna.com%2F
+    best_for: Big Y-700 Y-DNA, mtFull Sequence and Family Finder DNA kits
+    repos: [OwnGenome]
+
   # Privacy, monitoring and developer tools
   - id: adguard-vpn
     name: AdGuard VPN
