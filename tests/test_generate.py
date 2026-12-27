@@ -488,6 +488,11 @@ def test_redirect_pages_routes_and_caddy_cover_every_active_entry():
         assert '<meta name="robots" content="noindex, nofollow">' in page
         assert 'rel="sponsored noopener noreferrer"' in page
         assert "<script" not in page.lower()
+        if model["kinds"][e["category"]] == "affiliate":
+            assert generate.SMALL_PRINT in page, eid
+            assert page.index(generate.SMALL_PRINT) > page.index(f'href="{url.replace("&", "&amp;")}"'), eid
+        else:
+            assert generate.DISCLOSURE not in page, eid
         assert f"handle /{eid} {{\n\tredir {url} 302\n}}" in caddy
         assert f"handle /{eid}/ {{\n\tredir {url} 302\n}}" in caddy
         assert routes_doc["routes"][eid]["url"] == url

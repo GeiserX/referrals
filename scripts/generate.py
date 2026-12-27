@@ -457,9 +457,12 @@ def _active_entries(model: dict) -> list[dict]:
     return [e for e in model["entries"] if e["status"] == "active"]
 
 
-def render_redirect_html(entry: dict) -> str:
+def render_redirect_html(entry: dict, kind: str = "affiliate") -> str:
     url = html.escape(entry["url"], quote=True)
     name = html.escape(entry["name"], quote=True)
+    body = [f'  <p>Redirecting to <a href="{url}" rel="sponsored noopener noreferrer">{name}</a>...</p>']
+    if kind == "affiliate":
+        body.append(f"  <p>{SMALL_PRINT}</p>")
     return "\n".join([
         "<!doctype html>",
         '<html lang="en">',
@@ -471,7 +474,7 @@ def render_redirect_html(entry: dict) -> str:
         f'  <meta http-equiv="refresh" content="0; url={url}">',
         "</head>",
         "<body>",
-        f'  <p>Redirecting to <a href="{url}" rel="sponsored noopener noreferrer">{name}</a>...</p>',
+        *body,
         "</body>",
         "</html>",
         GENERATED_NOTE,
@@ -564,7 +567,8 @@ def outputs(model: dict, root: Path = ROOT) -> dict[Path, str]:
     for cat in model["categories"]:
         files[root / "docs" / _page(cat)] = render_category(cat)
     for e in _active_entries(model):
-        files[root / "docs" / "go" / e["id"] / "index.html"] = render_redirect_html(e)
+        kind = model["kinds"][e["category"]]
+        files[root / "docs" / "go" / e["id"] / "index.html"] = render_redirect_html(e, kind)
     return files
 
 
