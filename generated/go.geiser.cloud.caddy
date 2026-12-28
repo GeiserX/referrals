@@ -91,6 +91,12 @@ handle /deeper-network {
 handle /deeper-network/ {
 	redir https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA 302
 }
+handle /gl-inet {
+	redir https://www.awin1.com/cread.php?awinmid=80509&awinaffid=3201466 302
+}
+handle /gl-inet/ {
+	redir https://www.awin1.com/cread.php?awinmid=80509&awinaffid=3201466 302
+}
 handle /rapidseedbox {
 	redir https://members.rapidseedbox.com/aff.php?aff=2342 302
 }

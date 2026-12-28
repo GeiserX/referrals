@@ -57,6 +57,12 @@ Plug-and-play decentralized VPN and DePIN hardware nodes.
 
 [Go to Deeper Network](https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA){ .md-button }
 
+## GL.iNet
+
+Travel and home routers that run OpenWrt, with WireGuard and OpenVPN built in.
+
+[Go to GL.iNet](https://www.awin1.com/cread.php?awinmid=80509&awinaffid=3201466){ .md-button }
+
 <sub>Some links on this page may be affiliate links — if you use them, the author may earn a small commission at no extra cost to you, which helps keep GeiserX projects maintained.</sub>
 
 <!-- Generated from data/referrals.yml by scripts/generate.py. Edit the data, not this file. -->
