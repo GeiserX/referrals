@@ -53,6 +53,7 @@ what it is good for and which projects it goes with. The same list is on the
 - [Amazon.es](https://www.amazon.es/?tag=cashpilotclub-21): Raspberry Pi boards, mini PCs, drives and other homelab parts with fast delivery in Spain. As an Amazon Associate, GeiserX earns from qualifying purchases.
 - [Unraid](https://unraid.net/pricing?via=b4de8c): Self-hosted NAS, Docker and virtual-machine OS for running homelab containers on your own hardware.
 - **5% off hardware** with code `SERGIO`: [Deeper Network](https://shop.deeper.network?sca_ref=12020100.q8Vxm3SliA). Plug-and-play decentralized VPN and DePIN hardware nodes.
+- [GL.iNet](https://www.awin1.com/cread.php?awinmid=80509&awinaffid=3201466): Travel and home routers that run OpenWrt, with WireGuard and OpenVPN built in.
 
 ### Media and seedboxes
 

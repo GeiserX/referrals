@@ -81,7 +81,7 @@ def test_every_active_entry_is_kept():
     active = {e["id"] for c in model["categories"] for e in c["entries"]}
     assert active == {
         "hostinger-vps", "railway", "webdock", "cloudways", "monovm", "racknerd", "vast-ai", "vultr", "pcloud", "rapidseedbox", "seeed-studio",
-        "freshminers", "bitaxe-de", "amazon-es", "unraid", "deeper-network", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "keystone", "dante-labs", "familytreedna", "adguard-vpn",
+        "freshminers", "bitaxe-de", "amazon-es", "unraid", "deeper-network", "gl-inet", "cointracking", "coinledger", "koinly", "bitbox", "ledger", "safepal", "keystone", "dante-labs", "familytreedna", "adguard-vpn",
         "adguard", "adguard-dns", "better-stack", "packetstream", "raycast", "cashpilot", "github-sponsors", "buy-me-a-coffee",
         "thanks-dev"}
     by_id = {e["id"]: e for e in model["entries"]}
@@ -91,6 +91,7 @@ def test_every_active_entry_is_kept():
     assert by_id["vultr"]["url"] == "https://www.vultr.com/?ref=9941353-9J"
     assert by_id["keystone"]["url"] == "https://keyst.one/?rfsn=9448743.9f89a3"
     assert by_id["deeper-network"]["coupon_codes"] == ["SERGIO"]
+    assert by_id["gl-inet"]["url"] == "https://www.awin1.com/cread.php?awinmid=80509&awinaffid=3201466"
 
 
 # --------------------------------------------------------------------------- validation must go red

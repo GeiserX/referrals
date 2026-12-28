@@ -259,6 +259,12 @@ entries:
     best_for: Plug-and-play decentralized VPN and DePIN hardware nodes
     repos: [CashPilot]
 
+  - id: gl-inet
+    name: GL.iNet
+    category: hardware
+    url: https://www.awin1.com/cread.php?awinmid=80509&awinaffid=3201466
+    best_for: Travel and home routers that run OpenWrt, with WireGuard and OpenVPN built in
+
   # Media and seedboxes
   - id: rapidseedbox
     name: RapidSeedbox
